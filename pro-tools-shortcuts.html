@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Pro Tools Shortcuts — Keyboard Map</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #eceae4;
+        --bg-panel: #ffffff;
+        --ink: #1c1e20;
+        --ink-soft: #55534c;
+        --line: #d8d4c9;
+        --console: #141518;
+        --console-edge: #2c2e33;
+        --key-face: #26282d;
+        --key-face-hi: #303338;
+        --key-ink: #e8e6df;
+        --key-sub: #9b978a;
+        --lcd-bg: #0d0f0c;
+        --lcd-ink: #f0b64a;
+        --lcd-dim: #8a6a2f;
+        --c-transport: #e8a33d;
+        --c-editing: #2fae9d;
+        --c-nav: #5b8dd9;
+        --c-mixing: #dd6a52;
+        --c-session: #a79b7d;
+        --chip-bg: #f4f2ec;
+        --row-hover: #f7f5ef;
+        --accent: #b97e1e;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f1012;
+          --bg-panel: #17181b;
+          --ink: #eceade;
+          --ink-soft: #a3a094;
+          --line: #2b2c30;
+          --chip-bg: #1e1f23;
+          --row-hover: #1c1d20;
+          --accent: #e8a33d;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "IBM Plex Sans", system-ui, sans-serif;
+        font-size: 16px;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; }
+
+      /* ---------- Header ---------- */
+      header.top { margin-bottom: 22px; }
+      .topline {
+        display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 18px;
+        justify-content: space-between;
+      }
+      h1 {
+        font-family: "Archivo", sans-serif;
+        font-size: clamp(30px, 5vw, 46px);
+        font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; margin: 0;
+      }
+      h1 .thin { font-weight: 500; color: var(--ink-soft); }
+      .meta {
+        font-family: "IBM Plex Mono", monospace; font-size: 12.5px;
+        color: var(--ink-soft); white-space: nowrap;
+      }
+      .lede { max-width: 640px; color: var(--ink-soft); margin: 10px 0 0; font-size: 16.5px; }
+      .lede strong { color: var(--ink); font-weight: 600; }
+
+      .legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+      .legend button {
+        display: inline-flex; align-items: center; gap: 8px;
+        font-family: "IBM Plex Sans", sans-serif; font-size: 13.5px; font-weight: 500;
+        padding: 8px 14px; min-height: 38px; border-radius: 999px;
+        border: 1px solid var(--line); background: var(--bg-panel); color: var(--ink);
+        cursor: pointer;
+      }
+      .legend button .dot { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+      .legend button[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+      .legend button.all[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+
+      /* ---------- Console / keyboard ---------- */
+      .console {
+        margin-top: 22px;
+        background: linear-gradient(180deg, #1d1f23, var(--console) 18%);
+        border: 1px solid #000;
+        border-radius: 18px;
+        padding: 20px 20px 16px;
+        box-shadow: 0 24px 50px -18px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.07);
+      }
+      .console-head {
+        display: flex; justify-content: space-between; align-items: center;
+        padding: 0 2px 14px; gap: 12px;
+      }
+      .console-head .brand {
+        font-family: "IBM Plex Mono", monospace; font-size: 11.5px; letter-spacing: .18em;
+        color: #8f8c81; text-transform: uppercase;
+      }
+      .console-head .lights { display: flex; gap: 6px; align-items: center; }
+      .lights i { width: 8px; height: 8px; border-radius: 50%; background: #3a3c41; display: block; }
+      .lights i.on { background: var(--c-transport); box-shadow: 0 0 8px rgba(232,163,61,.8); }
+      .lights span { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; color: #6d6a60; letter-spacing: .12em; margin-left: 4px; }
+
+      .kb { display: flex; flex-direction: column; gap: 6px; }
+      .kb-row { display: flex; gap: 6px; }
+      .key {
+        flex: var(--w, 1) 1 0; min-width: 0;
+        background: linear-gradient(180deg, var(--key-face-hi), var(--key-face));
+        border: 1px solid #101114;
+        border-bottom: 3px solid #0a0b0c;
+        border-radius: 8px;
+        color: var(--key-ink);
+        padding: 7px 4px 6px;
+        text-align: center;
+        cursor: default;
+        user-select: none;
+        position: relative;
+        min-height: 54px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+      }
+      .key .cap { font-family: "IBM Plex Mono", monospace; font-size: 15px; font-weight: 600; line-height: 1.1; }
+      .key .fn {
+        font-size: 9.5px; line-height: 1.15; color: var(--key-sub);
+        font-weight: 500; letter-spacing: .01em; max-width: 100%;
+        overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 2px;
+      }
+      .key.has { cursor: pointer; }
+      .key.has::after {
+        content: ""; position: absolute; left: 50%; transform: translateX(-50%); bottom: 4px;
+        width: 14px; height: 3px; border-radius: 2px; background: var(--kc, transparent);
+      }
+      .key.has:hover { background: linear-gradient(180deg, #3a3d44, #2e3036); }
+      .key.active {
+        background: linear-gradient(180deg, #45484f, #35383e);
+        border-bottom-color: var(--kc, #0a0b0c);
+        box-shadow: 0 0 0 2px var(--kc, transparent), 0 6px 16px -6px rgba(0,0,0,.7);
+      }
+      .key.flash { background: linear-gradient(180deg, #55585f, #3d4046); }
+      .key[data-cat="transport"] { --kc: var(--c-transport); }
+      .key[data-cat="editing"]   { --kc: var(--c-editing); }
+      .key[data-cat="nav"]       { --kc: var(--c-nav); }
+      .key[data-cat="mixing"]    { --kc: var(--c-mixing); }
+      .key[data-cat="session"]   { --kc: var(--c-session); }
+      .key.wide-label .cap { font-size: 12px; letter-spacing: .04em; }
+      .key.space { justify-content: center; }
+      .key.space .fn { font-size: 10.5px; color: var(--key-ink); font-family: "IBM Plex Mono", monospace; letter-spacing: .14em; }
+
+      /* LCD readout */
+      .lcd {
+        margin-top: 14px;
+        background: var(--lcd-bg);
+        border: 1px solid #000; border-radius: 10px;
+        box-shadow: inset 0 2px 10px rgba(0,0,0,.85), inset 0 0 0 1px rgba(240,182,74,.08);
+        padding: 13px 16px;
+        font-family: "IBM Plex Mono", monospace;
+        min-height: 58px;
+        display: flex; align-items: center; gap: 14px;
+      }
+      .lcd .lcd-tag {
+        flex: none; font-size: 10px; letter-spacing: .16em; color: var(--lcd-dim);
+        border: 1px solid rgba(240,182,74,.25); border-radius: 4px; padding: 3px 6px;
+      }
+      .lcd .lcd-text { color: var(--lcd-ink); font-size: 14.5px; line-height: 1.45; }
+      .lcd .lcd-text b { font-weight: 600; }
+      .lcd .lcd-text .dim { color: #b98c34; }
+      .lcd button {
+        margin-left: auto; flex: none;
+        font-family: "IBM Plex Mono", monospace; font-size: 12px;
+        background: transparent; color: var(--lcd-ink);
+        border: 1px solid rgba(240,182,74,.4); border-radius: 6px;
+        padding: 8px 12px; min-height: 36px; cursor: pointer; display: none;
+      }
+      .lcd button.show { display: block; }
+
+      .kb-hint { margin: 12px 2px 0; font-size: 13px; color: var(--ink-soft); }
+      .kb-hint kbd {
+        font-family: "IBM Plex Mono", monospace; font-size: 12px;
+        background: var(--chip-bg); border: 1px solid var(--line); border-bottom-width: 2px;
+        border-radius: 5px; padding: 1px 6px;
+      }
+
+      /* ---------- Controls ---------- */
+      .controls {
+        display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+        margin: 30px 0 6px;
+      }
+      .search { flex: 1 1 260px; position: relative; }
+      .search input {
+        width: 100%; font: inherit; font-size: 15.5px;
+        padding: 11px 14px 11px 40px; min-height: 46px;
+        border-radius: 10px; border: 1px solid var(--line);
+        background: var(--bg-panel); color: var(--ink);
+      }
+      .search input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+      .search svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--ink-soft); }
+      .count { font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--ink-soft); white-space: nowrap; }
+
+      /* ---------- Directory ---------- */
+      .group { margin-top: 30px; }
+      .group-head { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+      .group-head .swatch { width: 12px; height: 12px; border-radius: 3.5px; flex: none; }
+      .group-head h2 {
+        font-family: "Archivo", sans-serif; font-size: 19px; font-weight: 700;
+        letter-spacing: -0.01em; margin: 0;
+      }
+      .group-head .gcount { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--ink-soft); }
+      .rows { border-top: 1px solid var(--line); }
+      .row {
+        display: grid; grid-template-columns: 218px 1fr; gap: 6px 20px;
+        padding: 11px 10px; border-bottom: 1px solid var(--line);
+        align-items: baseline; border-radius: 4px;
+      }
+      .row:hover { background: var(--row-hover); }
+      .row.hl { background: var(--row-hover); box-shadow: inset 3px 0 0 var(--gc, var(--accent)); }
+      .combo { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+      .combo kbd {
+        font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 600;
+        background: var(--bg-panel); border: 1px solid var(--line); border-bottom-width: 2.5px;
+        border-radius: 6px; padding: 3px 8px; min-height: 28px;
+        display: inline-flex; align-items: center;
+      }
+      .combo .plus { color: var(--ink-soft); font-size: 12px; }
+      .combo .or { font-family: "IBM Plex Mono", monospace; font-size: 11px; color: var(--ink-soft); margin: 0 2px; }
+      .action { font-weight: 600; font-size: 15.5px; }
+      .note { color: var(--ink-soft); font-size: 13.5px; display: block; margin-top: 1px; }
+      .empty {
+        display: none; padding: 34px 16px; text-align: center; color: var(--ink-soft);
+        border: 1px dashed var(--line); border-radius: 12px; margin-top: 24px;
+      }
+      .empty.show { display: block; }
+
+      /* ---------- Focus strip ---------- */
+      .focus-strip {
+        margin-top: 44px; background: var(--bg-panel); border: 1px solid var(--line);
+        border-radius: 16px; padding: 22px 22px 18px;
+      }
+      .focus-strip h2 { font-family: "Archivo", sans-serif; font-size: 21px; font-weight: 700; margin: 0 0 6px; letter-spacing: -0.01em; }
+      .focus-strip p { color: var(--ink-soft); margin: 0 0 16px; max-width: 680px; font-size: 15px; }
+      .focus-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 8px; }
+      .fkey {
+        border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px;
+        background: var(--chip-bg);
+      }
+      .fkey .fk {
+        font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: 16px;
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 32px; height: 32px; border-radius: 7px; margin-bottom: 6px;
+        background: var(--bg-panel); border: 1px solid var(--line); border-bottom-width: 2.5px;
+      }
+      .fkey .fa { font-size: 13px; font-weight: 500; line-height: 1.3; display: block; }
+
+      footer.foot {
+        margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line);
+        color: var(--ink-soft); font-size: 13.5px; display: flex; flex-wrap: wrap; gap: 6px 22px;
+      }
+
+      @media (max-width: 720px) {
+        .wrap { padding: 20px 12px 48px; }
+        .console { padding: 14px 10px 12px; border-radius: 14px; }
+        .kb { gap: 4px; } .kb-row { gap: 4px; }
+        .key { min-height: 42px; padding: 4px 1px; border-radius: 6px; }
+        .key .cap { font-size: 12px; }
+        .key .fn { display: none; }
+        .key.space .fn { display: block; font-size: 9px; }
+        .key.wide-label .cap { font-size: 8.5px; }
+        .row { grid-template-columns: 1fr; gap: 4px; padding: 12px 6px; }
+        .lcd .lcd-tag { display: none; }
+        .lcd .lcd-text { font-size: 13px; }
+      }
+      @media print {
+        .legend, .controls, .kb-hint, .lcd button { display: none; }
+        .console { box-shadow: none; }
+        body { background: #fff; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <div class="topline">
+          <h1>Pro Tools Shortcuts <span class="thin">/ Keyboard Map</span></h1>
+          <div class="meta">MAC LAYOUT · CHECKED AGAINST AVID SHORTCUTS GUIDE 2025.10</div>
+        </div>
+        <p class="lede">Pro Tools shortcuts drawn onto the keyboard itself. <strong>Tap any lit key</strong> to see what it does — or start typing on a real keyboard and watch the map light up.</p>
+        <nav class="legend" id="legend" aria-label="Filter by category">
+          <button type="button" class="all" data-cat="all" aria-pressed="true">All</button>
+          <button type="button" data-cat="transport" aria-pressed="false"><span class="dot" style="background:var(--c-transport)"></span>Transport</button>
+          <button type="button" data-cat="editing" aria-pressed="false"><span class="dot" style="background:var(--c-editing)"></span>Editing</button>
+          <button type="button" data-cat="nav" aria-pressed="false"><span class="dot" style="background:var(--c-nav)"></span>Navigation &amp; Zoom</button>
+          <button type="button" data-cat="mixing" aria-pressed="false"><span class="dot" style="background:var(--c-mixing)"></span>Mixing &amp; Tracks</button>
+          <button type="button" data-cat="session" aria-pressed="false"><span class="dot" style="background:var(--c-session)"></span>Session &amp; Files</button>
+        </nav>
+      </header>
+
+      <section class="console" aria-label="Keyboard map">
+        <div class="console-head">
+          <div class="brand">Pro Tools · Shortcut Console</div>
+          <div class="lights"><i class="on"></i><i></i><i></i><span>KEYS FOCUS READY</span></div>
+        </div>
+        <div class="kb" id="kb">
+          <div class="kb-row">
+            <div class="key wide-label" style="--w:1.4"><span class="cap">esc</span></div>
+            <div class="key"><span class="cap">1</span></div>
+            <div class="key"><span class="cap">2</span></div>
+            <div class="key has" data-key="3" data-cat="editing"><span class="cap">3</span><span class="fn">Consolidate</span></div>
+            <div class="key"><span class="cap">4</span></div>
+            <div class="key"><span class="cap">5</span></div>
+            <div class="key"><span class="cap">6</span></div>
+            <div class="key"><span class="cap">7</span></div>
+            <div class="key"><span class="cap">8</span></div>
+            <div class="key"><span class="cap">9</span></div>
+            <div class="key"><span class="cap">0</span></div>
+            <div class="key"><span class="cap">−</span></div>
+            <div class="key has" data-key="=" data-cat="mixing"><span class="cap">=</span><span class="fn">Mix / Edit</span></div>
+            <div class="key wide-label has" data-key="delete" data-cat="editing" style="--w:1.6"><span class="cap">⌫ delete</span><span class="fn">Clear clip</span></div>
+          </div>
+          <div class="kb-row">
+            <div class="key wide-label has" data-key="tab" data-cat="nav" style="--w:1.6"><span class="cap">⇥ tab</span><span class="fn">Next edge</span></div>
+            <div class="key"><span class="cap">Q</span></div>
+            <div class="key"><span class="cap">W</span></div>
+            <div class="key has" data-key="e" data-cat="editing"><span class="cap">E</span><span class="fn">Separate</span></div>
+            <div class="key has" data-key="r" data-cat="nav"><span class="cap">R</span><span class="fn">Zoom out</span></div>
+            <div class="key has" data-key="t" data-cat="editing"><span class="cap">T</span><span class="fn">Trim ⌘T</span></div>
+            <div class="key"><span class="cap">Y</span></div>
+            <div class="key"><span class="cap">U</span></div>
+            <div class="key has" data-key="i" data-cat="session"><span class="cap">I</span><span class="fn">Import</span></div>
+            <div class="key has" data-key="o" data-cat="session"><span class="cap">O</span><span class="fn">Open</span></div>
+            <div class="key has" data-key="p" data-cat="nav"><span class="cap">P</span><span class="fn">Sel. up</span></div>
+            <div class="key has" data-key="[" data-cat="nav"><span class="cap">[</span><span class="fn">Zoom out</span></div>
+            <div class="key has" data-key="]" data-cat="nav"><span class="cap">]</span><span class="fn">Zoom in</span></div>
+            <div class="key" style="--w:1.3"><span class="cap">\</span></div>
+          </div>
+          <div class="kb-row">
+            <div class="key wide-label" style="--w:1.85"><span class="cap">⇪ caps</span></div>
+            <div class="key has" data-key="a" data-cat="editing"><span class="cap">A</span><span class="fn">Select all</span></div>
+            <div class="key has" data-key="s" data-cat="session"><span class="cap">S</span><span class="fn">Save</span></div>
+            <div class="key has" data-key="d" data-cat="editing"><span class="cap">D</span><span class="fn">Fade in</span></div>
+            <div class="key has" data-key="f" data-cat="editing"><span class="cap">F</span><span class="fn">Fades</span></div>
+            <div class="key has" data-key="g" data-cat="mixing"><span class="cap">G</span><span class="fn">Group</span></div>
+            <div class="key has" data-key="h" data-cat="editing"><span class="cap">H</span><span class="fn">Heal</span></div>
+            <div class="key"><span class="cap">J</span></div>
+            <div class="key has" data-key="k" data-cat="session"><span class="cap">K</span><span class="fn">Export clips</span></div>
+            <div class="key has" data-key="l" data-cat="transport"><span class="cap">L</span><span class="fn">Loop record</span></div>
+            <div class="key has" data-key=";" data-cat="nav"><span class="cap">;</span><span class="fn">Sel. down</span></div>
+            <div class="key"><span class="cap">'</span></div>
+            <div class="key wide-label has" data-key="return" data-cat="transport" style="--w:1.85"><span class="cap">⏎ return</span><span class="fn">Return to zero</span></div>
+          </div>
+          <div class="kb-row">
+            <div class="key wide-label has" data-key="shift" style="--w:2.35"><span class="cap">⇧ shift</span></div>
+            <div class="key has" data-key="z" data-cat="editing"><span class="cap">Z</span><span class="fn">Undo</span></div>
+            <div class="key has" data-key="x" data-cat="editing"><span class="cap">X</span><span class="fn">Cut</span></div>
+            <div class="key has" data-key="c" data-cat="editing"><span class="cap">C</span><span class="fn">Copy</span></div>
+            <div class="key has" data-key="v" data-cat="editing"><span class="cap">V</span><span class="fn">Paste</span></div>
+            <div class="key has" data-key="b" data-cat="session"><span class="cap">B</span><span class="fn">Bounce</span></div>
+            <div class="key has" data-key="n" data-cat="session"><span class="cap">N</span><span class="fn">New</span></div>
+            <div class="key has" data-key="m" data-cat="editing"><span class="cap">M</span><span class="fn">Nudge back</span></div>
+            <div class="key has" data-key="," data-cat="editing"><span class="cap">,</span><span class="fn">Nudge −</span></div>
+            <div class="key has" data-key="." data-cat="editing"><span class="cap">.</span><span class="fn">Nudge +</span></div>
+            <div class="key"><span class="cap">/</span></div>
+            <div class="key wide-label has" data-key="shift" style="--w:2.35"><span class="cap">shift ⇧</span></div>
+          </div>
+          <div class="kb-row">
+            <div class="key wide-label" style="--w:1.15"><span class="cap">fn</span></div>
+            <div class="key wide-label" data-key="control" style="--w:1.15"><span class="cap">⌃ ctrl</span></div>
+            <div class="key wide-label has" data-key="option" style="--w:1.15"><span class="cap">⌥ opt</span></div>
+            <div class="key wide-label has" data-key="cmd" style="--w:1.55"><span class="cap">⌘ cmd</span></div>
+            <div class="key space has" data-key="space" data-cat="transport" style="--w:6.2"><span class="fn">PLAY / STOP</span></div>
+            <div class="key wide-label has" data-key="cmd" style="--w:1.55"><span class="cap">cmd ⌘</span></div>
+            <div class="key wide-label has" data-key="option" style="--w:1.15"><span class="cap">opt ⌥</span></div>
+            <div class="key wide-label" style="--w:1.7"><span class="cap">◀ ▲ ▼ ▶</span></div>
+          </div>
+        </div>
+        <div class="lcd" role="status" aria-live="polite">
+          <span class="lcd-tag">READOUT</span>
+          <span class="lcd-text" id="lcdText">Select a lit key above — every Pro Tools shortcut that uses it shows up here and filters the list below.</span>
+          <button type="button" id="lcdClear">Show all ✕</button>
+        </div>
+      </section>
+      <p class="kb-hint">Tip: this page listens to your real keyboard. Press <kbd>E</kbd>, <kbd>Space</kbd> or <kbd>⌘</kbd>+<kbd>B</kbd> while it’s open and the map answers back. Colored underline = the key’s main job; the full list is in the directory.</p>
+
+      <div class="controls">
+        <div class="search">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+          <input type="search" id="search" placeholder="Search shortcuts — try “fade”, “zoom”, “bounce”…" aria-label="Search shortcuts" />
+        </div>
+        <div class="count" id="count"></div>
+      </div>
+
+      <main id="directory"></main>
+      <div class="empty" id="empty">Nothing matches that search. Clear the search or pick a different category above.</div>
+
+      <section class="focus-strip">
+        <h2>Commands Keyboard Focus — the one-key mode</h2>
+        <p>Click the <strong>a–z</strong> button at the top of the Edit window (or press <strong>⌥⌘1</strong>) and the letter keys stop typing and start editing. No modifiers, no menus — this is where the real speed in Pro Tools lives, and it’s the set worth drilling first.</p>
+        <div class="focus-grid" id="focusGrid"></div>
+      </section>
+
+      <footer class="foot">
+        <span>Mac shortcuts shown. On Windows, swap ⌘ → Ctrl and ⌥ → Alt.</span>
+        <span>Defaults shown — since Pro Tools 2024.6, shortcuts can be remapped, so a customized setup may differ.</span>
+        <span>Shortcuts checked against Avid’s Pro Tools Shortcuts Guide 2025.10.</span>
+      </footer>
+    </div>
+
+    <script>
+      var CATS = {
+        transport: { name: "Transport & Playback", color: "var(--c-transport)" },
+        editing:   { name: "Editing",              color: "var(--c-editing)" },
+        nav:       { name: "Navigation & Zoom",    color: "var(--c-nav)" },
+        mixing:    { name: "Mixing & Tracks",      color: "var(--c-mixing)" },
+        session:   { name: "Session & Files",      color: "var(--c-session)" }
+      };
+      var ORDER = ["transport", "editing", "nav", "mixing", "session"];
+
+      /* combos: array of alternatives; each alternative is an array of key chips.
+         key: the keyboard-map key id this shortcut belongs to. */
+      var SHORTCUTS = [
+        /* Transport */
+        { cat:"transport", key:"space", combos:[["Space"]], action:"Play / Stop", note:"The one key everything hangs off. Press again to stop." },
+        { cat:"transport", key:"return", combos:[["⏎ Return"]], action:"Return to Zero", note:"Sends the playhead back to the session start." },
+        { cat:"transport", key:"space", combos:[["⌘","Space"],["F12"]], action:"Record", note:"Starts recording on any record-enabled track. Numeric keypad 3 does the same." },
+        { cat:"transport", key:"keypad3", combos:[["3 (keypad)"]], action:"Record (numeric keypad)", note:"On a full-size keyboard, keypad 3 drops you straight into record." },
+        { cat:"transport", key:"l", combos:[["⌥","L"]], action:"Loop Record on / off", note:"Takes stack up in the playlist — comp from them afterwards." },
+        { cat:"transport", key:"l", combos:[["⇧","⌘","L"]], action:"Loop Playback on / off", note:"Loops playback of the selection — not the same as Loop Record." },
+        { cat:"transport", key:"k", combos:[["⌘","K"]], action:"Toggle Pre / Post-Roll", note:"Rolls a little run-up before, and run-out after, the selection when you hit play." },
+        { cat:"transport", key:"p", combos:[["⇧","⌘","P"]], action:"QuickPunch on / off", note:"With QuickPunch armed, ⌘Space (or F12) punches in and out while the transport keeps rolling." },
+        /* Editing */
+        { cat:"editing", key:"z", combos:[["⌘","Z"]], action:"Undo", note:"" },
+        { cat:"editing", key:"z", combos:[["⇧","⌘","Z"]], action:"Redo", note:"" },
+        { cat:"editing", key:"x", combos:[["⌘","X"]], action:"Cut", note:"" },
+        { cat:"editing", key:"c", combos:[["⌘","C"]], action:"Copy", note:"" },
+        { cat:"editing", key:"v", combos:[["⌘","V"]], action:"Paste", note:"" },
+        { cat:"editing", key:"a", combos:[["⌘","A"]], action:"Select All", note:"Selects everything in the Edit window (or the focused area)." },
+        { cat:"editing", key:"e", combos:[["⌘","E"]], action:"Separate Clip", note:"Splits the clip at the edit selection or cursor position." },
+        { cat:"editing", key:"h", combos:[["⌘","H"]], action:"Heal Separation", note:"Rejoins clips you separated — only works if nothing moved in between." },
+        { cat:"editing", key:"f", combos:[["⌘","F"]], action:"Create Fades…", note:"Opens the Fades dialog for the current selection." },
+        { cat:"editing", key:"t", combos:[["⌘","T"]], action:"Trim Clip to Selection", note:"Throws away everything outside the selection in one move." },
+        { cat:"editing", key:"3", combos:[["⌥","⇧","3"]], action:"Consolidate Clip", note:"Renders the selection into one brand-new audio file." },
+        { cat:"editing", key:"delete", combos:[["⌫ Delete"]], action:"Clear selected clip(s)", note:"Removes the clip from the playlist; the audio file stays in the session." },
+        { cat:"editing", key:"c", combos:[["⌥","drag clip"]], action:"Duplicate a clip", note:"Option-drag any clip to drop a copy. Works on MIDI and automation too." },
+        { cat:"editing", key:",", combos:[["keypad +"],["keypad −"]], action:"Nudge clip by nudge value", note:"Slips a clip earlier or later by the current nudge/grid amount." },
+        /* Navigation & Zoom */
+        { cat:"nav", key:"tab", combos:[["⇥ Tab"]], action:"Tab to next clip edge / transient", note:"Steps the cursor through clip boundaries — with Tab to Transient on, it lands on transients instead." },
+        { cat:"nav", key:"tab", combos:[["⌥","⇥ Tab"]], action:"Tab to previous clip edge / transient", note:"" },
+        { cat:"nav", key:"[", combos:[["⌘","["]], action:"Zoom out (horizontal)", note:"" },
+        { cat:"nav", key:"]", combos:[["⌘","]"]], action:"Zoom in (horizontal)", note:"" },
+        { cat:"nav", key:"f", combos:[["⌥","F"]], action:"Zoom to selection", note:"Fits whatever you’ve selected across the Edit window." },
+        { cat:"nav", key:"e", combos:[["E"]], action:"Zoom Toggle (Keyboard Focus)", note:"Jumps between your working zoom and a close-up of the selection. Press again to jump back." },
+        { cat:"nav", key:"p", combos:[["P"]], action:"Move edit selection up a track (Keyboard Focus)", note:"Semicolon ( ; ) moves it back down." },
+        { cat:"nav", key:";", combos:[[";"]], action:"Move edit selection down a track (Keyboard Focus)", note:"" },
+        /* Mixing & Tracks */
+        { cat:"mixing", key:"=", combos:[["⌘","="]], action:"Toggle Edit / Mix window", note:"The fastest way between the two windows you live in." },
+        { cat:"mixing", key:"g", combos:[["⌘","G"]], action:"Create Group…", note:"Group the selected tracks for linked editing and mixing." },
+        { cat:"mixing", key:"g", combos:[["⇧","⌘","G"]], action:"Suspend / resume all groups", note:"Temporarily unlinks every group without deleting them." },
+        { cat:"mixing", key:"option", combos:[["⌥","click"]], action:"Do to all tracks", note:"Hold Option while changing an input, output, send or insert — it applies to every track." },
+        { cat:"mixing", key:"option", combos:[["⇧","⌥","click"]], action:"Do to all selected tracks", note:"Same idea as Option-click, but only across the tracks you’ve selected." },
+        /* Session & Files */
+        { cat:"session", key:"n", combos:[["⌘","N"]], action:"New Session…", note:"" },
+        { cat:"session", key:"o", combos:[["⌘","O"]], action:"Open Session…", note:"" },
+        { cat:"session", key:"s", combos:[["⌘","S"]], action:"Save Session", note:"Save early, save often — Pro Tools keeps backups, but the habit is cheaper." },
+        { cat:"session", key:"n", combos:[["⇧","⌘","N"]], action:"New Tracks…", note:"The dialog where track count, format, type and timebase are set." },
+        { cat:"session", key:"i", combos:[["⇧","⌘","I"]], action:"Import Audio…", note:"Bring audio in as new tracks or straight into the Clip List." },
+        { cat:"session", key:"k", combos:[["⇧","⌘","K"]], action:"Export Selected Clips as Files…", note:"Writes the selected clips out as standalone audio files." },
+        { cat:"session", key:"b", combos:[["⌥","⌘","B"]], action:"Bounce to Disk…", note:"Opens Bounce Mix — the final render of the session." },
+        { cat:"session", key:"s", combos:[["⇧","⌘","W"]], action:"Close Session", note:"" }
+      ];
+
+      var FOCUS_KEYS = [
+        ["A","Trim clip start to cursor"],["S","Trim clip end to cursor"],
+        ["D","Fade in to cursor"],["F","Create a fade"],["G","Fade out from cursor"],
+        ["B","Separate clip at cursor"],["E","Zoom Toggle"],
+        ["R","Zoom out"],["T","Zoom in"],
+        ["P","Selection up a track"],[";","Selection down a track"],
+        [",","Nudge back"],[".","Nudge forward"],["M","Nudge back by next value"]
+      ];
+
+      var state = { cat: "all", key: null, query: "" };
+      var dirEl = document.getElementById("directory");
+      var countEl = document.getElementById("count");
+      var emptyEl = document.getElementById("empty");
+      var lcdText = document.getElementById("lcdText");
+      var lcdClear = document.getElementById("lcdClear");
+      var LCD_HOME = lcdText.textContent;
+
+      function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+      function comboHTML(combos){
+        return combos.map(function(alt, i){
+          var chips = alt.map(function(k){ return "<kbd>"+esc(k)+"</kbd>"; }).join('<span class="plus">+</span>');
+          return (i>0 ? '<span class="or">or</span>' : '') + chips;
+        }).join(" ");
+      }
+      var SYMID = { "⌘":"cmd", "⇧":"shift", "⌥":"option", "⌃":"control" };
+      function usesKey(s, id){
+        if (s.key === id) return true;
+        for (var i = 0; i < s.combos.length; i++)
+          for (var j = 0; j < s.combos[i].length; j++)
+            if (SYMID[s.combos[i][j]] === id) return true;
+        return false;
+      }
+      function matches(s){
+        if (state.cat !== "all" && s.cat !== state.cat) return false;
+        if (state.key && !usesKey(s, state.key)) return false;
+        if (state.query){
+          var q = state.query.toLowerCase();
+          var hay = (s.action + " " + s.note + " " + s.combos.map(function(a){return a.join(" ");}).join(" ")).toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      }
+      function render(){
+        var html = "", total = 0;
+        ORDER.forEach(function(cat){
+          var items = SHORTCUTS.filter(function(s){ return s.cat === cat && matches(s); });
+          if (!items.length) return;
+          total += items.length;
+          html += '<section class="group"><div class="group-head"><span class="swatch" style="background:'+CATS[cat].color+'"></span><h2>'+CATS[cat].name+'</h2><span class="gcount">'+items.length+' shortcuts</span></div><div class="rows">';
+          items.forEach(function(s){
+            html += '<div class="row" style="--gc:'+CATS[cat].color+'"><div class="combo">'+comboHTML(s.combos)+'</div><div><span class="action">'+esc(s.action)+'</span>'+(s.note ? '<span class="note">'+esc(s.note)+'</span>' : '')+'</div></div>';
+          });
+          html += '</div></section>';
+        });
+        dirEl.innerHTML = html;
+        emptyEl.classList.toggle("show", total === 0);
+        countEl.textContent = total + " of " + SHORTCUTS.length + " shortcuts";
+      }
+
+      /* Focus grid */
+      document.getElementById("focusGrid").innerHTML = FOCUS_KEYS.map(function(f){
+        return '<div class="fkey"><span class="fk">'+esc(f[0])+'</span><span class="fa">'+esc(f[1])+'</span></div>';
+      }).join("");
+
+      /* Keyboard selection */
+      var keyEls = {};
+      document.querySelectorAll(".key[data-key]").forEach(function(el){
+        (keyEls[el.getAttribute("data-key")] = keyEls[el.getAttribute("data-key")] || []).push(el);
+      });
+      function keyLabel(id){
+        var els = keyEls[id]; if (!els) return id.toUpperCase();
+        var cap = els[0].querySelector(".cap");
+        return cap ? cap.textContent.trim() : id.toUpperCase();
+      }
+      function selectKey(id, scroll){
+        state.key = (state.key === id) ? null : id;
+        document.querySelectorAll(".key.active").forEach(function(el){ el.classList.remove("active"); });
+        if (state.key){
+          (keyEls[state.key] || []).forEach(function(el){ el.classList.add("active"); });
+          var mine = SHORTCUTS.filter(function(s){ return usesKey(s, state.key); });
+          lcdText.innerHTML = "<b>" + esc(keyLabel(state.key)) + "</b> — " + mine.map(function(s){
+            return esc(s.action) + ' <span class="dim">[' + s.combos.map(function(a){return a.join("+");}).join(" / ") + ']</span>';
+          }).join(" · ");
+          lcdClear.classList.add("show");
+          if (scroll) document.getElementById("directory").scrollIntoView({ behavior:"smooth", block:"start" });
+        } else {
+          lcdText.textContent = LCD_HOME;
+          lcdClear.classList.remove("show");
+        }
+        render();
+      }
+      document.querySelectorAll(".key.has").forEach(function(el){
+        el.setAttribute("role", "button");
+        el.setAttribute("tabindex", "0");
+        el.setAttribute("aria-label", "Key: " + keyLabel(el.getAttribute("data-key")));
+        el.addEventListener("click", function(){ selectKey(el.getAttribute("data-key"), true); });
+        el.addEventListener("keydown", function(ev){
+          if (ev.key === "Enter" || ev.key === " "){
+            ev.preventDefault(); ev.stopPropagation();
+            selectKey(el.getAttribute("data-key"), true);
+          }
+        });
+      });
+      lcdClear.addEventListener("click", function(){ if (state.key) selectKey(state.key, false); });
+
+      /* Category legend */
+      document.getElementById("legend").addEventListener("click", function(ev){
+        var btn = ev.target.closest("button"); if (!btn) return;
+        state.cat = btn.getAttribute("data-cat");
+        this.querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+        render();
+      });
+
+      /* Search */
+      document.getElementById("search").addEventListener("input", function(){
+        state.query = this.value.trim();
+        render();
+      });
+
+      /* Physical keyboard feedback */
+      var IDMAP = { " ": "space", "Enter": "return", "Tab": "tab", "Backspace": "delete", "Escape": null };
+      document.addEventListener("keydown", function(ev){
+        if (ev.target && (ev.target.tagName === "INPUT" || ev.target.tagName === "TEXTAREA")) return;
+        var id = IDMAP[ev.key] || (ev.key && ev.key.length === 1 ? ev.key.toLowerCase() : null);
+        if (id && keyEls[id]){
+          keyEls[id].forEach(function(el){
+            el.classList.add("flash");
+            setTimeout(function(){ el.classList.remove("flash"); }, 220);
+          });
+          if (keyEls[id][0].classList.contains("has")) selectKey(id, false);
+        }
+      });
+
+      render();
+    </script>
+  </body>
+</html>
