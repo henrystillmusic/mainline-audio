@@ -150,6 +150,18 @@
 
     const SNOW_COUNT = 100; 
     const snowParticles = [];
+    // Honor the same site-wide snow preference without changing the artwork itself.
+    const snowMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let showSnow = true;
+    function refreshSnowPreference(){
+      let value=null;try{value=localStorage.getItem('mainlineSnowPreferenceV1')}catch(e){}
+      showSnow=value!=='off'&&!snowMotion.matches;
+    }
+    refreshSnowPreference();
+    window.addEventListener('storage',e=>{if(e.key==='mainlineSnowPreferenceV1'||e.key===null)refreshSnowPreference()});
+    window.addEventListener('pageshow',refreshSnowPreference);
+    if(snowMotion.addEventListener)snowMotion.addEventListener('change',refreshSnowPreference);
+
     for(let i = 0; i < SNOW_COUNT; i++){
       snowParticles.push({
         x: Math.random() * window.innerWidth,
@@ -167,7 +179,7 @@
       ctx.fillRect(0, 0, W, H);
 
       ctx.fillStyle = 'rgba(245, 245, 245, 0.22)';
-      snowParticles.forEach(p => {
+      if(showSnow) snowParticles.forEach(p => {
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2, false);
         ctx.fill();
