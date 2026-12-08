@@ -160,6 +160,7 @@
     refreshSnowPreference();
     window.addEventListener('storage',e=>{if(e.key==='mainlineSnowPreferenceV1'||e.key===null)refreshSnowPreference()});
     window.addEventListener('pageshow',refreshSnowPreference);
+    window.addEventListener('mainline:snow-preference',refreshSnowPreference);
     if(snowMotion.addEventListener)snowMotion.addEventListener('change',refreshSnowPreference);
 
     for(let i = 0; i < SNOW_COUNT; i++){
@@ -195,5 +196,6 @@
   </script>
 <script src="/assets/screensaver.js"></script>
 <script src="/assets/player.js"></script>
+<script src="/assets/snow.js?v=20261208-footer"></script>
 </body>
 </html>
