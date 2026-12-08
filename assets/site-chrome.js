@@ -83,13 +83,13 @@
       a.className = "footer-link";
       a.href = PRIVACY_HREF;
       a.textContent = "Privacy Policy";
-      footer.appendChild(a);
+      footer.insertBefore(a,footer.querySelector('.mainline-snow-footer'));
     }
 
     var p = document.createElement("p");
     p.className = "footer-copy";
     p.textContent = "© " + new Date().getFullYear() + " " + COPYRIGHT_HOLDER;
-    footer.appendChild(p);
+    footer.insertBefore(p,footer.querySelector('.mainline-snow-footer'));
   }
 
   function start() {
