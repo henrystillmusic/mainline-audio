@@ -31,7 +31,7 @@
     document.body.appendChild(widget);document.body.classList.add('mainline-player-mounted');
     const play=widget.querySelector('#mainline-play'),next=widget.querySelector('#mainline-next'),title=widget.querySelector('#now-playing'),vol=widget.querySelector('#mainline-volume');
     let initial=read(),wanted=initial.enabled===true,index=Math.floor(clamp(initial.index,0,playlist.length-1,0)),position=clamp(initial.position,0,86400,0),volume=clamp(initial.volume,0,1,.65);
-    let loaded=-1,pendingSeek=null,attempt=0,foreground=null,leaving=false,status='';
+    let loaded=-1,pendingSeek=null,attempt=0,foreground=null,portfolioHold=false,leaving=false,status='';
     audio.volume=volume;vol.value=String(volume);
     function save(){
       if(loaded===index&&pendingSeek===null&&Number.isFinite(audio.currentTime))position=audio.currentTime;
@@ -39,9 +39,9 @@
     }
     function update(){
       const playing=!audio.paused&&!audio.ended;
-      play.textContent=playing?'Pause music':foreground&&wanted?'Turn music off':wanted?'Resume music':'Play music';
+      play.textContent=playing?'Pause music':(foreground||portfolioHold)&&wanted?'Turn music off':portfolioHold?'Enable music':wanted?'Resume music':'Play music';
       play.setAttribute('aria-pressed',String(playing));
-      title.textContent=status||(playing?'Now playing — '+playlist[index].title:wanted?'Paused — '+playlist[index].title:'Music / '+playlist[index].title);
+      title.textContent=portfolioHold?(wanted?'Portfolio audio / resumes on next page':'Portfolio audio / music off'):status||(playing?'Now playing — '+playlist[index].title:wanted?'Paused — '+playlist[index].title:'Music / '+playlist[index].title);
       title.title=title.textContent;
     }
     function seek(){
@@ -54,19 +54,19 @@
       loaded=index;pendingSeek=position;audio.src=playlist[index].src;audio.load();seek();
     }
     async function begin(){
-      if(!wanted||foreground||leaving)return;
+      if(!wanted||foreground||portfolioHold||leaving)return;
       const token=++attempt;status='';load();
-      try{await audio.play();if(token!==attempt||!wanted||foreground||leaving){if(!wanted||foreground||leaving)audio.pause();return}status='';}
+      try{await audio.play();if(token!==attempt||!wanted||foreground||portfolioHold||leaving){if(!wanted||foreground||portfolioHold||leaving)audio.pause();return}status='';}
       catch(e){if(token!==attempt)return;status=e&&e.name==='NotAllowedError'?'Tap Resume music to continue':'Music unavailable — try again';}
       if(token===attempt){update();save()}
     }
     function stop(){wanted=false;attempt++;status='';audio.pause();update();save()}
     function advance(){
       attempt++;index=(index+1)%playlist.length;position=0;pendingSeek=0;loaded=-1;audio.pause();status='';
-      if(wanted&&!foreground)begin();else {audio.removeAttribute('src');audio.load();pendingSeek=null;}
+      if(wanted&&!foreground&&!portfolioHold)begin();else {audio.removeAttribute('src');audio.load();pendingSeek=null;}
       update();save();
     }
-    play.addEventListener('click',()=>{if(!audio.paused||(foreground&&wanted)){stop();return}wanted=true;status='';save();begin()});
+    play.addEventListener('click',()=>{if(!audio.paused||((foreground||portfolioHold)&&wanted)){stop();return}wanted=true;status='';save();begin()});
     next.addEventListener('click',advance);
     vol.addEventListener('input',()=>{audio.volume=Number(vol.value);save()});
     audio.addEventListener('loadedmetadata',()=>{seek();save()});
@@ -75,6 +75,15 @@
     audio.addEventListener('pause',()=>{update();if(!leaving)save()});
     audio.addEventListener('ended',()=>{if(wanted)advance()});
     audio.addEventListener('error',()=>{if(loaded!==index)return;status='Music unavailable — try again';loaded=-1;update();save()});
+    // Spotify's documented embed events request a page-local hold. The opt-in
+    // preference and exact background position remain saved for the next page.
+    window.addEventListener('mainline:portfolio-audio',()=>{
+      if(portfolioHold)return;
+      portfolioHold=true;attempt++;audio.pause();status='';update();save();
+    });
+    if(window.__mainlinePortfolioAudioHold){
+      portfolioHold=true;
+    }
     // Native foreground cue players (e.g. Sync) get priority while playing.
     document.addEventListener('play',e=>{if(e.target===audio||!(e.target instanceof HTMLMediaElement))return;foreground=e.target;attempt++;audio.pause();status='';update();save()},true);
     function foregroundEnded(e){if(e.target!==foreground)return;foreground=null;update();if(wanted&&!leaving)begin()}
