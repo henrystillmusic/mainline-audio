@@ -9,30 +9,39 @@
   function writePreference(value){try{localStorage.setItem(KEY,value)}catch(e){}}
   function start(){
     const canvas=document.getElementById('snow');
-    if(!canvas)return;
-    const ctx=canvas.getContext('2d');
-    if(!ctx)return;
-    canvas.setAttribute('aria-hidden','true');
+    // The Sync and confirmation pages already render their own artwork.
+    // Use the identical footer switch there without starting a second canvas.
+    const customCanvas=document.getElementById('canvas-layer');
+    if(!canvas&&!customCanvas)return;
+    const ctx=canvas?canvas.getContext('2d'):null;
+    if(canvas)canvas.setAttribute('aria-hidden','true');
     const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
     let preference=readPreference(),running=false,particles=[],frame=0;
     let toggle=document.getElementById('snow-toggle')||document.querySelector('.mainline-snow-toggle');
-    if(!toggle){
-      const footer=document.querySelector('footer');
-      if(footer){
-        toggle=document.createElement('button');
-        toggle.className='mainline-snow-toggle';
-        toggle.type='button';
-        toggle.style.cssText='font:inherit;font-size:11px;letter-spacing:.05em;color:inherit;border:1px solid #343638;background:transparent;padding:5px 11px;cursor:pointer;margin:4px 0';
-        (footer.querySelector('.footerlinks')||footer).appendChild(toggle);
-      }
+    const footer=document.querySelector('footer');
+    if(footer){
+      if(!toggle)toggle=document.createElement('button');
+      toggle.id='snow-toggle';
+      toggle.className='mainline-snow-toggle';
+      toggle.type='button';
+      toggle.removeAttribute('style');
+      let row=footer.querySelector('.mainline-snow-footer');
+      if(!row){row=document.createElement('div');row.className='mainline-snow-footer';footer.appendChild(row)}
+      row.appendChild(toggle);
+      footer.classList.add('mainline-snow-footer-host');
+      const style=document.createElement('style');
+      style.id='mainline-snow-footer-style';
+      style.textContent='footer.mainline-snow-footer-host{flex-wrap:wrap}.mainline-snow-footer{display:flex;justify-content:flex-end;align-items:center;flex:0 0 100%;width:100%;order:99;margin-top:12px}footer #snow-toggle{font:500 10px/1.5 Satoshi,Helvetica,Arial,sans-serif;letter-spacing:.10em;text-transform:uppercase;color:#a5a9ad;border:1px solid #343638;background:transparent;border-radius:0;padding:6px 12px;margin:0;cursor:pointer;white-space:nowrap}footer #snow-toggle:hover,footer #snow-toggle:focus-visible{color:#f5f5f5;border-color:#b8d5df}footer #snow-toggle:disabled{opacity:.6;cursor:default}';
+      document.head.appendChild(style);
     }
     function resize(){
+      if(!canvas||!ctx)return;
       canvas.width=window.innerWidth;canvas.height=window.innerHeight;
       particles=Array.from({length:Math.min(145,Math.max(55,Math.round(window.innerWidth/9)))},()=>({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:.7+Math.random()*2.2,d:.65+Math.random()*1.7}));
       if(!running)ctx.clearRect(0,0,canvas.width,canvas.height);
     }
     function draw(){
-      if(!running)return;
+      if(!running||!canvas||!ctx)return;
       ctx.clearRect(0,0,canvas.width,canvas.height);
       ctx.fillStyle='rgba(230,255,255,.23)';
       for(const p of particles){
@@ -46,15 +55,15 @@
       // Reduced motion always takes priority over decorative animation.
       running=preference!=='off'&&!reduced.matches;
       cancelAnimationFrame(frame);
-      canvas.hidden=!running;
-      canvas.style.display=running?'':'none';
+      if(canvas){canvas.hidden=!running;canvas.style.display=running?'':'none';}
       if(toggle){
         toggle.textContent=running?'Snow on':'Snow off';
         toggle.setAttribute('aria-pressed',String(running));
         toggle.disabled=reduced.matches;
         toggle.title=reduced.matches?'Disabled by your reduced-motion preference':'Toggle decorative snowfall on Mainline Audio';
       }
-      if(running)draw();else ctx.clearRect(0,0,canvas.width,canvas.height);
+      if(running)draw();else if(ctx&&canvas)ctx.clearRect(0,0,canvas.width,canvas.height);
+      window.dispatchEvent(new Event('mainline:snow-preference'));
     }
     resize();sync();
     window.addEventListener('resize',resize);
