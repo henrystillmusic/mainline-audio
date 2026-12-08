@@ -139,10 +139,5 @@
   });
 
 
-</script><script>(function(){var p=document.getElementById("hero-price"),c=document.getElementById("hero-cta"),q=document.getElementById("closer-price"),d=document.getElementById("closer-cta");if(p&&c&&q&&d){q.textContent=p.textContent;d.innerHTML=c.innerHTML;}})();</script><script>
-// A quieter version of the homepage's existing snow, with motion preference support.
-const canvas=document.getElementById('snow'),ctx=canvas.getContext('2d'),toggle=document.getElementById('snow-toggle');let running=!matchMedia('(prefers-reduced-motion: reduce)').matches,particles=[],frame=0;function resize(){canvas.width=innerWidth;canvas.height=innerHeight;particles=Array.from({length:Math.min(145,Math.max(55,Math.round(innerWidth/9)))},()=>({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:.7+Math.random()*2.2,d:.65+Math.random()*1.7}))}function draw(){ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle='rgba(230,255,255,.23)';for(const p of particles){ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();p.y+=p.d;p.x+=Math.sin((p.y+p.x)*.002)*.08;if(p.y>canvas.height+20){p.y=-20;p.x=Math.random()*canvas.width}}if(running)frame=requestAnimationFrame(draw)}function syncSnow(){toggle.textContent=running?'Snow on':'Snow off';toggle.setAttribute('aria-pressed',String(running));canvas.hidden=!running;cancelAnimationFrame(frame);if(running)draw()}resize();syncSnow();addEventListener('resize',resize);toggle.addEventListener('click',()=>{running=!running;syncSnow()});
-
-
-</script><script src="/assets/player.js"></script>
+</script><script>(function(){var p=document.getElementById("hero-price"),c=document.getElementById("hero-cta"),q=document.getElementById("closer-price"),d=document.getElementById("closer-cta");if(p&&c&&q&&d){q.textContent=p.textContent;d.innerHTML=c.innerHTML;}})();</script><script src="/assets/snow.js"></script><script src="/assets/player.js"></script>
 </body></html>
