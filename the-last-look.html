@@ -80,6 +80,8 @@
 @media (max-width: 640px) {
   .nav-links { justify-content: center; }
 }
+
+.price-block .price-label.holiday-price{color:#b8d5df;font-size:10px;font-weight:500;letter-spacing:.10em;text-transform:uppercase}
 </style>
 
   <style id="black-friday-sale">
@@ -98,7 +100,7 @@
   <nav data-site-nav aria-label="Main navigation">
     <a class="nav-home" href="index.html">Mainline Audio</a>
   </nav>
-<div class="black-friday-strip"><span>Holiday Sale · The Parallax is free · all other paid plugins $25</span> <a href="dsp.html">Explore the offer →</a></div>
+
 
   <section class="hero">
     <p class="hero-eyebrow">Mainline Audio</p>
@@ -108,9 +110,8 @@
       Complete metering and analysis for final mix/master decisions—in your DAW or as a dedicated standalone workspace.
     </p>
     <div class="price-block" id="hero-price">
-      <p class="price-label">Holiday Sale</p>
+      <p class="price-label holiday-price">Holiday pricing</p>
       <p class="price-value">$25</p>
-      <p class="price-regular">Regular price $149</p>
     </div>
     <div class="hero-cta" id="hero-cta">
       <a class="btn-outline" href="https://buy.stripe.com/14A8wRfGL7WPdTY08Z1RC01" target="_blank" rel="noopener">Get It &mdash; $25</a>
@@ -283,7 +284,7 @@
   <section class="closer">
     <p class="closer-byline">Mainline Audio</p>
     <span class="closer-headline gradient-text">Available<br>Now.</span>
-    <div id="closer-price" data-price-label="Introductory Price"></div>
+    <div id="closer-price"></div>
     <div id="closer-cta"></div>
     <p class="buy-fine">AU &amp; VST3 &amp; Standalone &middot; macOS &middot; Apple Silicon &amp; Intel</p>
   </section>
