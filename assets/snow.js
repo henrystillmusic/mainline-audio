@@ -30,6 +30,30 @@
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
+    // Exact homepage/Final Word snow parameters, only on the approved product and documentation pages.
+    const canonical = document.querySelector('link[rel="canonical"]');
+    const productPaths = ["/the-fine-line.html","/the-main-squeeze.html","/the-focal-point.html","/the-parallax.html","/the-main-drift.html","/the-spark-plug.html","/the-last-look.html"];
+    const quietPaths = ["/the-fine-line.html","/the-main-squeeze.html","/the-focal-point.html","/the-parallax.html","/the-main-drift.html","/the-spark-plug.html","/the-last-look.html","/the-final-word-user-guide.html","/the-final-word-release-notes.html","/the-fine-line-user-guide.html","/the-fine-line-release-notes.html","/the-main-squeeze-user-guide.html","/the-main-squeeze-release-notes.html","/the-focal-point-user-guide.html","/the-focal-point-release-notes.html","/the-parallax-user-guide.html","/the-parallax-release-notes.html","/the-main-drift-user-guide.html","/the-main-drift-release-notes.html","/the-spark-plug-user-guide.html","/the-spark-plug-release-notes.html","/the-last-look-user-guide.html"];
+    let pagePath = "";
+    try { pagePath = canonical ? new URL(canonical.href).pathname : ""; } catch(e) {}
+    if (quietPaths.includes(pagePath)) {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let running = !reduced.matches, particles = [], frame = 0;
+      canvas.setAttribute('aria-hidden','true');
+      let toggle = null;
+      if (productPaths.includes(pagePath)) {
+        const footer = document.querySelector('footer[data-site-footer]');
+        if (footer) { toggle = document.createElement('button'); toggle.className='mainline-snow-toggle'; toggle.type='button'; footer.appendChild(toggle); }
+      }
+      function resizeQuiet() { canvas.width=window.innerWidth; canvas.height=window.innerHeight; particles=Array.from({length:Math.min(145,Math.max(55,Math.round(window.innerWidth/9)))},()=>({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:.7+Math.random()*2.2,d:.65+Math.random()*1.7})); }
+      function drawQuiet() { ctx.clearRect(0,0,canvas.width,canvas.height); ctx.fillStyle='rgba(230,255,255,.23)'; for(const p of particles){ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();p.y+=p.d;p.x+=Math.sin((p.y+p.x)*.002)*.08;if(p.y>canvas.height+20){p.y=-20;p.x=Math.random()*canvas.width;}} if(running)frame=requestAnimationFrame(drawQuiet); }
+      function syncQuiet() { if(toggle){toggle.textContent=running?'Snow on':'Snow off';toggle.setAttribute('aria-pressed',String(running));}canvas.hidden=!running;cancelAnimationFrame(frame);if(running)drawQuiet(); }
+      resizeQuiet();syncQuiet();window.addEventListener('resize',resizeQuiet);
+      if(toggle)toggle.addEventListener('click',e=>{e.stopPropagation();running=!running;syncQuiet();});
+      if(reduced.addEventListener)reduced.addEventListener('change',e=>{running=!e.matches;syncQuiet();});
+      return;
+    }
+
     const count   = parseInt(canvas.dataset.count, 10) || DEFAULTS.count;
     const opacity = parseFloat(canvas.dataset.opacity) || DEFAULTS.opacity;
     const [rMin, rMax] = range(canvas.dataset.radius, DEFAULTS.radius);
