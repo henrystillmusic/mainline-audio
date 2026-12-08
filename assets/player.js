@@ -1,23 +1,10 @@
-/* Mainline Audio — shared background music player.
- *
- * Used by every page that carries the background widget markup:
- *
- *   <audio id="bg-track" preload="auto"></audio>
- *   <div class="audio-widget" id="audio-widget"> ... </div>
- *
- * Pages without that markup simply do nothing. music.html deliberately opts out
- * of background playback (it runs its own foreground player and writes
- * mainlineAudioPlaying = "false" on unload); sync.html has its own WaveSurfer
- * cue player and is not part of this protocol. Neither loads this file.
- *
- * Behaviour is the canonical implementation established in cleanup Phase 1A:
- * if the previous page was playing, resume immediately; otherwise show the
- * widget and wait for the first click/touch, as browser autoplay rules require.
- */
-(function () {
-  if (window.__mainlinePlayerLoaded) return;
-  window.__mainlinePlayerLoaded = true;
-
+/* Mainline Audio — one opt-in background player, shared across the site.
+   Session storage holds only the current tab's listening preference and position.
+   No playback on arbitrary clicks, no automatic playback on a fresh session. */
+(function(){
+  'use strict';
+  if(window.__mainlinePlayerLoaded)return;
+  window.__mainlinePlayerLoaded=true;
   const playlist = [
     { title: "Drift",                src: "/MAINLINE-AUDIO-SITE/MUSIC/SRS_Drift_Master_01.mp3" },
     { title: "Draped",               src: "/MAINLINE-AUDIO-SITE/MUSIC/SRS_Draped_Master_01.mp3" },
@@ -26,120 +13,75 @@
     { title: "When the Mud Settles", src: "/MAINLINE-AUDIO-SITE/MUSIC/SRS_When_The_Mud_Settles.mp3" },
     { title: "Run Free",             src: "/MAINLINE-AUDIO-SITE/MUSIC/Henry_Still_Run_Free.mp3" },
   ];
-
-  function shuffle(arr) {
-    const s = [...arr];
-    for (let i = s.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [s[i], s[j]] = [s[j], s[i]];
+  const KEY='mainlineAudioSessionV2';
+  function read(){try{return JSON.parse(sessionStorage.getItem(KEY)||'{}')||{}}catch(e){return {}}}
+  function write(v){try{sessionStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+  function clamp(v,min,max,fallback){return Number.isFinite(v)?Math.max(min,Math.min(max,v)):fallback}
+  function start(){
+    if(document.getElementById('mainline-player'))return;
+    let audio=document.getElementById('bg-track');
+    if(!audio){audio=document.createElement('audio');audio.id='bg-track';document.body.appendChild(audio)}
+    audio.preload='none';audio.removeAttribute('autoplay');audio.muted=false;
+    const legacy=document.getElementById('audio-widget');if(legacy)legacy.remove();
+    const style=document.createElement('style');style.id='mainline-player-style';
+    style.textContent='#mainline-player{position:fixed;right:24px;bottom:20px;z-index:100;display:flex;align-items:center;gap:12px;max-width:calc(100vw - 32px);padding:9px 12px;background:rgba(16,17,18,.92);border:1px solid #343638;color:#b6b7ba;font:12px/1.4 Satoshi,Helvetica,Arial,sans-serif;box-shadow:0 5px 22px #0003;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}#mainline-player button{background:transparent;color:#f5f5f5;border:1px solid #555b60;padding:7px 10px;min-height:34px;font:inherit;cursor:pointer;white-space:nowrap}#mainline-player button:hover,#mainline-player button:focus-visible{border-color:#b8d5df;color:#b8d5df;outline-offset:3px}#mainline-player #now-playing{font:inherit;letter-spacing:0;min-width:0;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#mainline-player .ml-volume{width:72px;accent-color:#b8d5df;margin:0;cursor:pointer}body.mainline-player-mounted{padding-bottom:88px}@media(max-width:680px){#mainline-player{right:12px;bottom:12px;gap:7px;padding:8px;max-width:calc(100vw - 24px)}#mainline-player #now-playing{max-width:100px;font-size:11px}#mainline-player .ml-volume{width:52px}#mainline-player button{padding:6px 8px;font-size:11px}body.mainline-player-mounted{padding-bottom:80px}}';
+    document.head.appendChild(style);
+    const widget=document.createElement('div');widget.id='mainline-player';widget.setAttribute('role','group');widget.setAttribute('aria-label','Background music');
+    widget.innerHTML='<button id="mainline-play" type="button" aria-pressed="false">Play music</button><span id="now-playing" aria-live="polite">Music / Optional listening</span><button id="mainline-next" type="button" aria-label="Next track">Next ↗</button><input class="ml-volume" id="mainline-volume" type="range" min="0" max="1" step=".01" value=".65" aria-label="Music volume">';
+    document.body.appendChild(widget);document.body.classList.add('mainline-player-mounted');
+    const play=widget.querySelector('#mainline-play'),next=widget.querySelector('#mainline-next'),title=widget.querySelector('#now-playing'),vol=widget.querySelector('#mainline-volume');
+    let initial=read(),wanted=initial.enabled===true,index=Math.floor(clamp(initial.index,0,playlist.length-1,0)),position=clamp(initial.position,0,86400,0),volume=clamp(initial.volume,0,1,.65);
+    let loaded=-1,pendingSeek=null,attempt=0,foreground=null,leaving=false,status='';
+    audio.volume=volume;vol.value=String(volume);
+    function save(){
+      if(loaded===index&&pendingSeek===null&&Number.isFinite(audio.currentTime))position=audio.currentTime;
+      write({enabled:wanted,index,position,volume:audio.volume});
     }
-    return s;
+    function update(){
+      const playing=!audio.paused&&!audio.ended;
+      play.textContent=playing?'Pause music':foreground&&wanted?'Turn music off':wanted?'Resume music':'Play music';
+      play.setAttribute('aria-pressed',String(playing));
+      title.textContent=status||(playing?'Now playing — '+playlist[index].title:wanted?'Paused — '+playlist[index].title:'Music / '+playlist[index].title);
+      title.title=title.textContent;
+    }
+    function seek(){
+      if(pendingSeek===null||audio.readyState<1)return;
+      const target=pendingSeek;
+      try{audio.currentTime=Number.isFinite(audio.duration)?Math.min(target,Math.max(0,audio.duration-.01)):target;pendingSeek=null}catch(e){}
+    }
+    function load(){
+      if(loaded===index)return;
+      loaded=index;pendingSeek=position;audio.src=playlist[index].src;audio.load();seek();
+    }
+    async function begin(){
+      if(!wanted||foreground||leaving)return;
+      const token=++attempt;status='';load();
+      try{await audio.play();if(token!==attempt||!wanted||foreground||leaving){if(!wanted||foreground||leaving)audio.pause();return}status='';}
+      catch(e){if(token!==attempt)return;status=e&&e.name==='NotAllowedError'?'Tap Resume music to continue':'Music unavailable — try again';}
+      if(token===attempt){update();save()}
+    }
+    function stop(){wanted=false;attempt++;status='';audio.pause();update();save()}
+    function advance(){
+      attempt++;index=(index+1)%playlist.length;position=0;pendingSeek=0;loaded=-1;audio.pause();status='';
+      if(wanted&&!foreground)begin();else {audio.removeAttribute('src');audio.load();pendingSeek=null;}
+      update();save();
+    }
+    play.addEventListener('click',()=>{if(!audio.paused||(foreground&&wanted)){stop();return}wanted=true;status='';save();begin()});
+    next.addEventListener('click',advance);
+    vol.addEventListener('input',()=>{audio.volume=Number(vol.value);save()});
+    audio.addEventListener('loadedmetadata',()=>{seek();save()});
+    audio.addEventListener('timeupdate',save);
+    audio.addEventListener('play',()=>{status='';update();save()});
+    audio.addEventListener('pause',()=>{update();if(!leaving)save()});
+    audio.addEventListener('ended',()=>{if(wanted)advance()});
+    audio.addEventListener('error',()=>{if(loaded!==index)return;status='Music unavailable — try again';loaded=-1;update();save()});
+    // Native foreground cue players (e.g. Sync) get priority while playing.
+    document.addEventListener('play',e=>{if(e.target===audio||!(e.target instanceof HTMLMediaElement))return;foreground=e.target;attempt++;audio.pause();status='';update();save()},true);
+    function foregroundEnded(e){if(e.target!==foreground)return;foreground=null;update();if(wanted&&!leaving)begin()}
+    document.addEventListener('pause',foregroundEnded,true);document.addEventListener('ended',foregroundEnded,true);
+    window.addEventListener('pagehide',()=>{save();leaving=true;attempt++;audio.pause()});
+    window.addEventListener('pageshow',e=>{if(!e.persisted)return;leaving=false;const state=read();wanted=state.enabled===true;index=Math.floor(clamp(state.index,0,playlist.length-1,0));position=clamp(state.position,0,86400,0);audio.volume=clamp(state.volume,0,1,.65);vol.value=String(audio.volume);loaded=-1;pendingSeek=null;foreground=null;status='';update();if(wanted)begin()});
+    update();if(wanted)begin();
   }
-
-  function start() {
-    const audioWidget  = document.getElementById("audio-widget"),
-          audio        = document.getElementById("bg-track"),
-          muteBtn      = document.getElementById("mute-btn"),
-          skipBtn      = document.getElementById("skip-btn"),
-          wave1        = document.getElementById("wave-1"),
-          wave2        = document.getElementById("wave-2"),
-          nowPlaying   = document.getElementById("now-playing"),
-          volumeSlider = document.getElementById("volume-slider");
-
-    if (!audio || !audioWidget) return;
-
-    let shuffled;
-    try {
-      const s = JSON.parse(localStorage.getItem("mainlineAudioOrder"));
-      shuffled = Array.isArray(s) && s.every(t => playlist.some(p => p.title === t.title)) ? s : shuffle(playlist);
-    } catch { shuffled = shuffle(playlist); }
-
-    let trackIndex = parseInt(localStorage.getItem("mainlineAudioIndex"), 10);
-    if (Number.isNaN(trackIndex) || trackIndex < 0 || trackIndex >= shuffled.length) trackIndex = 0;
-
-    let savedTime   = parseFloat(localStorage.getItem("mainlineAudioTime")) || 0,
-        savedVolume = parseFloat(localStorage.getItem("mainlineAudioVolume"));
-    if (Number.isNaN(savedVolume)) savedVolume = 0.65;
-
-    audio.volume = savedVolume;
-    audio.muted  = localStorage.getItem("mainlineAudioMuted") === "true";
-    volumeSlider.value = savedVolume;
-
-    function updateNowPlaying() {
-      const t = shuffled[trackIndex];
-      nowPlaying.textContent = t ? `Now playing — ${t.title}` : "Now playing";
-    }
-
-    function updateMuteIcon() {
-      const dim = "rgba(245,245,245,0.2)", bright = "rgba(245,245,245,0.7)";
-      wave1.setAttribute("stroke", audio.muted ? dim : bright);
-      wave2.setAttribute("stroke", audio.muted ? dim : bright);
-      wave1.style.display = audio.muted ? "none" : "block";
-      wave2.style.display = audio.muted ? "none" : "block";
-    }
-
-    function loadTrack(i) { audio.src = shuffled[i].src; audio.load(); updateNowPlaying(); }
-
-    function saveAudioState() {
-      localStorage.setItem("mainlineAudioOrder",  JSON.stringify(shuffled));
-      localStorage.setItem("mainlineAudioIndex",  trackIndex);
-      localStorage.setItem("mainlineAudioTime",   audio.currentTime || 0);
-      localStorage.setItem("mainlineAudioMuted",  audio.muted);
-      localStorage.setItem("mainlineAudioVolume", audio.volume);
-    }
-
-    function nextTrack() {
-      trackIndex++; savedTime = 0;
-      if (trackIndex >= shuffled.length) { shuffled = shuffle(playlist); trackIndex = 0; }
-      loadTrack(trackIndex); audio.play(); saveAudioState();
-    }
-
-    audio.addEventListener("ended",      nextTrack);
-    audio.addEventListener("timeupdate", saveAudioState);
-    audio.addEventListener("error",      nextTrack);
-
-    const wasPlaying = localStorage.getItem("mainlineAudioPlaying") === "true";
-    function initPlayer(autoplay) {
-      loadTrack(trackIndex);
-      audio.addEventListener("loadedmetadata", () => {
-        if (savedTime > 0 && savedTime < audio.duration) audio.currentTime = savedTime;
-        if (autoplay) audio.play();
-        saveAudioState();
-      }, { once: true });
-      audioWidget.classList.add("show"); updateMuteIcon(); updateNowPlaying();
-    }
-
-    if (wasPlaying) {
-      initPlayer(true);
-    } else {
-      function startAudio() {
-        initPlayer(true);
-        document.removeEventListener("click", startAudio);
-        document.removeEventListener("touchstart", startAudio);
-      }
-      audioWidget.classList.add("show"); updateNowPlaying();
-      document.addEventListener("click", startAudio);
-      document.addEventListener("touchstart", startAudio);
-    }
-
-    muteBtn.addEventListener("click", e => { e.stopPropagation(); audio.muted = !audio.muted; updateMuteIcon(); saveAudioState(); });
-    skipBtn.addEventListener("click", e => { e.stopPropagation(); savedTime = 0; localStorage.setItem("mainlineAudioTime", 0); nextTrack(); });
-    volumeSlider.addEventListener("click", e => e.stopPropagation());
-    volumeSlider.addEventListener("input", e => {
-      audio.volume = parseFloat(e.target.value);
-      if (audio.volume > 0) audio.muted = false;
-      updateMuteIcon(); saveAudioState();
-    });
-
-    window.addEventListener("beforeunload", () => {
-      localStorage.setItem("mainlineAudioPlaying", !audio.paused && !audio.muted ? "true" : "false");
-      saveAudioState();
-    });
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", start, { once: true });
-  } else {
-    start();
-  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
