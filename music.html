@@ -72,7 +72,10 @@
       function ready(){if(settled)return;settled=true;clearTimeout(timeout)}
       timeout=setTimeout(restore,15000);
       try{
-        api.createController(slot,{width:'100%',height:152,uri:'spotify:track:'+id},c=>{
+        const trackUrl=new URL(original.src);
+        trackUrl.pathname='/track/'+id;
+        trackUrl.searchParams.set('theme','0');
+        api.createController(slot,{width:'100%',height:152,url:trackUrl.href,theme:'dark'},c=>{
           if(settled){try{c.destroy()}catch(e){}return}
           controller=c;
           c.addListener('ready',ready);
