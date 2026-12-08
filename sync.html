@@ -925,6 +925,18 @@ renderCues();
   // Original Snow Particle Configs
   const SNOW_COUNT = 140;
   const snowParticles = [];
+    // Honor the same site-wide snow preference without changing the artwork itself.
+    const snowMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let showSnow = true;
+    function refreshSnowPreference(){
+      let value=null;try{value=localStorage.getItem('mainlineSnowPreferenceV1')}catch(e){}
+      showSnow=value!=='off'&&!snowMotion.matches;
+    }
+    refreshSnowPreference();
+    window.addEventListener('storage',e=>{if(e.key==='mainlineSnowPreferenceV1'||e.key===null)refreshSnowPreference()});
+    window.addEventListener('pageshow',refreshSnowPreference);
+    if(snowMotion.addEventListener)snowMotion.addEventListener('change',refreshSnowPreference);
+
   for(let i = 0; i < SNOW_COUNT; i++){
     snowParticles.push({
       x: Math.random() * window.innerWidth,
@@ -1093,7 +1105,7 @@ renderCues();
 
     // 6. EXACT ORIGINAL MARINE SNOW FALL LAYER (.62 overall modifier factored)
     ctx.fillStyle = 'rgba(230,255,255,' + (0.58 * 0.62) + ')';
-    snowParticles.forEach(p => {
+    if(showSnow) snowParticles.forEach(p => {
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2, false);
       ctx.fill();
