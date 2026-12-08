@@ -164,7 +164,21 @@
     }
   }
 
+
+    // Honor the same site-wide snow preference without changing the artwork itself.
+    const snowMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let showSnow = true;
+    function refreshSnowPreference(){
+      let value=null;try{value=localStorage.getItem('mainlineSnowPreferenceV1')}catch(e){}
+      showSnow=value!=='off'&&!snowMotion.matches;
+    }
+    refreshSnowPreference();
+    window.addEventListener('storage',e=>{if(e.key==='mainlineSnowPreferenceV1'||e.key===null)refreshSnowPreference()});
+    window.addEventListener('pageshow',refreshSnowPreference);
+    if(snowMotion.addEventListener)snowMotion.addEventListener('change',refreshSnowPreference);
+
   function drawSnow() {
+    if (!showSnow) return;
     var W = canvas.width, H = canvas.height;
     ctx.fillStyle = "rgba(230,255,255,0.6)";
     for (var i = 0; i < flakes.length; i++) {
