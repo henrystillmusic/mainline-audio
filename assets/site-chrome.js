@@ -14,9 +14,8 @@
  *   </footer>
  *
  * The home link stays in the markup rather than being generated. It is both the
- * no-JS fallback and the page's chosen treatment (text wordmark, or the logo
- * image used by the product and legal pages), so there is no second source of
- * truth for it. If this script never runs, every page still has a working link
+ * no-JS fallback and uses the same typographic wordmark throughout the site,
+ * so there is no second source of truth for it. If this script never runs, every page still has a working link
  * home and a working Privacy Policy link — reduced navigation, not none.
  *
  * sync.html and thankyou.html deliberately do not participate.
