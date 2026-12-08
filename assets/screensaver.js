@@ -175,6 +175,7 @@
     refreshSnowPreference();
     window.addEventListener('storage',e=>{if(e.key==='mainlineSnowPreferenceV1'||e.key===null)refreshSnowPreference()});
     window.addEventListener('pageshow',refreshSnowPreference);
+    window.addEventListener('mainline:snow-preference',refreshSnowPreference);
     if(snowMotion.addEventListener)snowMotion.addEventListener('change',refreshSnowPreference);
 
   function drawSnow() {
