@@ -197,7 +197,7 @@ h1.gradient-headline { margin-bottom: 0.26em; }
       </div>
       <div class="tfl-card">
         <div class="tfl-card-name">Drive</div>
-        <div class="tfl-card-desc">0 to 24&nbsp;dB into that band's curve. How hard the band is pushed, and nothing else in the plug-in changes with it.</div>
+        <div class="tfl-card-desc">0 to 24&nbsp;dB into that band's curve. How hard the band is pushed, and nothing else in the plugin changes with it.</div>
       </div>
       <div class="tfl-card">
         <div class="tfl-card-name">Mix</div>
@@ -257,14 +257,14 @@ h1.gradient-headline { margin-bottom: 0.26em; }
       </div>
       <div class="tfl-card">
         <div class="tfl-card-name">Global Mix</div>
-        <div class="tfl-card-desc">0% to 100% over the whole plug-in, dialing between the input and everything the three bands did &mdash; transparent at 0%, though Bypass gives you the true untouched signal. Independent of the per-band Mix controls, which stay exactly as you set them.</div>
+        <div class="tfl-card-desc">0% to 100% over the whole plugin, dialing between the input and everything the three bands did &mdash; transparent at 0%, though Bypass gives you the true untouched signal. Independent of the per-band Mix controls, which stay exactly as you set them.</div>
       </div>
       <div class="tfl-card">
         <div class="tfl-card-name">Metering</div>
         <div class="tfl-card-desc">Stereo peak meters on the input and the output, with peak hold. A channel that went over keeps a red marker on its own well until you click to clear it.</div>
       </div>
     </div>
-    <p class="tfl-note">A fixed output stage holds the plug-in's own output at full scale so a hard drive setting cannot leave the plug-in above 0&nbsp;dBFS. It has no control, never touches a signal below &minus;1&nbsp;dBFS, and is protection rather than a mastering limiter. The output meter&rsquo;s clip marker lights whenever the output would otherwise have gone over 0&nbsp;dBFS.</p>
+    <p class="tfl-note">A fixed output stage holds the plugin's own output at full scale so a hard drive setting cannot leave the plugin above 0&nbsp;dBFS. It has no control, never touches a signal below &minus;1&nbsp;dBFS, and is protection rather than a mastering limiter. The output meter&rsquo;s clip marker lights whenever the output would otherwise have gone over 0&nbsp;dBFS.</p>
   </div>
 
   <div class="divider"></div>
@@ -289,7 +289,7 @@ h1.gradient-headline { margin-bottom: 0.26em; }
       </div>
       <div class="tfl-card">
         <div class="tfl-card-name">Bypass</div>
-        <div class="tfl-card-desc">A host-visible bypass parameter, so your DAW's own bypass and the plug-in's own control are the same thing. Bypassed output is the input, delayed by exactly the reported latency.</div>
+        <div class="tfl-card-desc">A host-visible bypass parameter, so your DAW's own bypass and the plugin's own control are the same thing. Bypassed output is the input, delayed by exactly the reported latency.</div>
       </div>
     </div>
   </div>
@@ -401,11 +401,11 @@ h1.gradient-headline { margin-bottom: 0.26em; }
     </details>
     <details>
       <summary>Does Auto Gain change my Output Trim?</summary>
-      <p>No. Auto Gain measures the processed signal against the unprocessed band sum and applies its compensation before Output Trim, so the number in the Output Trim field is always the one you set. It is off by default, and switching it off returns the plug-in to exactly the level it had without it.</p>
+      <p>No. Auto Gain measures the processed signal against the unprocessed band sum and applies its compensation before Output Trim, so the number in the Output Trim field is always the one you set. It is off by default, and switching it off returns the plugin to exactly the level it had without it.</p>
     </details>
     <details>
       <summary>Is the output stage a limiter?</summary>
-      <p>No. It is a fixed safety stage that keeps the plug-in's own output from exceeding full scale at extreme drive settings. It has no control and it never touches a signal below &minus;1&nbsp;dBFS. It is not a mastering limiter and is not intended as one. The output meter&rsquo;s clip marker lights whenever the output would otherwise have gone over 0&nbsp;dBFS.</p>
+      <p>No. It is a fixed safety stage that keeps the plugin's own output from exceeding full scale at extreme drive settings. It has no control and it never touches a signal below &minus;1&nbsp;dBFS. It is not a mastering limiter and is not intended as one. The output meter&rsquo;s clip marker lights whenever the output would otherwise have gone over 0&nbsp;dBFS.</p>
     </details>
     <details>
       <summary>Does it add latency?</summary>
