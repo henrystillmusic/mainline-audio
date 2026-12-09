@@ -32,8 +32,9 @@
       @media (max-width: 700px) { .reel-page { padding: 48px 20px 60px; } .reel-notes { grid-template-columns: repeat(2, 1fr); row-gap: 34px; } .note { padding: 0 14px; } .note:nth-child(2) { border-right: 0; } }
       @media (max-width: 420px) { .reel-caption { flex-direction: column; gap: 6px; } .reel-notes { grid-template-columns: 1fr; } .note, .note:nth-child(2) { border-right: 0; } }
     </style>
-  </head>
-  <body data-page="sound-design-reel">
+  <link rel="stylesheet" href="/assets/footer.css?v=20261209">
+</head>
+  <body data-page="sound-design-reel" id="top">
     <canvas id="snow"></canvas>
     <div class="site">
       <nav data-site-nav aria-label="Main navigation"><a class="nav-home" href="index.html">Mainline Audio</a></nav>
@@ -58,10 +59,15 @@
         </section>
         <section class="contact"><p>Contact</p><a href="mailto:henry@mainline-audio.com">henry@mainline-audio.com</a></section>
       </main>
-      <footer data-site-footer><a class="footer-link" href="privacy-policy.html">Privacy Policy</a></footer>
+      <footer class="mainline-footer" data-mainline-footer data-site-footer>
+  <div class="ml-footer-brand"><a class="ml-footer-name" href="index.html">Mainline Audio</a><span class="ml-footer-tagline">Sound by design.</span></div>
+  <div class="ml-footer-nav"><a href="mastering.html">Mastering</a><a href="dsp.html">DSP</a><a href="music.html">Music</a><a href="https://www.instagram.com/henrystill/" target="_blank" rel="noopener">Instagram</a></div>
+  <div class="ml-footer-utility"><a href="mailto:support@mainline-audio.com">Support</a><a href="notes.html">Technical Notes</a><a href="privacy-policy.html">Privacy Policy</a></div>
+  <div class="ml-footer-bottom"><span>© 2026 Mainline Audio</span><div class="ml-footer-controls"><div class="mainline-snow-footer"><button id="snow-toggle" class="mainline-snow-toggle" type="button" aria-pressed="true">Snow on</button></div><a href="#top">Back to top ↑</a></div></div>
+</footer>
     </div>
-    <script src="/assets/snow.js"></script>
-    <script src="/assets/site-chrome.js"></script>
+    <script src="/assets/snow.js?v=20261209-footer"></script>
+    <script src="/assets/site-chrome.js?v=20261209-footer"></script>
     <script src="/assets/screensaver.js"></script>
   </body>
 </html>
