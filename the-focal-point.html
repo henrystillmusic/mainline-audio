@@ -117,8 +117,9 @@
     @keyframes bfstrip { 0%,45%{transform:translateX(-50%) rotate(24deg)} 75%,100%{transform:translateX(50%) rotate(24deg)} }
     @media(max-width:640px){.black-friday-strip{width:calc(100% - 32px);padding:11px 14px}.black-friday-strip a{display:inline-block;margin-left:0}}
   </style>
+<link rel="stylesheet" href="/assets/footer.css?v=20261209">
 </head>
-<body data-page="">
+<body data-page="" id="top">
 <canvas id="snow" aria-hidden="true"></canvas>
 <div class="site">
 
@@ -387,25 +388,22 @@
     </details>
   </section>
 
-  <footer data-site-footer>
-    <div class="footer-links-row">
-      <span class="footer-link">Also in Mainline Audio DSP:</span>
-      <a class="footer-link" href="the-final-word.html">The Final Word</a>
-      <a class="footer-link" href="the-fine-line.html">The Fine Line</a>
-      <a class="footer-link" href="the-last-look.html">The Last Look</a>
-      <a class="footer-link" href="the-main-drift.html">The Main Drift</a>
-      <a class="footer-link" href="the-main-squeeze.html">The Main Squeeze</a>
-      <a class="footer-link" href="the-parallax.html">The Parallax</a>
-      <a class="footer-link" href="the-spark-plug.html">The Spark Plug</a>
+  <footer class="mainline-footer" data-mainline-footer data-site-footer>
+  <div class="ml-footer-brand"><a class="ml-footer-name" href="index.html">Mainline Audio</a><span class="ml-footer-tagline">Sound by design.</span></div>
+  <div class="ml-footer-nav"><a href="mastering.html">Mastering</a><a href="dsp.html">DSP</a><a href="music.html">Music</a><a href="https://www.instagram.com/henrystill/" target="_blank" rel="noopener">Instagram</a></div>
+  <div class="ml-footer-related">
+      <span>Also in Mainline Audio DSP:</span>
+      <a href="the-final-word.html">The Final Word</a>
+      <a href="the-fine-line.html">The Fine Line</a>
+      <a href="the-last-look.html">The Last Look</a>
+      <a href="the-main-drift.html">The Main Drift</a>
+      <a href="the-main-squeeze.html">The Main Squeeze</a>
+      <a href="the-parallax.html">The Parallax</a>
+      <a href="the-spark-plug.html">The Spark Plug</a>
     </div>
-    <div class="footer-links-row">
-      <a class="footer-link" href="mailto:support@mainline-audio.com">Support</a>
-      <a class="footer-link" href="license-agreement.html">License Agreement</a>
-      <a class="footer-link" href="refund-policy.html">Refund Policy</a>
-      <a class="footer-link" href="privacy-policy.html">Privacy Policy</a><a class="footer-link" href="notes.html">Technical Notes</a>
-    </div>
-    <a class="footer-link" href="https://mainline-audio.com" target="_blank" rel="noopener">mainline-audio.com</a>
-  </footer>
+  <div class="ml-footer-utility"><a href="mailto:support@mainline-audio.com">Support</a><a href="notes.html">Technical Notes</a><a href="privacy-policy.html">Privacy Policy</a><a href="license-agreement.html">License Agreement</a><a href="refund-policy.html">Refund Policy</a></div>
+  <div class="ml-footer-bottom"><span>© 2026 Mainline Audio</span><div class="ml-footer-controls"><div class="mainline-snow-footer"><button id="snow-toggle" class="mainline-snow-toggle" type="button" aria-pressed="true">Snow on</button></div><a href="#top">Back to top ↑</a></div></div>
+</footer>
 
 </div>
 
@@ -475,8 +473,8 @@
 
 </script>
 <script src="/assets/player.js"></script>
-<script src="/assets/snow.js?v=20261208-quiet"></script>
-<script src="/assets/site-chrome.js"></script>
+<script src="/assets/snow.js?v=20261209-footer"></script>
+<script src="/assets/site-chrome.js?v=20261209-footer"></script>
 <script src="/assets/screensaver.js"></script>
 </body>
 </html>
