@@ -473,8 +473,9 @@
 
 .brand .wordmark{font-family:Satoshi,Helvetica,Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;white-space:nowrap;color:#f5f5f5;text-decoration:none;line-height:1.65}.brand .wordmark:hover,.brand .wordmark:focus-visible{color:#b8d5df}
 </style>
+<link rel="stylesheet" href="/assets/footer.css?v=20261209">
 </head>
-<body>
+<body id="top">
 
 <canvas id="canvas-layer"></canvas>
 
@@ -678,12 +679,13 @@
     100% One-Stop Clear (Master & Publishing). Custom edits, stems, and alternate versions upon request.
   </div>
 
-<footer class="contact" id="contact">
-    <a href="index.html" style="text-decoration: none; color: inherit;">Mainline Audio</a>
-    <a href="mailto:henry@mainline-audio.com">henry@mainline-audio.com</a>
-    <a href="https://instagram.com/henrystill/" target="_blank" rel="noopener">Instagram</a>
-    <a href="privacy-policy.html">Privacy Policy</a>
-  </footer>
+<footer class="mainline-footer contact" data-mainline-footer data-site-footer id="contact">
+  <div class="ml-footer-brand"><a class="ml-footer-name" href="index.html">Mainline Audio</a><span class="ml-footer-tagline">Sound by design.</span></div>
+  <div class="ml-footer-nav"><a href="mastering.html">Mastering</a><a href="dsp.html">DSP</a><a href="music.html">Music</a><a href="https://www.instagram.com/henrystill/" target="_blank" rel="noopener">Instagram</a></div>
+  
+  <div class="ml-footer-utility"><a href="mailto:support@mainline-audio.com">Support</a><a href="notes.html">Technical Notes</a><a href="privacy-policy.html">Privacy Policy</a><a href="mailto:henry@mainline-audio.com">henry@mainline-audio.com</a></div>
+  <div class="ml-footer-bottom"><span>© 2026 Mainline Audio</span><div class="ml-footer-controls"><div class="mainline-snow-footer"><button id="snow-toggle" class="mainline-snow-toggle" type="button" aria-pressed="true">Snow on</button></div><a href="#top">Back to top ↑</a></div></div>
+</footer>
 </main>
 
 <div class="player" id="player">
@@ -1120,6 +1122,6 @@ renderCues();
 </script>
 <script src="/assets/screensaver.js"></script>
 <script src="/assets/player.js"></script>
-<script src="/assets/snow.js?v=20261208-footer"></script>
+<script src="/assets/snow.js?v=20261209-footer"></script>
 </body>
 </html>
