@@ -74,7 +74,7 @@
 
   function renderFooterBase() {
     var footer = document.querySelector("[data-site-footer]");
-    if (!footer) return;
+    if (!footer || footer.hasAttribute("data-mainline-footer")) return;
 
     /* Pages whose own footer content already links the privacy policy (legal and
        product pages) must not get a second copy. */

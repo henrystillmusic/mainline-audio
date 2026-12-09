@@ -1,0 +1,29 @@
+/* Mainline Audio — shared editorial footer. Scoped to site footers only. */
+html body footer.mainline-footer[data-mainline-footer][data-site-footer] {
+  box-sizing:border-box; display:block; width:100%; border-top:1px solid #303235;
+  padding:30px 0 32px; margin-top:24px; text-align:left; position:relative; z-index:2;
+  font:500 12px/1.55 Satoshi,Helvetica,Arial,sans-serif;
+  color:#a5a9ad; letter-spacing:0; text-transform:none;
+}
+.mainline-footer .ml-footer-brand { display:flex; flex-direction:column; align-items:flex-start; gap:2px; margin:0 0 24px; }
+.mainline-footer .ml-footer-name { color:#e8eaee; font-size:clamp(24px,3vw,34px); font-weight:500; line-height:1.12; letter-spacing:-.045em; }
+.mainline-footer .ml-footer-tagline { color:#b8d5df; font-size:15px; letter-spacing:-.01em; }
+.mainline-footer a { color:#c3c5c7; text-decoration:none; border:0; background:none; padding:0; font:inherit; letter-spacing:inherit; text-transform:none; }
+.mainline-footer a:hover,.mainline-footer a:focus-visible { color:#b8d5df; }
+.mainline-footer .ml-footer-nav,.mainline-footer .ml-footer-utility,.mainline-footer .ml-footer-related { display:flex; align-items:baseline; flex-wrap:wrap; gap:10px 22px; margin:0 0 14px; padding:0; }
+.mainline-footer .ml-footer-nav { font-size:12px; }
+.mainline-footer .ml-footer-utility,.mainline-footer .ml-footer-related { font-size:11px; color:#96999e; }
+.mainline-footer .ml-footer-utility a,.mainline-footer .ml-footer-related a { color:#96999e; }
+.mainline-footer .ml-footer-related { margin:0 0 20px; }
+.mainline-footer .ml-footer-bottom { border-top:1px solid #303235; padding-top:16px; display:flex; align-items:center; justify-content:space-between; gap:12px 20px; flex-wrap:wrap; color:#a5a9ad; font-size:10px; }
+.mainline-footer .ml-footer-controls { display:flex; align-items:center; flex-wrap:wrap; gap:16px; margin-left:auto; }
+.mainline-footer .mainline-snow-footer { display:flex; width:auto; flex:0 0 auto; order:0; margin:0; }
+.mainline-footer #snow-toggle { font:500 10px/1.5 Satoshi,Helvetica,Arial,sans-serif; color:#a5a9ad; background:transparent; border:1px solid #343638; padding:6px 12px; border-radius:0; cursor:pointer; }
+.mainline-footer #snow-toggle[hidden] { display:none; }
+html body footer.mainline-footer.contact[data-mainline-footer][data-site-footer] { margin-bottom:80px; }
+@media(max-width:600px) {
+  html body footer.mainline-footer[data-mainline-footer][data-site-footer] { padding-top:24px; }
+  .mainline-footer .ml-footer-brand { margin-bottom:20px; }
+  .mainline-footer .ml-footer-nav,.mainline-footer .ml-footer-utility,.mainline-footer .ml-footer-related { gap:10px 16px; }
+  .mainline-footer .ml-footer-controls { margin-left:0; }
+}

@@ -18,7 +18,7 @@
     const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
     let preference=readPreference(),running=false,particles=[],frame=0;
     let toggle=document.getElementById('snow-toggle')||document.querySelector('.mainline-snow-toggle');
-    const footer=document.querySelector('footer');
+    const footer=document.querySelector('[data-mainline-footer]')||document.querySelector('footer[data-site-footer]')||document.querySelector('footer');
     if(footer){
       if(!toggle)toggle=document.createElement('button');
       toggle.id='snow-toggle';
