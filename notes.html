@@ -104,14 +104,17 @@
     }
     .note-row:hover .note-cta, .note-row:focus-visible .note-cta { color: var(--text-primary); }
 
-    footer { text-align: center; padding: 72px 48px 44px; }
+    /* Match the shared editorial footer gutters. */
+    html body[data-page] footer.mainline-footer[data-mainline-footer][data-site-footer] { width: calc(100% - 112px); max-width: 1280px; margin: 72px auto 0; }
+    @media (max-width: 900px) { html body[data-page] footer.mainline-footer[data-mainline-footer][data-site-footer] { width: calc(100% - 64px); } }
+    @media (max-width: 680px) { html body[data-page] footer.mainline-footer[data-mainline-footer][data-site-footer] { width: calc(100% - 40px); } }
 
     @media (max-width: 768px) {
       .hero { padding: 40px 28px 48px; }
       .notes-list { margin-top: 40px; }
       .note-row { padding: 28px 24px; }
       .note-title { font-size: 18px; }
-      footer { padding: 48px 28px 36px; }
+      html body[data-page] footer.mainline-footer[data-mainline-footer][data-site-footer] { margin-top: 48px; }
     }
   </style>
 <link rel="stylesheet" href="/assets/footer.css?v=20261209">
