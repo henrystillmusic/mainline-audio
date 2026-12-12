@@ -1,0 +1,312 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="robots" content="noindex,nofollow"><title>LUNA Shortcuts — Keyboard Map</title><style>
+      :root {
+        --bg: #eceae4;
+        --bg-panel: #ffffff;
+        --ink: #1c1e20;
+        --ink-soft: #55534c;
+        --line: #d8d4c9;
+        --console: #141518;
+        --console-edge: #2c2e33;
+        --key-face: #26282d;
+        --key-face-hi: #303338;
+        --key-ink: #e8e6df;
+        --key-sub: #9b978a;
+        --lcd-bg: #0d0f0c;
+        --lcd-ink: #f0b64a;
+        --lcd-dim: #8a6a2f;
+        --c-transport: #e8a33d;
+        --c-editing: #2fae9d;
+        --c-nav: #5b8dd9;
+        --c-mixing: #dd6a52;
+        --c-session: #a79b7d;
+        --chip-bg: #f4f2ec;
+        --row-hover: #f7f5ef;
+        --accent: #b97e1e;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f1012;
+          --bg-panel: #17181b;
+          --ink: #eceade;
+          --ink-soft: #a3a094;
+          --line: #2b2c30;
+          --chip-bg: #1e1f23;
+          --row-hover: #1c1d20;
+          --accent: #e8a33d;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: system-ui, sans-serif;
+        font-size: 16px;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; }
+
+      /* ---------- Header ---------- */
+      header.top { margin-bottom: 22px; }
+      .topline {
+        display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 18px;
+        justify-content: space-between;
+      }
+      h1 {
+        font-family: system-ui, sans-serif;
+        font-size: clamp(30px, 5vw, 46px);
+        font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; margin: 0;
+      }
+      h1 .thin { font-weight: 500; color: var(--ink-soft); }
+      .meta {
+        font-family: ui-monospace, Menlo, monospace; font-size: 12.5px;
+        color: var(--ink-soft); white-space: nowrap;
+      }
+      .lede { max-width: 640px; color: var(--ink-soft); margin: 10px 0 0; font-size: 16.5px; }
+      .lede strong { color: var(--ink); font-weight: 600; }
+
+      .legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+      .legend button {
+        display: inline-flex; align-items: center; gap: 8px;
+        font-family: system-ui, sans-serif; font-size: 13.5px; font-weight: 500;
+        padding: 8px 14px; min-height: 38px; border-radius: 999px;
+        border: 1px solid var(--line); background: var(--bg-panel); color: var(--ink);
+        cursor: pointer;
+      }
+      .legend button .dot { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+      .legend button[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+      .legend button.all[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+
+      /* ---------- Console / keyboard ---------- */
+      .console {
+        margin-top: 22px;
+        background: linear-gradient(180deg, #1d1f23, var(--console) 18%);
+        border: 1px solid #000;
+        border-radius: 18px;
+        padding: 20px 20px 16px;
+        box-shadow: 0 24px 50px -18px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.07);
+      }
+      .console-head {
+        display: flex; justify-content: space-between; align-items: center;
+        padding: 0 2px 14px; gap: 12px;
+      }
+      .console-head .brand {
+        font-family: ui-monospace, Menlo, monospace; font-size: 11.5px; letter-spacing: .18em;
+        color: #8f8c81; text-transform: uppercase;
+      }
+      .console-head .lights { display: flex; gap: 6px; align-items: center; }
+      .lights i { width: 8px; height: 8px; border-radius: 50%; background: #3a3c41; display: block; }
+      .lights i.on { background: var(--c-transport); box-shadow: 0 0 8px rgba(232,163,61,.8); }
+      .lights span { font-family: ui-monospace, Menlo, monospace; font-size: 10.5px; color: #6d6a60; letter-spacing: .12em; margin-left: 4px; }
+
+      .kb { display: flex; flex-direction: column; gap: 6px; }
+      .kb-row { display: flex; gap: 6px; }
+      .key {
+        flex: var(--w, 1) 1 0; min-width: 0;
+        background: linear-gradient(180deg, var(--key-face-hi), var(--key-face));
+        border: 1px solid #101114;
+        border-bottom: 3px solid #0a0b0c;
+        border-radius: 8px;
+        color: var(--key-ink);
+        padding: 7px 4px 6px;
+        text-align: center;
+        cursor: default;
+        user-select: none;
+        position: relative;
+        min-height: 54px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+      }
+      .key .cap { font-family: ui-monospace, Menlo, monospace; font-size: 15px; font-weight: 600; line-height: 1.1; }
+      .key .fn {
+        font-size: 9.5px; line-height: 1.15; color: var(--key-sub);
+        font-weight: 500; letter-spacing: .01em; max-width: 100%;
+        overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 2px;
+      }
+      .key.has { cursor: pointer; }
+      .key.has::after {
+        content: ""; position: absolute; left: 50%; transform: translateX(-50%); bottom: 4px;
+        width: 14px; height: 3px; border-radius: 2px; background: var(--kc, transparent);
+      }
+      .key.has:hover { background: linear-gradient(180deg, #3a3d44, #2e3036); }
+      .key.active {
+        background: linear-gradient(180deg, #45484f, #35383e);
+        border-bottom-color: var(--kc, #0a0b0c);
+        box-shadow: 0 0 0 2px var(--kc, transparent), 0 6px 16px -6px rgba(0,0,0,.7);
+      }
+      .key.flash { background: linear-gradient(180deg, #55585f, #3d4046); }
+      .key[data-cat="transport"] { --kc: var(--c-transport); }
+      .key[data-cat="editing"]   { --kc: var(--c-editing); }
+      .key[data-cat="nav"]       { --kc: var(--c-nav); }
+      .key[data-cat="mixing"]    { --kc: var(--c-mixing); }
+      .key[data-cat="session"]   { --kc: var(--c-session); }
+      .key.wide-label .cap { font-size: 12px; letter-spacing: .04em; }
+      .key.space { justify-content: center; }
+      .key.space .fn { font-size: 10.5px; color: var(--key-ink); font-family: ui-monospace, Menlo, monospace; letter-spacing: .14em; }
+
+      /* LCD readout */
+      .lcd {
+        margin-top: 14px;
+        background: var(--lcd-bg);
+        border: 1px solid #000; border-radius: 10px;
+        box-shadow: inset 0 2px 10px rgba(0,0,0,.85), inset 0 0 0 1px rgba(240,182,74,.08);
+        padding: 13px 16px;
+        font-family: ui-monospace, Menlo, monospace;
+        min-height: 58px;
+        display: flex; align-items: center; gap: 14px;
+      }
+      .lcd .lcd-tag {
+        flex: none; font-size: 10px; letter-spacing: .16em; color: var(--lcd-dim);
+        border: 1px solid rgba(240,182,74,.25); border-radius: 4px; padding: 3px 6px;
+      }
+      .lcd .lcd-text { color: var(--lcd-ink); font-size: 14.5px; line-height: 1.45; }
+      .lcd .lcd-text b { font-weight: 600; }
+      .lcd .lcd-text .dim { color: #b98c34; }
+      .lcd button {
+        margin-left: auto; flex: none;
+        font-family: ui-monospace, Menlo, monospace; font-size: 12px;
+        background: transparent; color: var(--lcd-ink);
+        border: 1px solid rgba(240,182,74,.4); border-radius: 6px;
+        padding: 8px 12px; min-height: 36px; cursor: pointer; display: none;
+      }
+      .lcd button.show { display: block; }
+
+      .kb-hint { margin: 12px 2px 0; font-size: 13px; color: var(--ink-soft); }
+      .kb-hint kbd {
+        font-family: ui-monospace, Menlo, monospace; font-size: 12px;
+        background: var(--chip-bg); border: 1px solid var(--line); border-bottom-width: 2px;
+        border-radius: 5px; padding: 1px 6px;
+      }
+
+      /* ---------- Controls ---------- */
+      .controls {
+        display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+        margin: 30px 0 6px;
+      }
+      .search { flex: 1 1 260px; position: relative; }
+      .search input {
+        width: 100%; font: inherit; font-size: 15.5px;
+        padding: 11px 14px 11px 40px; min-height: 46px;
+        border-radius: 10px; border: 1px solid var(--line);
+        background: var(--bg-panel); color: var(--ink);
+      }
+      .search input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+      .search svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--ink-soft); }
+      .count { font-family: ui-monospace, Menlo, monospace; font-size: 13px; color: var(--ink-soft); white-space: nowrap; }
+
+      /* ---------- Directory ---------- */
+      .group { margin-top: 30px; }
+      .group-head { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+      .group-head .swatch { width: 12px; height: 12px; border-radius: 3.5px; flex: none; }
+      .group-head h2 {
+        font-family: system-ui, sans-serif; font-size: 19px; font-weight: 700;
+        letter-spacing: -0.01em; margin: 0;
+      }
+      .group-head .gcount { font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: var(--ink-soft); }
+      .rows { border-top: 1px solid var(--line); }
+      .row {
+        display: grid; grid-template-columns: 218px 1fr; gap: 6px 20px;
+        padding: 11px 10px; border-bottom: 1px solid var(--line);
+        align-items: baseline; border-radius: 4px;
+      }
+      .row:hover { background: var(--row-hover); }
+      .row.hl { background: var(--row-hover); box-shadow: inset 3px 0 0 var(--gc, var(--accent)); }
+      .combo { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+      .combo kbd {
+        font-family: ui-monospace, Menlo, monospace; font-size: 13px; font-weight: 600;
+        background: var(--bg-panel); border: 1px solid var(--line); border-bottom-width: 2.5px;
+        border-radius: 6px; padding: 3px 8px; min-height: 28px;
+        display: inline-flex; align-items: center;
+      }
+      .combo .plus { color: var(--ink-soft); font-size: 12px; }
+      .combo .or { font-family: ui-monospace, Menlo, monospace; font-size: 11px; color: var(--ink-soft); margin: 0 2px; }
+      .action { font-weight: 600; font-size: 15.5px; }
+      .note { color: var(--ink-soft); font-size: 13.5px; display: block; margin-top: 1px; }
+      .empty {
+        display: none; padding: 34px 16px; text-align: center; color: var(--ink-soft);
+        border: 1px dashed var(--line); border-radius: 12px; margin-top: 24px;
+      }
+      .empty.show { display: block; }
+
+      /* ---------- Focus strip ---------- */
+      .focus-strip {
+        margin-top: 44px; background: var(--bg-panel); border: 1px solid var(--line);
+        border-radius: 16px; padding: 22px 22px 18px;
+      }
+      .focus-strip h2 { font-family: system-ui, sans-serif; font-size: 21px; font-weight: 700; margin: 0 0 6px; letter-spacing: -0.01em; }
+      .focus-strip p { color: var(--ink-soft); margin: 0 0 16px; max-width: 680px; font-size: 15px; }
+      .focus-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 8px; }
+      .fkey {
+        border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px;
+        background: var(--chip-bg);
+      }
+      .fkey .fk {
+        font-family: ui-monospace, Menlo, monospace; font-weight: 600; font-size: 16px;
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 32px; height: 32px; border-radius: 7px; margin-bottom: 6px;
+        background: var(--bg-panel); border: 1px solid var(--line); border-bottom-width: 2.5px;
+      }
+      .fkey .fa { font-size: 13px; font-weight: 500; line-height: 1.3; display: block; }
+
+      footer.foot {
+        margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line);
+        color: var(--ink-soft); font-size: 13.5px; display: flex; flex-wrap: wrap; gap: 6px 22px;
+      }
+
+      @media (max-width: 720px) {
+        .wrap { padding: 20px 12px 48px; }
+        .console { padding: 14px 10px 12px; border-radius: 14px; }
+        .kb { gap: 4px; } .kb-row { gap: 4px; }
+        .key { min-height: 42px; padding: 4px 1px; border-radius: 6px; }
+        .key .cap { font-size: 12px; }
+        .key .fn { display: none; }
+        .key.space .fn { display: block; font-size: 9px; }
+        .key.wide-label .cap { font-size: 8.5px; }
+        .row { grid-template-columns: 1fr; gap: 4px; padding: 12px 6px; }
+        .lcd .lcd-tag { display: none; }
+        .lcd .lcd-text { font-size: 13px; }
+      }
+      @media print {
+        .legend, .controls, .kb-hint, .lcd button { display: none; }
+        .console { box-shadow: none; }
+        body { background: #fff; }
+      }
+    
+:root{--c-midi:#a58be0;--c-browser:#7aa4a9;--c-beta:#cd9ac2}
+.key[data-cat="midi"]{--kc:var(--c-midi)} .key[data-cat="browser"]{--kc:var(--c-browser)} .key[data-cat="beta"]{--kc:var(--c-beta)}
+.key:focus-visible,button:focus-visible{outline:2px solid var(--c-transport);outline-offset:2px}
+.key{font:inherit} .key.active{--kc:#e8a33d} .key .fn{padding-bottom:4px} .lcd-text{overflow-wrap:anywhere} .lcd{align-items:flex-start} .legend button{font:inherit;font-size:13px} .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.tools button{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:8px;padding:9px 12px;background:var(--bg-panel);color:var(--ink);cursor:pointer}.tools button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.focus-strip{margin-top:22px}.focus-strip p{margin:6px 0 12px}.focus-grid{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}.foot a{color:inherit}.scope{font-size:13px;color:var(--ink-soft);margin-top:8px}.tag{font-size:10px;letter-spacing:.07em;margin-left:8px;color:var(--ink-soft);font-weight:500}.key[disabled]{opacity:.75}.key.wide-label .cap{font-size:11px}.kb-scroll{overflow-x:auto;padding:3px}.kb{min-width:650px}.row{grid-template-columns:minmax(185px,260px) 1fr}.row[hidden]{display:none}
+@media(max-width:720px){.row{grid-template-columns:1fr}.kb{min-width:650px}.key .fn{display:block}.lights span{display:none}.lcd{flex-wrap:wrap}.lcd button{margin-left:0}}
+@media print{ :root{--bg:#fff;--bg-panel:#fff;--ink:#151515;--ink-soft:#444;--line:#ddd;--row-hover:#fff} .wrap{padding:0;max-width:none}.console,.tools,.scope,.legend,.kb-hint,.controls{display:none!important}.group{margin-top:16px}.group-head{break-after:avoid}.row{break-inside:avoid;padding:5px 2px;grid-template-columns:180px 1fr}.combo kbd{padding:1px 4px;min-height:0}.focus-strip{break-inside:avoid}.note{font-size:11px}.action{font-size:12px}h1{font-size:28px}.foot{font-size:10px}.group-head h2{font-size:15px} }
+
+.mode-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:18px 0 12px;padding:13px 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg-panel)}.mode-copy{flex:1;min-width:220px}.mode-copy strong{display:block;font-size:14px}.mode-copy p{margin:2px 0 0;color:var(--ink-soft);font-size:13px}.mode-options{display:flex;gap:5px}.mode-options button{font:inherit;font-size:13px;font-weight:600;padding:8px 15px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);cursor:pointer}.mode-options button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.mode-print{display:none}@media print{.mode-bar{display:none}.mode-print{display:block;font-size:12px;margin:8px 0}}
+</style></head><body><div class="wrap"><header class="top"><div class="topline"><h1>LUNA Shortcuts <span class="thin">/ Keyboard Map</span></h1><div class="meta">macOS · default LUNA mapping · 52 ENTRIES</div></div><p class="lede">A curated keyboard reference. <strong>Tap a lit key</strong> or press a shortcut combination. <a href="notes.html">Technical Notes ↗</a></p><nav class="legend" id="legend" aria-label="Filter by category"></nav></header><section class="console"><div class="console-head"><div class="brand">Mainline · Shortcut Console</div><div class="lights"><i class="on"></i><i></i><i></i><span>KEYBOARD READY</span></div></div><div class="kb-scroll"><div class="kb" id="kb"></div></div><div class="lcd" role="status" aria-live="polite"><span class="lcd-tag">READOUT</span><span class="lcd-text" id="lcdText"></span><button id="lcdClear">Clear ×</button></div></section><p class="kb-hint">⌘ Command · ⌥ Option · ⇧ Shift · ⌃ Control. Click keys for browser-reserved combinations. Num = separate numeric keypad. This reference does not control your application.</p><section class="focus-strip"><h2>Start here — everyday keys</h2><p>Recording, editing and mixing. Single-letter commands depend on timeline focus; custom mapping can differ. Command+Space may be reserved by macOS.</p><div class="focus-grid" id="focusGrid"></div></section><div class="controls"><div class="search"><input type="search" id="search" placeholder="Search commands, keys or context…" aria-label="Search shortcuts"></div><div class="tools"><button id="ess" aria-pressed="false">Essentials only</button><button id="reset">Reset</button><button id="print">Print / Save PDF</button></div><div class="count" id="count" aria-live="polite"></div></div><main id="directory"></main><div class="empty" id="empty">No matching shortcuts.</div><footer class="foot"><span>Curated starter reference · custom mappings may differ.</span><span>Sources: <a href="https://help.uaudio.com/hc/en-us/articles/360041651392-Default-LUNA-Keyboard-Shortcuts-and-Menu-Reference-macOS">UA macOS defaults</a> · December 2026.</span></footer></div><script>const entries=[{"cat":"transport","keys":["Space"],"action":"Play / stop","essential":true,"note":""},{"cat":"transport","keys":["Cmd","Space"],"action":"Record toggle","essential":true,"note":""},{"cat":"transport","keys":["Num3"],"action":"Record toggle (keypad)","essential":false,"note":""},{"cat":"transport","keys":["Return"],"action":"Return to start","essential":false,"note":""},{"cat":"transport","keys":["Ctrl","L"],"action":"Loop playback","essential":false,"note":""},{"cat":"transport","keys":["K"],"action":"Metronome","essential":false,"note":""},{"cat":"transport","keys":["Shift","K"],"action":"Count-in","essential":false,"note":""},{"cat":"transport","keys":["Cmd","K"],"action":"Pre/post-roll","essential":false,"note":""},{"cat":"editing","keys":["Cmd","E"],"action":"Split selection","essential":true,"note":""},{"cat":"editing","keys":["B"],"action":"Split selection","essential":false,"note":""},{"cat":"editing","keys":["Cmd","T"],"action":"Trim to selection","essential":false,"note":""},{"cat":"editing","keys":["A"],"action":"Trim clip start","essential":false,"note":""},{"cat":"editing","keys":["S"],"action":"Trim clip end","essential":false,"note":""},{"cat":"editing","keys":["D"],"action":"Fade in to cursor","essential":false,"note":""},{"cat":"editing","keys":["G"],"action":"Fade out from cursor","essential":false,"note":""},{"cat":"editing","keys":["Cmd","F"],"action":"Create fades","essential":true,"note":""},{"cat":"editing","keys":["Option","Shift","3"],"action":"Consolidate","essential":true,"note":""},{"cat":"editing","keys":["Cmd","H"],"action":"Heal split","essential":false,"note":""},{"cat":"editing","keys":["Cmd","D"],"action":"Duplicate selection","essential":false,"note":""},{"cat":"editing","keys":["Cmd","M"],"action":"Mute selection","essential":false,"note":""},{"cat":"editing","keys":["Ctrl","Shift","R"],"action":"Reverse selection","essential":false,"note":""},{"cat":"editing","keys":["Cmd","Z"],"action":"Undo","essential":false,"note":""},{"cat":"editing","keys":["Cmd","Shift","Z"],"action":"Redo","essential":false,"note":""},{"cat":"editing","keys":["Cmd","X"],"action":"Cut","essential":false,"note":""},{"cat":"editing","keys":["Cmd","C"],"action":"Copy","essential":false,"note":""},{"cat":"editing","keys":["Cmd","V"],"action":"Paste","essential":false,"note":""},{"cat":"editing","keys":["Shift","X"],"action":"Ripple cut","essential":false,"note":""},{"cat":"editing","keys":["Shift","V"],"action":"Ripple paste","essential":false,"note":""},{"cat":"editing","keys":["Shift","I"],"action":"Insert time","essential":false,"note":""},{"cat":"editing","keys":[","],"action":"Nudge earlier","essential":false,"note":""},{"cat":"editing","keys":["."],"action":"Nudge later","essential":false,"note":""},{"cat":"mixing","keys":["Shift","Cmd","N"],"action":"New tracks","essential":true,"note":""},{"cat":"mixing","keys":["Shift","Cmd","I"],"action":"New instrument track","essential":false,"note":""},{"cat":"mixing","keys":["Shift","Cmd","B"],"action":"Create bus","essential":false,"note":""},{"cat":"mixing","keys":["Cmd","G"],"action":"Group tracks","essential":false,"note":""},{"cat":"mixing","keys":["Shift","R"],"action":"Record arm","essential":false,"note":""},{"cat":"mixing","keys":["Shift","T"],"action":"Input monitor","essential":false,"note":""},{"cat":"mixing","keys":["Shift","S"],"action":"Solo","essential":false,"note":""},{"cat":"mixing","keys":["Shift","M"],"action":"Mute","essential":false,"note":""},{"cat":"mixing","keys":["Cmd","="],"action":"Timeline / Mixer","essential":true,"note":""},{"cat":"nav","keys":["T"],"action":"Zoom in","essential":false,"note":""},{"cat":"nav","keys":["R"],"action":"Zoom out","essential":false,"note":""},{"cat":"nav","keys":["E"],"action":"Frame selection","essential":false,"note":""},{"cat":"nav","keys":["Shift","A"],"action":"Auto-scroll","essential":false,"note":""},{"cat":"nav","keys":["Ctrl","Up"],"action":"Increase selected track height","essential":false,"note":""},{"cat":"nav","keys":["Ctrl","Down"],"action":"Decrease selected track height","essential":false,"note":""},{"cat":"nav","keys":["Cmd","]"],"action":"Zoom in","essential":false,"note":""},{"cat":"nav","keys":["Cmd","["],"action":"Zoom out","essential":false,"note":""},{"cat":"session","keys":["Cmd","I"],"action":"Import media","essential":false,"note":""},{"cat":"session","keys":["Option","I"],"action":"Import session","essential":false,"note":""},{"cat":"session","keys":["Option","Cmd","B"],"action":"Mixdown","essential":true,"note":""},{"cat":"session","keys":["Cmd","Shift","K"],"action":"Export clips","essential":false,"note":""}];const cats={"transport":"Transport","editing":"Editing and fades","mixing":"Tracks and monitoring","nav":"Navigation","session":"Delivery"};const $=id=>document.getElementById(id), sym={Cmd:'⌘',Option:'⌥',Shift:'⇧',Ctrl:'⌃',Left:'←',Right:'→',Up:'↑',Down:'↓',Return:'↵',Delete:'⌫',Backspace:'⌫',Fn:'fn'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const label=k=>sym[k]||k.replace(/^Num/,'Num ');
+const norm=k=>[...k].sort().join('|');
+const combo=k=>k.map(x=>'<kbd>'+esc(label(x))+'</kbd>').join('<span class="plus">+</span>');
+let state={cat:'all',key:null,chord:null,core:false,piano:false};
+const active=()=>entries.map(e=>state.piano&&e.tool?{...e,keys:['Shift',...e.keys]}:e);
+const resetKey=()=>{state.key=null;state.chord=null};
+const rows=[['Esc','F1','F2','F3','F4','F5','F6','F7','F8','F9','F10','F11','F12'],['1','2','3','4','5','6','7','8','9','0','-','=','Delete'],['Tab','Q','W','E','R','T','Y','U','I','O','P','[',']'],['Caps','A','S','D','F','G','H','J','K','L',';',"'",'Return'],['Shift','Z','X','C','V','B','N','M',',','.','/','Shift'],['Fn','Ctrl','Option','Cmd','Space','Cmd','Option','Left','Up','Down','Right'],['Home','End','PageUp','PageDown','Num0','Num1','Num2','Num.','Num*','Num/','Num+','Num-','Click','Drag','Backspace','?','Insert','NumDel','Num3','Num4','Num5','Num6','Num7','Num8','Num9','\\']];
+function setCat(c){state.cat=c;document.querySelectorAll('#legend button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cat===c)))}
+$('legend').innerHTML=[['all','All'],...Object.entries(cats)].map(([c,n])=>'<button type="button" data-cat="'+c+'" aria-pressed="'+(c==='all')+'">'+(c==='all'?'':'<span class="dot" style="background:var(--c-'+c+')"></span>')+esc(n)+'</button>').join('');
+$('legend').onclick=e=>{const b=e.target.closest('button');if(b){setCat(b.dataset.cat);resetKey();render()}};
+function render(){
+ const all=active(), q=$('search').value.toLowerCase().trim().split(/\s+/);
+ const list=all.filter(s=>(state.cat==='all'||s.cat===state.cat)&&(!state.core||s.essential)&&(!state.key||s.keys.includes(state.key))&&(!state.chord||norm(s.keys)===norm(state.chord))&&q.every(t=>(s.action+' '+s.note+' '+cats[s.cat]+' '+s.keys.join(' ')+' '+s.keys.map(label).join(' ')).toLowerCase().includes(t)));
+ $('kb').innerHTML=rows.map(row=>'<div class="kb-row">'+row.map(k=>{const mine=all.filter(s=>s.keys.includes(k)), p=mine.find(s=>s.keys.length===1)||mine.find(s=>s.essential)||mine[0], w=k==='Space'?5.8:['Shift','Return','Delete','Caps','Tab'].includes(k)?1.7:1;const isActive=state.key===k||(state.chord||[]).includes(k);return '<button type="button" class="key '+(mine.length?'has ':'')+(k==='Space'?'space ':'')+(k.length>1?'wide-label ':'')+(isActive?'active':'')+'" data-key="'+esc(k)+'" data-cat="'+(p?p.cat:'')+'" style="--w:'+w+'" aria-label="'+esc(k)+'" aria-pressed="'+isActive+'" '+(mine.length?'':'disabled')+'><span class="cap">'+esc(label(k))+'</span>'+(p&&!['Cmd','Ctrl','Shift','Fn','Option'].includes(k)?'<span class="fn">'+esc(p.action.slice(0,23))+'</span>':'')+'</button>'}).join('')+'</div>').join('');
+ $('focusGrid').innerHTML=all.filter(s=>s.essential).slice(0,12).map(s=>'<div class="fkey"><span class="fk">'+esc(s.keys.map(label).join(' + '))+'</span><span class="fa">'+esc(s.action)+'</span></div>').join('');
+ $('directory').innerHTML=Object.entries(cats).map(([c,n])=>{const items=list.filter(s=>s.cat===c);return items.length?'<section class="group"><div class="group-head"><span class="swatch" style="background:var(--c-'+c+')"></span><h2>'+esc(n)+'</h2><span class="gcount">'+items.length+'</span></div><div class="rows">'+items.map(s=>'<div class="row"><div class="combo">'+combo(s.keys)+'</div><div><span class="action">'+esc(s.action)+'</span>'+(s.essential?'<span class="tag">CORE</span>':'')+'<span class="note">'+esc(s.note)+'</span></div></div>').join('')+'</div></section>':''}).join('');
+ $('count').textContent=list.length+' of '+entries.length+' shortcuts';$('empty').classList.toggle('show',!list.length);
+ $('lcdClear').classList.toggle('show',!!(state.key||state.chord));$('lcdText').textContent=state.key||state.chord?(state.key?label(state.key):state.chord.map(label).join(' + '))+' — '+(list.map(s=>s.action+' ('+cats[s.cat]+')').join(' · ')||'No matching command'):'Choose a key or press a shortcut.';
+ if($('modeOn')){$('modeOn').setAttribute('aria-pressed',String(state.piano));$('modeOff').setAttribute('aria-pressed',String(!state.piano));$('modeHint').textContent=state.piano?'ON — Shift added to documented single-letter tool commands.':'OFF — plain letter tool commands.';$('modePrint').textContent='Typing keyboard to piano: '+(state.piano?'ON':'OFF')}
+}
+function reset(){resetKey();setCat('all');state.core=false;$('ess').setAttribute('aria-pressed','false');$('search').value=''}
+$('kb').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const k=state.key===b.dataset.key?null:b.dataset.key;reset();state.key=k;render();const f=[...$('kb').querySelectorAll('button')].find(x=>x.dataset.key===b.dataset.key);if(f)f.focus({preventScroll:true})};
+$('lcdClear').onclick=()=>{resetKey();render()};$('search').oninput=()=>{resetKey();render()};$('ess').onclick=()=>{state.core=!state.core;$('ess').setAttribute('aria-pressed',String(state.core));render()};$('reset').onclick=()=>{reset();render()};$('print').onclick=()=>window.print();
+if($('modeOn')){for(const [id,on] of [['modeOn',true],['modeOff',false]])$(id).onclick=()=>{state.piano=on;resetKey();render()}}
+const codes={Insert:'Insert',Backslash:'\\',NumpadComma:'NumDel',Space:'Space',Enter:'Return',Backspace:'Backspace',Delete:'Delete',ArrowLeft:'Left',ArrowRight:'Right',ArrowUp:'Up',ArrowDown:'Down',Escape:'Esc',Tab:'Tab',Home:'Home',End:'End',PageUp:'PageUp',PageDown:'PageDown',Comma:',',Period:'.',Slash:'/',Minus:'-',Equal:'=',NumpadMultiply:'Num*',NumpadDivide:'Num/',NumpadAdd:'Num+',NumpadSubtract:'Num-',NumpadDecimal:'Num.'};
+document.addEventListener('keydown',e=>{if(e.repeat||e.target.matches('input,textarea,select')||e.target.isContentEditable)return;if(e.target.matches('button')&&['Enter','Space'].includes(e.code)&&!e.metaKey&&!e.altKey&&!e.ctrlKey&&!e.shiftKey)return;if(e.key==='Tab')return;let k=codes[e.code]||(/^Key[A-Z]$/.test(e.code)?e.code.slice(3):/^Digit[0-9]$/.test(e.code)?e.code.slice(5):/^Numpad[0-9]$/.test(e.code)?'Num'+e.code.slice(6):/^F[0-9]+$/.test(e.code)?e.code:null);if(!k)return;let keys=[...(e.metaKey?['Cmd']:[]),...(e.altKey?['Option']:[]),...(e.ctrlKey?['Ctrl']:[]),...(e.shiftKey?['Shift']:[]),k];const all=active();if(k==='Backspace'&&!all.some(s=>norm(s.keys)===norm(keys)))keys=keys.map(x=>x==='Backspace'?'Delete':x);if(e.code==='Slash'&&e.shiftKey&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&all.some(s=>s.keys.join('')==='?'))keys=['?'];let exact=all.some(s=>norm(s.keys)===norm(keys));if(!exact&&!all.some(s=>s.keys.includes(k)))return;if(exact)e.preventDefault();reset();state.chord=exact?keys:null;state.key=exact?null:k;render()});render();
+</script></body></html>
