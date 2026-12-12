@@ -96,13 +96,6 @@
     }
     .note-row:hover .note-cta, .note-row:focus-visible .note-cta { color: var(--text-primary); }
 
-    .daw-reference { border: 1px solid rgba(245,245,245,0.1); border-radius: 8px; padding: 32px 44px; margin-bottom: 32px; }
-    .daw-reference .note-desc { margin-bottom: 16px; }
-    .daw-link { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid rgba(245,245,245,0.1); color: #f5f5f5; text-decoration: none; font-size: 14px; font-weight: 500; }
-    .daw-link:hover, .daw-link:focus-visible { color: var(--text-link); }
-    .daw-link span:last-child { color: var(--text-link); font-size: 11px; white-space: nowrap; }
-    @media (max-width: 768px) { .daw-reference { padding: 24px; } }
-
     /* Match the shared editorial footer gutters. */
     html body[data-page] footer.mainline-footer[data-mainline-footer][data-site-footer] { width: calc(100% - 112px); max-width: 1280px; margin: 72px auto 0; }
     @media (max-width: 900px) { html body[data-page] footer.mainline-footer[data-mainline-footer][data-site-footer] { width: calc(100% - 64px); } }
@@ -134,26 +127,6 @@
     <div class="divider"></div>
 
     <div class="notes-list">
-      <section class="daw-reference" aria-labelledby="daw-reference-title">
-        <div class="note-meta"><span class="note-eyebrow">Interactive Reference</span><span class="note-date">macOS / Windows</span></div>
-        <h2 class="note-title" id="daw-reference-title">DAW Keyboard Maps</h2>
-        <p class="note-desc">Searchable keyboard shortcuts for production, mixing, mastering, post-production, and restoration. Each reference opens in a new tab.</p>
-        <a class="daw-link" href="pro-tools-shortcuts.html" target="_blank" rel="noopener"><span>Pro Tools</span><span>Open map ↗</span></a>
-        <a class="daw-link" href="ableton-live-shortcuts.html" target="_blank" rel="noopener"><span>Ableton Live</span><span>Open map ↗</span></a>
-        <a class="daw-link" href="logic-pro-shortcuts.html" target="_blank" rel="noopener"><span>Logic Pro</span><span>Open map ↗</span></a>
-        <a class="daw-link" href="wavelab-shortcuts.html" target="_blank" rel="noopener"><span>WaveLab Pro</span><span>Open map ↗</span></a>
-        <a class="daw-link" href="reaper-shortcuts.html" target="_blank" rel="noopener"><span>REAPER</span><span>Open map ↗</span></a>
-        <a class="daw-link" href="cubase-shortcuts.html" target="_blank" rel="noopener"><span>Cubase Pro</span><span>Open map ↗</span></a>
-        <a class="daw-link" href="fl-studio-shortcuts.html" target="_blank" rel="noopener"><span>FL Studio</span><span>Open map ↗</span></a>
-        <a class="daw-link" href="luna-shortcuts.html" target="_blank" rel="noopener"><span>LUNA</span><span>Open map ↗</span></a>
-        <a class="daw-link" href="fairlight-shortcuts.html" target="_blank" rel="noopener"><span>DaVinci Resolve Fairlight</span><span>Open map ↗</span></a>
-        <a class="daw-link" href="adobe-audition-shortcuts.html" target="_blank" rel="noopener"><span>Adobe Audition</span><span>Open map ↗</span></a>
-        <a class="daw-link" href="pyramix-shortcuts.html" target="_blank" rel="noopener"><span>Pyramix · Windows</span><span>Open map ↗</span></a>
-        <a class="daw-link" href="studio-one-shortcuts.html" target="_blank" rel="noopener"><span>Studio One / Fender Studio Pro</span><span>Open map ↗</span></a>
-        <a class="daw-link" href="nuendo-shortcuts.html" target="_blank" rel="noopener"><span>Nuendo</span><span>Open map ↗</span></a>
-        <a class="daw-link" href="bitwig-shortcuts.html" target="_blank" rel="noopener"><span>Bitwig Studio</span><span>Open map ↗</span></a>
-        <a class="daw-link" href="izotope-rx-shortcuts.html" target="_blank" rel="noopener"><span>iZotope RX</span><span>Open map ↗</span></a>
-      </section>
       <a class="note-row" href="focus-spread-filter-bank.html">
         <div class="note-meta">
           <span class="note-eyebrow">Technical Note</span>
@@ -186,7 +159,7 @@
     <footer class="mainline-footer" data-mainline-footer data-site-footer>
   <div class="ml-footer-brand"><a class="ml-footer-name" href="index.html">Mainline Audio</a><span class="ml-footer-tagline">Sound by design.</span></div>
   <div class="ml-footer-nav"><a href="mastering.html">Mastering</a><a href="dsp.html">DSP</a><a href="music.html">Music</a><a href="https://www.instagram.com/henrystill/" target="_blank" rel="noopener">Instagram</a><a href="https://henrystill.com/" target="_blank" rel="noopener">Henry Still ↗</a></div>
-  <div class="ml-footer-utility"><a href="mailto:support@mainline-audio.com">Support</a><a href="notes.html">Technical Notes</a><a href="privacy-policy.html">Privacy Policy</a></div>
+  <div class="ml-footer-utility"><a href="mailto:support@mainline-audio.com">Support</a><a href="resources.html">Resources</a><a href="notes.html">Technical Notes</a><a href="privacy-policy.html">Privacy Policy</a></div>
   <div class="ml-footer-bottom"><span>© 2026 Mainline Audio</span><div class="ml-footer-controls"><div class="mainline-snow-footer"><button id="snow-toggle" class="mainline-snow-toggle" type="button" aria-pressed="true">Snow on</button></div><a href="#top">Back to top ↑</a></div></div>
 </footer>
   </div>
