@@ -104,6 +104,13 @@
     }
     .note-row:hover .note-cta, .note-row:focus-visible .note-cta { color: var(--text-primary); }
 
+    .daw-reference { border: 1px solid rgba(245,245,245,0.1); border-radius: 8px; padding: 32px 44px; margin-bottom: 32px; }
+    .daw-reference .note-desc { margin-bottom: 16px; }
+    .daw-link { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid rgba(245,245,245,0.1); color: #f5f5f5; text-decoration: none; font-size: 14px; font-weight: 500; }
+    .daw-link:hover, .daw-link:focus-visible { color: var(--text-link); }
+    .daw-link span:last-child { color: var(--text-link); font-size: 11px; white-space: nowrap; }
+    @media (max-width: 768px) { .daw-reference { padding: 24px; } }
+
     /* Match the shared editorial footer gutters. */
     html body[data-page] footer.mainline-footer[data-mainline-footer][data-site-footer] { width: calc(100% - 112px); max-width: 1280px; margin: 72px auto 0; }
     @media (max-width: 900px) { html body[data-page] footer.mainline-footer[data-mainline-footer][data-site-footer] { width: calc(100% - 64px); } }
@@ -135,6 +142,14 @@
     <div class="divider"></div>
 
     <div class="notes-list">
+      <section class="daw-reference" aria-labelledby="daw-reference-title">
+        <div class="note-meta"><span class="note-eyebrow">Interactive Reference</span><span class="note-date">macOS</span></div>
+        <h2 class="note-title" id="daw-reference-title">DAW Keyboard Maps</h2>
+        <p class="note-desc">Searchable keyboard shortcuts for production, editing, and mixing. Each reference opens in a new tab.</p>
+        <a class="daw-link" href="pro-tools-shortcuts.html" target="_blank" rel="noopener"><span>Pro Tools</span><span>Open map ↗</span></a>
+        <a class="daw-link" href="ableton-live-shortcuts.html" target="_blank" rel="noopener"><span>Ableton Live</span><span>Open map ↗</span></a>
+        <a class="daw-link" href="logic-pro-shortcuts.html" target="_blank" rel="noopener"><span>Logic Pro</span><span>Open map ↗</span></a>
+      </section>
       <a class="note-row" href="focus-spread-filter-bank.html">
         <div class="note-meta">
           <span class="note-eyebrow">Technical Note</span>
