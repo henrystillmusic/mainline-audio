@@ -617,7 +617,6 @@
             return esc(s.action) + ' <span class="dim">[' + s.combos.map(function(a){return a.join("+");}).join(" / ") + ']</span>';
           }).join(" · ");
           lcdClear.classList.add("show");
-          if (scroll) document.getElementById("directory").scrollIntoView({ behavior:"smooth", block:"start" });
         } else {
           lcdText.textContent = LCD_HOME;
           lcdClear.classList.remove("show");
