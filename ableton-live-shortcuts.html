@@ -1,0 +1,302 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="robots" content="noindex,nofollow"><title>Ableton Live Shortcuts — Keyboard Map</title><style>
+      :root {
+        --bg: #eceae4;
+        --bg-panel: #ffffff;
+        --ink: #1c1e20;
+        --ink-soft: #55534c;
+        --line: #d8d4c9;
+        --console: #141518;
+        --console-edge: #2c2e33;
+        --key-face: #26282d;
+        --key-face-hi: #303338;
+        --key-ink: #e8e6df;
+        --key-sub: #9b978a;
+        --lcd-bg: #0d0f0c;
+        --lcd-ink: #f0b64a;
+        --lcd-dim: #8a6a2f;
+        --c-transport: #e8a33d;
+        --c-editing: #2fae9d;
+        --c-nav: #5b8dd9;
+        --c-mixing: #dd6a52;
+        --c-session: #a79b7d;
+        --chip-bg: #f4f2ec;
+        --row-hover: #f7f5ef;
+        --accent: #b97e1e;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f1012;
+          --bg-panel: #17181b;
+          --ink: #eceade;
+          --ink-soft: #a3a094;
+          --line: #2b2c30;
+          --chip-bg: #1e1f23;
+          --row-hover: #1c1d20;
+          --accent: #e8a33d;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: system-ui, sans-serif;
+        font-size: 16px;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; }
+
+      /* ---------- Header ---------- */
+      header.top { margin-bottom: 22px; }
+      .topline {
+        display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 18px;
+        justify-content: space-between;
+      }
+      h1 {
+        font-family: system-ui, sans-serif;
+        font-size: clamp(30px, 5vw, 46px);
+        font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; margin: 0;
+      }
+      h1 .thin { font-weight: 500; color: var(--ink-soft); }
+      .meta {
+        font-family: ui-monospace, Menlo, monospace; font-size: 12.5px;
+        color: var(--ink-soft); white-space: nowrap;
+      }
+      .lede { max-width: 640px; color: var(--ink-soft); margin: 10px 0 0; font-size: 16.5px; }
+      .lede strong { color: var(--ink); font-weight: 600; }
+
+      .legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+      .legend button {
+        display: inline-flex; align-items: center; gap: 8px;
+        font-family: system-ui, sans-serif; font-size: 13.5px; font-weight: 500;
+        padding: 8px 14px; min-height: 38px; border-radius: 999px;
+        border: 1px solid var(--line); background: var(--bg-panel); color: var(--ink);
+        cursor: pointer;
+      }
+      .legend button .dot { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+      .legend button[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+      .legend button.all[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+
+      /* ---------- Console / keyboard ---------- */
+      .console {
+        margin-top: 22px;
+        background: linear-gradient(180deg, #1d1f23, var(--console) 18%);
+        border: 1px solid #000;
+        border-radius: 18px;
+        padding: 20px 20px 16px;
+        box-shadow: 0 24px 50px -18px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.07);
+      }
+      .console-head {
+        display: flex; justify-content: space-between; align-items: center;
+        padding: 0 2px 14px; gap: 12px;
+      }
+      .console-head .brand {
+        font-family: ui-monospace, Menlo, monospace; font-size: 11.5px; letter-spacing: .18em;
+        color: #8f8c81; text-transform: uppercase;
+      }
+      .console-head .lights { display: flex; gap: 6px; align-items: center; }
+      .lights i { width: 8px; height: 8px; border-radius: 50%; background: #3a3c41; display: block; }
+      .lights i.on { background: var(--c-transport); box-shadow: 0 0 8px rgba(232,163,61,.8); }
+      .lights span { font-family: ui-monospace, Menlo, monospace; font-size: 10.5px; color: #6d6a60; letter-spacing: .12em; margin-left: 4px; }
+
+      .kb { display: flex; flex-direction: column; gap: 6px; }
+      .kb-row { display: flex; gap: 6px; }
+      .key {
+        flex: var(--w, 1) 1 0; min-width: 0;
+        background: linear-gradient(180deg, var(--key-face-hi), var(--key-face));
+        border: 1px solid #101114;
+        border-bottom: 3px solid #0a0b0c;
+        border-radius: 8px;
+        color: var(--key-ink);
+        padding: 7px 4px 6px;
+        text-align: center;
+        cursor: default;
+        user-select: none;
+        position: relative;
+        min-height: 54px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+      }
+      .key .cap { font-family: ui-monospace, Menlo, monospace; font-size: 15px; font-weight: 600; line-height: 1.1; }
+      .key .fn {
+        font-size: 9.5px; line-height: 1.15; color: var(--key-sub);
+        font-weight: 500; letter-spacing: .01em; max-width: 100%;
+        overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 2px;
+      }
+      .key.has { cursor: pointer; }
+      .key.has::after {
+        content: ""; position: absolute; left: 50%; transform: translateX(-50%); bottom: 4px;
+        width: 14px; height: 3px; border-radius: 2px; background: var(--kc, transparent);
+      }
+      .key.has:hover { background: linear-gradient(180deg, #3a3d44, #2e3036); }
+      .key.active {
+        background: linear-gradient(180deg, #45484f, #35383e);
+        border-bottom-color: var(--kc, #0a0b0c);
+        box-shadow: 0 0 0 2px var(--kc, transparent), 0 6px 16px -6px rgba(0,0,0,.7);
+      }
+      .key.flash { background: linear-gradient(180deg, #55585f, #3d4046); }
+      .key[data-cat="transport"] { --kc: var(--c-transport); }
+      .key[data-cat="editing"]   { --kc: var(--c-editing); }
+      .key[data-cat="nav"]       { --kc: var(--c-nav); }
+      .key[data-cat="mixing"]    { --kc: var(--c-mixing); }
+      .key[data-cat="session"]   { --kc: var(--c-session); }
+      .key.wide-label .cap { font-size: 12px; letter-spacing: .04em; }
+      .key.space { justify-content: center; }
+      .key.space .fn { font-size: 10.5px; color: var(--key-ink); font-family: ui-monospace, Menlo, monospace; letter-spacing: .14em; }
+
+      /* LCD readout */
+      .lcd {
+        margin-top: 14px;
+        background: var(--lcd-bg);
+        border: 1px solid #000; border-radius: 10px;
+        box-shadow: inset 0 2px 10px rgba(0,0,0,.85), inset 0 0 0 1px rgba(240,182,74,.08);
+        padding: 13px 16px;
+        font-family: ui-monospace, Menlo, monospace;
+        min-height: 58px;
+        display: flex; align-items: center; gap: 14px;
+      }
+      .lcd .lcd-tag {
+        flex: none; font-size: 10px; letter-spacing: .16em; color: var(--lcd-dim);
+        border: 1px solid rgba(240,182,74,.25); border-radius: 4px; padding: 3px 6px;
+      }
+      .lcd .lcd-text { color: var(--lcd-ink); font-size: 14.5px; line-height: 1.45; }
+      .lcd .lcd-text b { font-weight: 600; }
+      .lcd .lcd-text .dim { color: #b98c34; }
+      .lcd button {
+        margin-left: auto; flex: none;
+        font-family: ui-monospace, Menlo, monospace; font-size: 12px;
+        background: transparent; color: var(--lcd-ink);
+        border: 1px solid rgba(240,182,74,.4); border-radius: 6px;
+        padding: 8px 12px; min-height: 36px; cursor: pointer; display: none;
+      }
+      .lcd button.show { display: block; }
+
+      .kb-hint { margin: 12px 2px 0; font-size: 13px; color: var(--ink-soft); }
+      .kb-hint kbd {
+        font-family: ui-monospace, Menlo, monospace; font-size: 12px;
+        background: var(--chip-bg); border: 1px solid var(--line); border-bottom-width: 2px;
+        border-radius: 5px; padding: 1px 6px;
+      }
+
+      /* ---------- Controls ---------- */
+      .controls {
+        display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+        margin: 30px 0 6px;
+      }
+      .search { flex: 1 1 260px; position: relative; }
+      .search input {
+        width: 100%; font: inherit; font-size: 15.5px;
+        padding: 11px 14px 11px 40px; min-height: 46px;
+        border-radius: 10px; border: 1px solid var(--line);
+        background: var(--bg-panel); color: var(--ink);
+      }
+      .search input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+      .search svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--ink-soft); }
+      .count { font-family: ui-monospace, Menlo, monospace; font-size: 13px; color: var(--ink-soft); white-space: nowrap; }
+
+      /* ---------- Directory ---------- */
+      .group { margin-top: 30px; }
+      .group-head { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+      .group-head .swatch { width: 12px; height: 12px; border-radius: 3.5px; flex: none; }
+      .group-head h2 {
+        font-family: system-ui, sans-serif; font-size: 19px; font-weight: 700;
+        letter-spacing: -0.01em; margin: 0;
+      }
+      .group-head .gcount { font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: var(--ink-soft); }
+      .rows { border-top: 1px solid var(--line); }
+      .row {
+        display: grid; grid-template-columns: 218px 1fr; gap: 6px 20px;
+        padding: 11px 10px; border-bottom: 1px solid var(--line);
+        align-items: baseline; border-radius: 4px;
+      }
+      .row:hover { background: var(--row-hover); }
+      .row.hl { background: var(--row-hover); box-shadow: inset 3px 0 0 var(--gc, var(--accent)); }
+      .combo { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+      .combo kbd {
+        font-family: ui-monospace, Menlo, monospace; font-size: 13px; font-weight: 600;
+        background: var(--bg-panel); border: 1px solid var(--line); border-bottom-width: 2.5px;
+        border-radius: 6px; padding: 3px 8px; min-height: 28px;
+        display: inline-flex; align-items: center;
+      }
+      .combo .plus { color: var(--ink-soft); font-size: 12px; }
+      .combo .or { font-family: ui-monospace, Menlo, monospace; font-size: 11px; color: var(--ink-soft); margin: 0 2px; }
+      .action { font-weight: 600; font-size: 15.5px; }
+      .note { color: var(--ink-soft); font-size: 13.5px; display: block; margin-top: 1px; }
+      .empty {
+        display: none; padding: 34px 16px; text-align: center; color: var(--ink-soft);
+        border: 1px dashed var(--line); border-radius: 12px; margin-top: 24px;
+      }
+      .empty.show { display: block; }
+
+      /* ---------- Focus strip ---------- */
+      .focus-strip {
+        margin-top: 44px; background: var(--bg-panel); border: 1px solid var(--line);
+        border-radius: 16px; padding: 22px 22px 18px;
+      }
+      .focus-strip h2 { font-family: system-ui, sans-serif; font-size: 21px; font-weight: 700; margin: 0 0 6px; letter-spacing: -0.01em; }
+      .focus-strip p { color: var(--ink-soft); margin: 0 0 16px; max-width: 680px; font-size: 15px; }
+      .focus-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 8px; }
+      .fkey {
+        border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px;
+        background: var(--chip-bg);
+      }
+      .fkey .fk {
+        font-family: ui-monospace, Menlo, monospace; font-weight: 600; font-size: 16px;
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 32px; height: 32px; border-radius: 7px; margin-bottom: 6px;
+        background: var(--bg-panel); border: 1px solid var(--line); border-bottom-width: 2.5px;
+      }
+      .fkey .fa { font-size: 13px; font-weight: 500; line-height: 1.3; display: block; }
+
+      footer.foot {
+        margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line);
+        color: var(--ink-soft); font-size: 13.5px; display: flex; flex-wrap: wrap; gap: 6px 22px;
+      }
+
+      @media (max-width: 720px) {
+        .wrap { padding: 20px 12px 48px; }
+        .console { padding: 14px 10px 12px; border-radius: 14px; }
+        .kb { gap: 4px; } .kb-row { gap: 4px; }
+        .key { min-height: 42px; padding: 4px 1px; border-radius: 6px; }
+        .key .cap { font-size: 12px; }
+        .key .fn { display: none; }
+        .key.space .fn { display: block; font-size: 9px; }
+        .key.wide-label .cap { font-size: 8.5px; }
+        .row { grid-template-columns: 1fr; gap: 4px; padding: 12px 6px; }
+        .lcd .lcd-tag { display: none; }
+        .lcd .lcd-text { font-size: 13px; }
+      }
+      @media print {
+        .legend, .controls, .kb-hint, .lcd button { display: none; }
+        .console { box-shadow: none; }
+        body { background: #fff; }
+      }
+    
+:root{--c-midi:#a58be0;--c-browser:#7aa4a9;--c-beta:#cd9ac2}
+.key[data-cat="midi"]{--kc:var(--c-midi)} .key[data-cat="browser"]{--kc:var(--c-browser)} .key[data-cat="beta"]{--kc:var(--c-beta)}
+.key:focus-visible,button:focus-visible{outline:2px solid var(--c-transport);outline-offset:2px}
+.key{font:inherit} .key.active{--kc:#e8a33d} .key .fn{padding-bottom:4px} .lcd-text{overflow-wrap:anywhere} .lcd{align-items:flex-start} .legend button{font:inherit;font-size:13px} .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.tools button{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:8px;padding:9px 12px;background:var(--bg-panel);color:var(--ink);cursor:pointer}.tools button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.focus-strip{margin-top:22px}.focus-strip p{margin:6px 0 12px}.focus-grid{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}.foot a{color:inherit}.scope{font-size:13px;color:var(--ink-soft);margin-top:8px}.tag{font-size:10px;letter-spacing:.07em;margin-left:8px;color:var(--ink-soft);font-weight:500}.key[disabled]{opacity:.75}.key.wide-label .cap{font-size:11px}.kb-scroll{overflow-x:auto;padding:3px}.kb{min-width:650px}.row{grid-template-columns:minmax(185px,260px) 1fr}.row[hidden]{display:none}
+@media(max-width:720px){.row{grid-template-columns:1fr}.kb{min-width:650px}.key .fn{display:block}.lights span{display:none}.lcd{flex-wrap:wrap}.lcd button{margin-left:0}}
+@media print{ :root{--bg:#fff;--bg-panel:#fff;--ink:#151515;--ink-soft:#444;--line:#ddd;--row-hover:#fff} .wrap{padding:0;max-width:none}.console,.tools,.scope,.legend,.kb-hint,.controls{display:none!important}.group{margin-top:16px}.group-head{break-after:avoid}.row{break-inside:avoid;padding:5px 2px;grid-template-columns:180px 1fr}.combo kbd{padding:1px 4px;min-height:0}.focus-strip{break-inside:avoid}.note{font-size:11px}.action{font-size:12px}h1{font-size:28px}.foot{font-size:10px}.group-head h2{font-size:15px} }
+
+.mode-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:18px 0 12px;padding:13px 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg-panel)}.mode-copy{flex:1;min-width:220px}.mode-copy strong{display:block;font-size:14px}.mode-copy p{margin:2px 0 0;color:var(--ink-soft);font-size:13px}.mode-options{display:flex;gap:5px}.mode-options button{font:inherit;font-size:13px;font-weight:600;padding:8px 15px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);cursor:pointer}.mode-options button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.mode-print{display:none}@media print{.mode-bar{display:none}.mode-print{display:block;font-size:12px;margin:8px 0}}
+</style></head><body><div class="wrap"><header class="top"><div class="topline"><h1>Ableton Live Shortcuts <span class="thin">/ Keyboard Map</span></h1><div class="meta">MAC LAYOUT · LIVE 12 · 13 BETA</div></div><p class="lede">A production-first keyboard reference. <strong>Tap a lit key</strong> to find its shortcuts, or press a key combination on your Mac. Start with the essentials, then explore the full directory.</p><nav class="legend" id="legend" aria-label="Filter by category"></nav></header><section class="mode-bar" aria-label="Computer MIDI Keyboard mode"><div class="mode-copy"><strong>Computer MIDI Keyboard</strong><p id="modeHint" aria-live="polite"></p></div><div class="mode-options" role="group" aria-label="Select reference mode"><button type="button" id="modeOff" aria-pressed="false">OFF</button><button type="button" id="modeOn" aria-pressed="true">ON</button></div></section><p class="mode-print" id="modePrint"></p><section class="console" aria-label="Interactive keyboard map"><div class="console-head"><div class="brand">Mainline · Shortcut Console</div><div class="lights"><i class="on"></i><i></i><i></i><span>LIVE / KEYBOARD READY</span></div></div><div class="kb-scroll"><div class="kb" id="kb"></div></div><div class="lcd" role="status" aria-live="polite"><span class="lcd-tag">READOUT</span><span class="lcd-text" id="lcdText">Choose a key or press a shortcut to see matching actions.</span><button type="button" id="lcdClear">Clear ×</button></div></section><p class="kb-hint">⌘ Command · ⌥ Option · ⇧ Shift · ⌃ Control. The mode selector changes this reference only; it does not change or detect Live’s actual settings. The keyboard map is a study aid, not a controller for Live. Browser/macOS-reserved combinations may not reach this page; plain Tab retains normal browser focus navigation (click Tab on the map). Use fn with function keys if macOS requires it.</p><section class="focus-strip"><h2>Start here — the everyday keys</h2><p>Practice these in a disposable Live Set. Use the mode selector above to match your Live setup. The letter shortcuts below update automatically. Tab switches views only when <strong>Use Tab to Move Focus</strong> is disabled.</p><div class="focus-grid" id="focusGrid"></div></section><div class="controls"><div class="search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input type="search" id="search" placeholder="Search — try split, quantize, automation…" aria-label="Search shortcuts"></div><div class="tools"><button id="ess" aria-pressed="false">Essentials only</button><button id="reset">Reset</button><button id="print">Print / Save PDF</button></div><div class="count" id="count" aria-live="polite"></div></div><p class="scope">Shortcuts depend on the focused view or selection. Live 13 beta additions are labeled separately and may change.</p><main id="directory"></main><div class="empty" id="empty">No matching shortcuts. Try resetting the filters.</div><footer class="foot"><span>Mac · US keyboard layout · curated reference, not every Live command.</span><span>Sources: <a href="https://www.ableton.com/en/live-manual/12/live-keyboard-shortcuts/">Live 12 manual</a> · <a href="https://www.ableton.com/en/release-notes/live-13-beta/">Live 13 beta notes</a> · <a href="https://help.ableton.com/hc/en-us/articles/12840878679452-New-Keyboard-Shortcuts-in-Live-12">Shift / MIDI keyboard behavior</a> · checked Dec 12, 2026.</span></footer></div><script>const shortcuts=[{"cat": "transport", "keys": ["Space"], "action": "Play / stop", "note": "Starts from the current start marker; press again to stop.", "essential": true}, {"cat": "transport", "keys": ["Shift", "Space"], "action": "Resume playback", "note": "Continue from where playback stopped.", "essential": true}, {"cat": "transport", "keys": ["F9"], "action": "Record in Arrangement", "note": "Toggle recording; arm the desired track first.", "essential": true}, {"cat": "transport", "keys": ["Shift", "F9"], "action": "Arm Arrangement recording", "note": "Prepare recording before starting playback.", "essential": false}, {"cat": "transport", "keys": ["Cmd", "Shift", "F9"], "action": "Session record", "note": "Record to Session View.", "essential": false}, {"cat": "transport", "keys": ["F10"], "action": "Return to Arrangement", "note": "Restore timeline playback after launching Session clips.", "essential": false}, {"cat": "transport", "keys": ["O"], "action": "Metronome", "note": "Toggle the click.", "essential": true}, {"cat": "transport", "keys": ["Fn", "Left"], "action": "Go to beginning", "note": "Move the insert marker to the start (Home).", "essential": false}, {"cat": "transport", "keys": ["Option", "Space"], "action": "Play within selection", "note": "In Arrangement, playback from the insert marker in a selected clip; can stop at selection end.", "essential": false}, {"cat": "editing", "keys": ["Cmd", "E"], "action": "Split clip", "note": "Divide at the cursor or at the edges of a selection in Arrangement.", "essential": true}, {"cat": "editing", "keys": ["Cmd", "J"], "action": "Consolidate", "note": "Render the chosen time range as a single clip.", "essential": true}, {"cat": "editing", "keys": ["Cmd", "D"], "action": "Duplicate", "note": "Repeat selected clips, notes, tracks or devices.", "essential": true}, {"cat": "editing", "keys": ["Cmd", "L"], "action": "Loop selection", "note": "Set or toggle the Arrangement loop using a time selection.", "essential": true}, {"cat": "editing", "keys": ["Cmd", "Shift", "L"], "action": "Select loop contents", "note": "Highlight material inside the loop brace.", "essential": false}, {"cat": "editing", "keys": ["Cmd", "I"], "action": "Insert silence", "note": "Insert empty time in Arrangement.", "essential": false}, {"cat": "editing", "keys": ["Cmd", "Shift", "D"], "action": "Duplicate time", "note": "Repeat a time range across tracks; shifts later material.", "essential": true}, {"cat": "editing", "keys": ["Cmd", "Shift", "Delete"], "action": "Delete time", "note": "Remove the selected timeline range and close the gap.", "essential": false}, {"cat": "editing", "keys": ["Cmd", "Shift", "X"], "action": "Cut time", "note": "Remove and copy a range of time across the Arrangement.", "essential": false}, {"cat": "editing", "keys": ["Cmd", "Shift", "V"], "action": "Paste time", "note": "Insert copied time and move later material.", "essential": false}, {"cat": "editing", "keys": ["Cmd", "Shift", "J"], "action": "Crop clips", "note": "Keep the selected region of the clips.", "essential": false}, {"cat": "editing", "keys": ["Cmd", "Option", "F"], "action": "Create fade / crossfade", "note": "Apply fades to the selected audio area.", "essential": true}, {"cat": "editing", "keys": ["F"], "action": "Reveal fade handles", "note": "Temporarily show handles on Arrangement audio clips.", "essential": false}, {"cat": "editing", "keys": ["R"], "action": "Reverse audio", "note": "Reverse the selected audio clip or region in Arrangement.", "essential": true}, {"cat": "editing", "keys": ["0"], "action": "Deactivate selection", "note": "Disable or re-enable selected clips; also works for tracks and notes in their contexts.", "essential": true}, {"cat": "editing", "keys": ["Cmd", "Z"], "action": "Undo", "note": "Revert the last change.", "essential": true}, {"cat": "editing", "keys": ["Cmd", "Shift", "Z"], "action": "Redo", "note": "Restore the last undone change.", "essential": false}, {"cat": "editing", "keys": ["Cmd", "X"], "action": "Cut", "note": "Move the selection to the clipboard.", "essential": false}, {"cat": "editing", "keys": ["Cmd", "C"], "action": "Copy", "note": "Copy selected material.", "essential": false}, {"cat": "editing", "keys": ["Cmd", "V"], "action": "Paste", "note": "Insert clipboard contents.", "essential": false}, {"cat": "editing", "keys": ["Cmd", "A"], "action": "Select all", "note": "Applies to the focused editor or view.", "essential": false}, {"cat": "editing", "keys": ["Cmd", "1"], "action": "Finer grid", "note": "Reduce the grid spacing.", "essential": true}, {"cat": "editing", "keys": ["Cmd", "2"], "action": "Coarser grid", "note": "Increase the grid spacing.", "essential": true}, {"cat": "editing", "keys": ["Cmd", "3"], "action": "Triplet grid", "note": "Switch to triplet divisions.", "essential": false}, {"cat": "editing", "keys": ["Cmd", "4"], "action": "Grid snap", "note": "Enable or disable snapping.", "essential": true}, {"cat": "editing", "keys": ["Cmd", "5"], "action": "Fixed / adaptive grid", "note": "Choose whether grid resolution follows zoom.", "essential": false}, {"cat": "editing", "keys": ["Left"], "action": "Nudge left", "note": "Move selected Arrangement clips or time selection left; depends on navigation settings.", "essential": false}, {"cat": "editing", "keys": ["Right"], "action": "Nudge right", "note": "Move selected Arrangement clips or time selection right; depends on navigation settings.", "essential": false}, {"cat": "nav", "keys": ["Tab"], "action": "Session / Arrangement", "note": "Switch main views when Use Tab to Move Focus is off.", "essential": true}, {"cat": "nav", "keys": ["Shift", "Tab"], "action": "Clip / Device View", "note": "Switch the lower editor between clip and device controls.", "essential": true}, {"cat": "nav", "keys": ["Z"], "action": "Zoom to selection", "note": "Fit the selected timeline or clip region into view.", "essential": true}, {"cat": "nav", "keys": ["X"], "action": "Zoom back", "note": "Return to the prior zoom level.", "essential": true}, {"cat": "nav", "keys": ["H"], "action": "Fit height", "note": "Optimize Arrangement height or fit clip editor content vertically.", "essential": false}, {"cat": "nav", "keys": ["W"], "action": "Fit width", "note": "Fit Arrangement or clip editor content horizontally.", "essential": true}, {"cat": "nav", "keys": ["Option", "Shift", "F"], "action": "Follow playback", "note": "Keep the visible timeline following the playhead.", "essential": false}, {"cat": "nav", "keys": ["Option", "1"], "action": "Focus Session", "note": "Send keyboard focus to Session View.", "essential": false}, {"cat": "nav", "keys": ["Option", "2"], "action": "Focus Arrangement", "note": "Send keyboard focus to Arrangement View.", "essential": false}, {"cat": "nav", "keys": ["Option", "3"], "action": "Focus Clip editor", "note": "Send keyboard focus to Clip View.", "essential": false}, {"cat": "nav", "keys": ["Option", "4"], "action": "Focus devices", "note": "Send keyboard focus to Device View.", "essential": false}, {"cat": "nav", "keys": ["Option", "5"], "action": "Focus Browser", "note": "Send keyboard focus to the Browser.", "essential": false}, {"cat": "nav", "keys": ["Cmd", "Option", "3"], "action": "Toggle Clip View", "note": "Show or hide the clip editor.", "essential": false}, {"cat": "nav", "keys": ["Cmd", "Option", "4"], "action": "Toggle Device View", "note": "Show or hide devices.", "essential": false}, {"cat": "midi", "keys": ["Cmd", "Shift", "M"], "action": "New MIDI clip", "note": "Select an empty MIDI slot or an Arrangement time range first.", "essential": true}, {"cat": "midi", "keys": ["B"], "action": "Draw mode", "note": "Draw MIDI notes or automation with the mouse.", "essential": true}, {"cat": "midi", "keys": ["Cmd", "U"], "action": "Quantize", "note": "Snap selected MIDI notes or audio warp timing to the quantization grid.", "essential": true}, {"cat": "midi", "keys": ["Cmd", "Shift", "U"], "action": "Quantize options", "note": "Set quantization resolution and amount.", "essential": true}, {"cat": "midi", "keys": ["Cmd", "E"], "action": "Chop / split notes", "note": "Cut selected MIDI notes along the grid or selection boundaries.", "essential": false}, {"cat": "midi", "keys": ["Cmd", "J"], "action": "Join notes", "note": "Combine selected MIDI notes where applicable.", "essential": false}, {"cat": "midi", "keys": ["Cmd", "Option", "J"], "action": "Fit notes to time", "note": "Scale the selected notes to the chosen time range.", "essential": false}, {"cat": "midi", "keys": ["Cmd", "Up"], "action": "Raise velocity", "note": "Increase selected MIDI note velocity.", "essential": false}, {"cat": "midi", "keys": ["Cmd", "Down"], "action": "Lower velocity", "note": "Decrease selected MIDI note velocity.", "essential": false}, {"cat": "midi", "keys": ["K"], "action": "Highlight scale", "note": "Toggle scale highlighting in the note editor.", "essential": false}, {"cat": "midi", "keys": ["M"], "action": "Computer MIDI keyboard", "note": "Toggle musical input on or off with M. When on, add Shift to other single-letter commands.", "essential": true}, {"cat": "midi", "keys": ["Cmd", "I"], "action": "Insert warp marker", "note": "In the audio sample editor, add a marker at the chosen position.", "essential": false}, {"cat": "midi", "keys": ["Cmd", "Shift", "I"], "action": "Insert transient", "note": "Add a transient marker in the sample editor.", "essential": false}, {"cat": "midi", "keys": ["Cmd", "Option", "E"], "action": "Full-size clip editor", "note": "Expand or restore MIDI Clip View.", "essential": false}, {"cat": "mixing", "keys": ["Cmd", "T"], "action": "New audio track", "note": "Create an audio channel.", "essential": true}, {"cat": "mixing", "keys": ["Cmd", "Shift", "T"], "action": "New MIDI track", "note": "Create an instrument or MIDI channel.", "essential": true}, {"cat": "mixing", "keys": ["Cmd", "Option", "T"], "action": "New return track", "note": "Add a send-effect return channel.", "essential": false}, {"cat": "mixing", "keys": ["Cmd", "R"], "action": "Rename", "note": "Rename selected track, clip or other supported item.", "essential": true}, {"cat": "mixing", "keys": ["Cmd", "G"], "action": "Group tracks / devices", "note": "Put selected tracks into a group or devices into a rack.", "essential": true}, {"cat": "mixing", "keys": ["Cmd", "Shift", "G"], "action": "Ungroup", "note": "Remove the selected grouping.", "essential": false}, {"cat": "mixing", "keys": ["S"], "action": "Solo", "note": "Isolate the selected track or chain.", "essential": true}, {"cat": "mixing", "keys": ["C"], "action": "Arm track", "note": "Toggle record-arm for the selected track.", "essential": false}, {"cat": "mixing", "keys": ["A"], "action": "Automation mode", "note": "Show or hide Arrangement automation lanes.", "essential": true}, {"cat": "mixing", "keys": ["U"], "action": "Fold / unfold tracks", "note": "Collapse or expand selected Arrangement tracks.", "essential": false}, {"cat": "mixing", "keys": ["Cmd", "Option", "M"], "action": "Show / hide mixer", "note": "Toggle mixer visibility.", "essential": false}, {"cat": "mixing", "keys": ["Cmd", "Option", "P"], "action": "Plug-in windows", "note": "Show or hide open plug-in windows.", "essential": false}, {"cat": "mixing", "keys": ["Cmd", "Option", "Shift", "F"], "action": "Freeze / unfreeze", "note": "Render a track temporarily to reduce processing load.", "essential": false}, {"cat": "mixing", "keys": ["Cmd", "B"], "action": "Bounce to new track", "note": "Render to a new audio track in current Live 12 versions.", "essential": true}, {"cat": "mixing", "keys": ["Cmd", "Option", "V"], "action": "Paste bounced audio", "note": "Paste rendered audio; the same chord toggles video in another context.", "essential": false}, {"cat": "mixing", "keys": ["Cmd", "Option", "U"], "action": "Show take lanes", "note": "Reveal takes for comping in Arrangement.", "essential": false}, {"cat": "mixing", "keys": ["T"], "action": "Audition take", "note": "Listen to the selected take lane while comping.", "essential": false}, {"cat": "mixing", "keys": ["Return"], "action": "Promote take", "note": "Copy the selected take-lane region into the main lane.", "essential": false}, {"cat": "mixing", "keys": ["Option", "Shift", "T"], "action": "Add take lane", "note": "Create another lane for alternate takes.", "essential": false}, {"cat": "browser", "keys": ["Cmd", "F"], "action": "Find in Browser", "note": "Search for samples, instruments, effects and presets.", "essential": true}, {"cat": "browser", "keys": ["Cmd", "Option", "B"], "action": "Toggle Browser", "note": "Show or hide the Browser.", "essential": true}, {"cat": "browser", "keys": ["Return"], "action": "Load selected item", "note": "Load the chosen Browser item into the current destination.", "essential": true}, {"cat": "browser", "keys": ["Shift", "Return"], "action": "Preview file", "note": "Audition the selected Browser file.", "essential": false}, {"cat": "browser", "keys": ["Q"], "action": "Hot-swap", "note": "Replace a selected device or sound in context.", "essential": false}, {"cat": "browser", "keys": ["Cmd", "Shift", "F"], "action": "Find similar files", "note": "Run similarity search on a selected supported Browser item.", "essential": false}, {"cat": "browser", "keys": ["Cmd", "["], "action": "Browser back", "note": "Go to the previous Browser location.", "essential": false}, {"cat": "browser", "keys": ["Cmd", "]"], "action": "Browser forward", "note": "Go to the next Browser location.", "essential": false}, {"cat": "session", "keys": ["Return"], "action": "Launch clip / slot", "note": "Trigger selected clip or slot in Session View.", "essential": false}, {"cat": "session", "keys": ["Cmd", "Return"], "action": "Stop track clips", "note": "Stop clips on tracks whose slots are selected.", "essential": false}, {"cat": "session", "keys": ["Cmd", "I"], "action": "Insert scene", "note": "Create a scene in Session View.", "essential": false}, {"cat": "session", "keys": ["Cmd", "Shift", "I"], "action": "Capture scene", "note": "Create a scene from currently playing clips.", "essential": false}, {"cat": "session", "keys": ["Cmd", "N"], "action": "New Set", "note": "Open an empty Live Set.", "essential": false}, {"cat": "session", "keys": ["Cmd", "O"], "action": "Open Set", "note": "Choose a Live Set to open.", "essential": false}, {"cat": "session", "keys": ["Cmd", "S"], "action": "Save Set", "note": "Save current work.", "essential": true}, {"cat": "session", "keys": ["Cmd", "Shift", "S"], "action": "Save as", "note": "Save a separate version of the Set.", "essential": false}, {"cat": "session", "keys": ["Cmd", "Shift", "R"], "action": "Export audio / video", "note": "Open the export dialog.", "essential": true}, {"cat": "session", "keys": ["Cmd", "Shift", "E"], "action": "Export MIDI", "note": "Export a selected MIDI clip as a MIDI file.", "essential": false}, {"cat": "session", "keys": ["Cmd", ","], "action": "Settings", "note": "Open Live's settings.", "essential": false}, {"cat": "session", "keys": ["Cmd", "K"], "action": "Key mapping", "note": "Assign physical keyboard keys to controls.", "essential": false}, {"cat": "session", "keys": ["Cmd", "M"], "action": "MIDI mapping", "note": "Assign MIDI controller messages to controls.", "essential": false}, {"cat": "beta", "keys": ["N"], "action": "Capture MIDI / automation", "note": "Live 13 beta: retrieve recent playing or parameter changes without having recorded.", "essential": false}, {"cat": "beta", "keys": ["Option", "Return"], "action": "Contextual device browser", "note": "Live 13 beta: open device insertion browser from selected track.", "essential": false}, {"cat": "beta", "keys": ["Return"], "action": "Browse device presets", "note": "Live 13 beta: with a device selected, open its preset browser.", "essential": false}, {"cat": "beta", "keys": ["Option", "Up"], "action": "Previous preset", "note": "Live 13 beta: step through presets with the preset browser closed.", "essential": false}, {"cat": "beta", "keys": ["Option", "Down"], "action": "Next preset", "note": "Live 13 beta: step through presets with the preset browser closed.", "essential": false}, {"cat": "beta", "keys": ["Cmd", "Left"], "action": "Move device left", "note": "Live 13 beta: reorder selected device in its chain.", "essential": false}, {"cat": "beta", "keys": ["Cmd", "Right"], "action": "Move device right", "note": "Live 13 beta: reorder selected device in its chain.", "essential": false}, {"cat": "beta", "keys": ["Ctrl", "Return"], "action": "Context menu", "note": "Live 13 beta 13.0b30: toggle context menus on Mac.", "essential": false}];const cats={"transport": "Transport & Recording", "editing": "Arrangement & Editing", "nav": "Views & Navigation", "midi": "MIDI & Audio Clips", "mixing": "Tracks, Mixing & Automation", "browser": "Browser & Devices", "session": "Session & Files", "beta": "Live 13 Beta"};
+const $=id=>document.getElementById(id);const sym={Cmd:'⌘',Option:'⌥',Shift:'⇧',Ctrl:'⌃',Fn:'fn',Left:'←',Right:'→',Up:'↑',Down:'↓',Return:'↵',Delete:'⌫'};const label=k=>sym[k]||k;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const combo=keys=>keys.map(k=>`<kbd>${esc(label(k))}</kbd>`).join('<span class="plus">+</span>');const state={cat:'all',key:null,chord:null,essential:false,midiOn:true};const mod=['Cmd','Option','Shift','Ctrl','Fn'];const norm=keys=>keys.slice().sort().join('|');const isLetterCommand=s=>s.keys.length===1&&/^[A-Z]$/.test(s.keys[0])&&s.keys[0]!=='M';const activeShortcuts=()=>shortcuts.map(s=>state.midiOn&&isLetterCommand(s)?{...s,keys:['Shift',...s.keys]}:s);const matchesKey=s=>!state.key||s.keys.includes(state.key);const matchesChord=s=>!state.chord||norm(s.keys)===norm(state.chord);const matches=s=> (state.cat==='all'||s.cat===state.cat)&&(!state.essential||s.essential)&&matchesKey(s)&&matchesChord(s)&&$('search').value.trim().toLowerCase().split(/\s+/).every(q=>(s.action+' '+s.note+' '+s.keys.join(' ')+' '+s.keys.map(label).join(' ')).toLowerCase().includes(q));
+const rows=[['Esc','F1','F2','F3','F4','F5','F6','F7','F8','F9','F10','F11','F12'],['`','1','2','3','4','5','6','7','8','9','0','-','=','Delete'],['Tab','Q','W','E','R','T','Y','U','I','O','P','[',']','\\'],['Caps','A','S','D','F','G','H','J','K','L',';',"'",'Return'],['Shift','Z','X','C','V','B','N','M',',','.','/','Shift'],['Fn','Ctrl','Option','Cmd','Space','Cmd','Option','Left','Up','Down','Right']];const short={Space:'PLAY / STOP',Tab:'Views',E:'Split',J:'Join',D:'Duplicate',L:'Loop',A:'Automation',B:'Draw / bounce',S:'Solo / save',M:'MIDI keyboard',F:'Search / fades',R:'Reverse',Z:'Zoom / undo',X:'Zoom back',C:'Arm / copy',U:'Quantize',T:'New track',W:'Fit width',H:'Fit height',O:'Metronome',Q:'Hot-swap',F9:'Record',F10:'Back to Arr.',N:'Capture · 13',0:'Deactivate',1:'Grid finer',2:'Grid wider',3:'Triplets',4:'Snap',5:'Grid mode',Return:'Load / launch',K:'Scale / map',I:'Insert',G:'Group',P:'Plug-ins'};
+function setCat(cat){state.cat=cat;document.querySelectorAll('#legend button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cat===cat)))}
+$('legend').innerHTML=[['all','All'],...Object.entries(cats)].map(([c,n])=>`<button type="button" data-cat="${c}" aria-pressed="${c==='all'}" class="${c==='all'?'all':''}">${c==='all'?'':`<span class="dot" style="background:var(--c-${c})"></span>`}${esc(n)}</button>`).join('');$('legend').onclick=e=>{let b=e.target.closest('button');if(b){setCat(b.dataset.cat);render()}};
+$('kb').innerHTML=rows.map(row=>'<div class="kb-row">'+row.map(k=>{let mine=shortcuts.filter(s=>s.keys.includes(k));let primary=mine.find(s=>s.keys.length===1)||mine[0];let w=k==='Space'?5.8:['Shift','Return','Delete','Caps','Tab'].includes(k)?1.7:['Cmd','Option','Ctrl','Fn'].includes(k)?1.15:1;return `<button type="button" class="key ${mine.length?'has':''} ${k==='Space'?'space':''} ${k.length>1?'wide-label':''}" data-key="${esc(k)}" data-cat="${primary?primary.cat:''}" style="--w:${w}" ${mine.length?'':'disabled'} aria-label="${esc(k)}"><span class="cap">${esc(k==='Space'?'':label(k))}</span>${short[k]?`<span class="fn">${esc(short[k])}</span>`:''}</button>`}).join('')+'</div>').join('');
+const focus=[['Tab','Switch views'],['A','Automation'],['B','Draw mode'],['S','Solo'],['Z / X','Zoom in / back'],['⌘ E','Split'],['⌘ J','Consolidate'],['⌘ D','Duplicate'],['⌘ L','Loop'],['⌘ U','Quantize'],['⌘ F','Find sounds'],['⌘ B','Bounce']];function updateModeUI(){
+  $('modeOn').setAttribute('aria-pressed',String(state.midiOn));$('modeOff').setAttribute('aria-pressed',String(!state.midiOn));
+  $('modeHint').textContent=state.midiOn?'ON · Use Shift with single-letter shortcuts. M toggles the mode in Live.':'OFF · Use single-letter shortcuts without Shift. M toggles the mode in Live.';
+  $('modePrint').textContent='Computer MIDI Keyboard: '+(state.midiOn?'ON (Shift + letter shortcuts)':'OFF (plain letter shortcuts)');
+  $('focusGrid').innerHTML=focus.map(([k,a])=>{let display=state.midiOn&&/^[A-Z]( \/ [A-Z])?$/.test(k)?k.split(' / ').map(x=>'⇧ '+x).join(' / '):k;return `<div class="fkey"><span class="fk">${esc(display)}</span><span class="fa">${esc(a)}</span></div>`}).join('');
+  document.querySelectorAll('#kb button').forEach(b=>{let k=b.dataset.key,fn=b.querySelector('.fn');if(!fn||!short[k])return;let shifted=state.midiOn&&shortcuts.some(s=>isLetterCommand(s)&&s.keys[0]===k);let labels={B:'Draw / ⌘ bounce',S:'Solo / ⌘ save',F:'Fades / ⌘ search',Z:'Zoom / ⌘ undo',C:'Arm / ⌘ copy',K:'Scale / ⌘ map'};fn.textContent=shifted?'⇧ '+(labels[k]||short[k]):short[k];});
+}
+function setMode(on){if(state.midiOn===on)return;state.midiOn=on;state.key=null;state.chord=null;render()}
+$('modeOn').onclick=()=>setMode(true);$('modeOff').onclick=()=>setMode(false);
+function render(){updateModeUI();let list=activeShortcuts().filter(matches);$('directory').innerHTML=Object.entries(cats).map(([c,n])=>{let group=list.filter(s=>s.cat===c);return !group.length?'':`<section class="group"><div class="group-head"><span class="swatch" style="background:var(--c-${c})"></span><h2>${esc(n)}</h2><span class="gcount">${group.length}</span></div><div class="rows">${group.map(s=>`<div class="row"><div class="combo">${combo(s.keys)}</div><div><span class="action">${esc(s.action)}</span>${s.essential?'<span class="tag">CORE</span>':''}<span class="note">${esc(s.note)}</span></div></div>`).join('')}</div></section>`}).join('');$('count').textContent=`${list.length} of ${shortcuts.length} shortcuts`;$('empty').classList.toggle('show',!list.length);document.querySelectorAll('#kb button').forEach(b=>{let active=state.key===b.dataset.key||(state.chord||[]).includes(b.dataset.key);b.classList.toggle('active',active);if(!b.disabled)b.setAttribute('aria-pressed',String(active))});let selected=state.key||state.chord;$('lcdClear').classList.toggle('show',!!selected);$('lcdText').textContent=selected?`${state.key?label(state.key):state.chord.map(label).join(' + ')} — ${list.length?list.map(s=>s.action+' ['+s.keys.map(label).join(' + ')+']').join(' · '):(state.midiOn&&state.chord&&state.chord.length===1&&/^[A-Z]$/.test(state.chord[0])&&state.chord[0]!=='M'?'Plain letter — try Shift + '+state.chord[0]+' for Live shortcuts.':'No matching shortcut in this filter.')}`:'Choose a key or press a shortcut to see matching actions.';}
+function clearKey(){state.key=null;state.chord=null;render()}$('kb').onclick=e=>{let b=e.target.closest('button');if(!b||b.disabled)return;state.chord=null;state.key=state.key===b.dataset.key?null:b.dataset.key;setCat('all');$('search').value='';state.essential=false;$('ess').setAttribute('aria-pressed','false');render()};$('lcdClear').onclick=clearKey;$('search').oninput=()=>{state.key=null;state.chord=null;render()};$('ess').onclick=()=>{state.essential=!state.essential;$('ess').setAttribute('aria-pressed',String(state.essential));render()};$('reset').onclick=()=>{state.key=null;state.chord=null;state.essential=false;setCat('all');$('search').value='';$('ess').setAttribute('aria-pressed','false');render()};$('print').onclick=()=>window.print();
+const codeMap={Space:'Space',Enter:'Return',Backspace:'Delete',Delete:'Delete',ArrowLeft:'Left',ArrowRight:'Right',ArrowUp:'Up',ArrowDown:'Down',Tab:'Tab',Escape:'Esc',Comma:',',BracketLeft:'[',BracketRight:']'};
+document.addEventListener('keydown',e=>{if(e.repeat||e.target.matches('input,textarea,select')||e.target.isContentEditable)return;if(e.target.matches('button')&&['Enter','Space','Tab'].includes(e.code)&&!e.metaKey&&!e.altKey&&!e.ctrlKey&&!e.shiftKey)return;if(e.key==='Escape'){clearKey();return}if(e.key==='Tab'&&!e.shiftKey&&!e.altKey&&!e.metaKey&&!e.ctrlKey)return;let k=codeMap[e.code]||(/^Key[A-Z]$/.test(e.code)?e.code.slice(3):/^Digit[0-9]$/.test(e.code)?e.code.slice(5):/^F[0-9]+$/.test(e.code)?e.code:null);if(!k)return;let keys=[...(e.metaKey?['Cmd']:[]),...(e.altKey?['Option']:[]),...(e.ctrlKey?['Ctrl']:[]),...(e.shiftKey?['Shift']:[]),k];if(e.key==='Home'&&e.code==='ArrowLeft')keys=['Fn','Left'];let current=activeShortcuts();let exact=current.some(s=>norm(s.keys)===norm(keys));let plainMidi=state.midiOn&&keys.length===1&&/^[A-Z]$/.test(k)&&k!=='M';if(!exact&&!plainMidi&&!current.some(s=>s.keys.includes(k)))return;if((exact||plainMidi)&&k!=='Tab')e.preventDefault();state.key=exact||plainMidi?null:k;state.chord=exact||plainMidi?keys:null;setCat('all');state.essential=false;$('ess').setAttribute('aria-pressed','false');$('search').value='';render();});render();</script></body></html>
