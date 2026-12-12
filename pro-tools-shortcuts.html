@@ -284,7 +284,13 @@
         .console { box-shadow: none; }
         body { background: #fff; }
       }
-    </style>
+    
+      /* Essentials cards: size the keycap to the complete shortcut, not a single key. */
+      .focus-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr)); }
+      .fkey { min-width: 0; }
+      .fkey .fk { display: inline-block; width: auto; height: auto; min-width: 32px; min-height: 32px; max-width: 100%; padding: 5px 8px; font-size: 14px; line-height: 1.4; text-align: center; white-space: normal; overflow-wrap: anywhere; }
+      .fkey .fa { overflow-wrap: anywhere; }
+</style>
   </head>
   <body>
     <div class="wrap">
