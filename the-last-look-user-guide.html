@@ -9,13 +9,13 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/MAINLINE-AUDIO-SITE/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/MAINLINE-AUDIO-SITE/favicon-16x16.png">
 
-  <meta name="description" content="The official guide to The Last Look metering and delivery-verification suite — the five views, Loudness/Dynamics/Stereo, Delivery, Standalone, and practical workflows." />
+  <meta name="description" content="The official guide to The Last Look: metering, reference comparison, region analysis, transient navigation, and mastering delivery QC." />
   <link rel="canonical" href="https://mainline-audio.com/the-last-look-user-guide.html" />
 
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://mainline-audio.com/the-last-look-user-guide.html" />
   <meta property="og:title" content="The Last Look User Guide | Mainline Audio" />
-  <meta property="og:description" content="The official guide to The Last Look metering and delivery-verification suite — the five views, Loudness/Dynamics/Stereo, Delivery, Standalone, and practical workflows." />
+  <meta property="og:description" content="The official guide to The Last Look: metering, reference comparison, region analysis, transient navigation, and mastering delivery QC." />
   <meta property="og:image" content="https://mainline-audio.com/TheLastLookProductPic.png" />
   <meta property="article:published_time" content="2026-10-13" />
   <meta property="article:author" content="Henry Still" />
@@ -23,7 +23,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content="https://mainline-audio.com/the-last-look-user-guide.html" />
   <meta name="twitter:title" content="The Last Look User Guide | Mainline Audio" />
-  <meta name="twitter:description" content="The official guide to The Last Look metering and delivery-verification suite — the five views, Loudness/Dynamics/Stereo, Delivery, Standalone, and practical workflows." />
+  <meta name="twitter:description" content="The official guide to The Last Look: metering, reference comparison, region analysis, transient navigation, and mastering delivery QC." />
   <meta name="twitter:image" content="https://mainline-audio.com/TheLastLookProductPic.png" />
 
   <script type="application/ld+json">
@@ -32,9 +32,9 @@
     "@type": "TechArticle",
     "@id": "https://mainline-audio.com/the-last-look-user-guide.html#article",
     "headline": "The Last Look User Guide",
-    "description": "The official guide to The Last Look metering and delivery-verification suite — the five views, Loudness/Dynamics/Stereo, Delivery, Standalone, and practical workflows.",
+    "description": "The official guide to The Last Look: metering, reference comparison, region analysis, transient navigation, and mastering delivery QC.",
     "datePublished": "2026-10-13",
-    "dateModified": "2026-10-13",
+    "dateModified": "2026-12-16",
     "author": { "@id": "https://mainline-audio.com/#person" },
     "publisher": { "@id": "https://mainline-audio.com/#organization" },
     "mainEntityOfPage": {
@@ -297,6 +297,7 @@
   </style>
 <link rel="stylesheet" href="/assets/footer.css?v=20261209">
 </head>
+<!-- Release candidate copy: publish only after production validation, compatibility/version confirmation and installer availability. -->
 <body data-page="" id="top">
   <canvas id="snow" aria-hidden="true"></canvas>
   <div class="site">
@@ -308,8 +309,8 @@
       <header class="note-header">
         <p class="note-eyebrow">User Guide</p>
         <h1 class="gradient-text">The Last Look User Guide</h1>
-        <p class="note-subtitle">The five views, Loudness/Dynamics/Stereo, Delivery, Standalone, and practical workflows.</p>
-        <time class="note-pubdate" datetime="2026-11-18">November 2026</time>
+        <p class="note-subtitle">Real-time metering, reference comparisons, region analysis, transient navigation, and final delivery verification.</p>
+        <time class="note-pubdate" datetime="2026-12-16">December 2026</time>
       </header>
 
       <div class="divider"></div>
@@ -318,7 +319,7 @@
       <div class="prose">
         <p><strong>The Last Look</strong> is a metering and delivery-verification suite for answering a final, practical question: is this master ready to leave the studio?</p>
         <p>It measures. It does not EQ, compress, limit, normalize, or repair audio for you. Its readings and Delivery statuses are evidence to interpret in context — not automatic verdicts on whether music is good, finished, or suitable for every destination.</p>
-        <p>The Last Look is available as an AU, VST3, and Standalone macOS application. The same analysis tools are shared across all three formats; the Standalone adds its own file-session and audio-device workflows.</p>
+        <p>The Standalone application is the dedicated workspace for examining rendered audio, comparing versions, analyzing selected passages, and reviewing an entire release. AU and VST3 bring real-time measurement and reference audition into the DAW. Use the format that fits the job: Standalone for detailed file-based analysis and the plug-in for monitoring your signal chain.</p>
 
         <nav class="guide-toc" aria-label="Guide contents">
           <p class="guide-toc-label">Contents</p>
@@ -327,9 +328,14 @@
             <li><a href="#the-five-views">The Five Views</a></li>
             <li><a href="#always-visible-meters">Always-Visible Meters</a></li>
             <li><a href="#live-and-file-workflows">Live and File Workflows</a></li>
+            <li><a href="#reference-comparison">Reference Comparison</a></li>
+            <li><a href="#region-analysis">Region-Based Analysis</a></li>
+            <li><a href="#transient-navigation">Transient Navigation and Snapping</a></li>
             <li><a href="#audition-and-solo">Audition and Solo</a></li>
             <li><a href="#freeze-and-reset">Freeze and Reset</a></li>
             <li><a href="#standalone-application">Standalone Application</a></li>
+            <li><a href="#appearance">Appearance and Options</a></li>
+            <li><a href="#keyboard-shortcuts">Keyboard Shortcuts</a></li>
             <li><a href="#batch-qc">Batch QC</a></li>
             <li><a href="#practical-workflows">Practical Workflows</a></li>
             <li><a href="#delivery-statuses">What Delivery Statuses Mean</a></li>
@@ -344,7 +350,8 @@
           <li><strong>Start with the always-visible Loudness, Dynamics, and Stereo modules</strong> to understand the program in front of you.</li>
           <li><strong>Open Delivery</strong> for a concise, threshold-based check of peak, mono-fold, and DC-offset conditions.</li>
           <li><strong>Use Spectral for balance and Wave for time-domain context</strong> — not as substitutes for listening.</li>
-          <li><strong>If comparing references</strong>, load them into FILE slots, nominate one with REF, and use MATCH for a more level-fair comparison.</li>
+          <li><strong>If comparing references</strong>, load files into A–D, choose a reference with REF and use MATCH for level-aware audition. Open Reference to compare measured loudness and tonal balance.</li>
+          <li><strong>Investigate a passage</strong> by selecting a region in Wave or Delivery, then choose Selected Region in Reference. For an entire release, use Batch QC in Standalone.</li>
         </ol>
         <p>The most useful habit is to combine a reading with what you hear. A warning tells you exactly which measurement crossed which threshold; it does not know your arrangement, genre, intended playback system, or artistic intent.</p>
 
@@ -361,13 +368,13 @@
         <p>The spectrogram layer can sit underneath these displays or be used on its own. Use Spectral to spot broad balance tendencies, masking, or unexpected buildup — not to chase a flat curve. Different records can have very different spectral shapes and still translate well.</p>
 
         <h3>Wave</h3>
-        <p>Wave shows the program waveform plus a more detailed recent-seconds view. It is also where you control FILE playback and enable MATCH when working with a reference.</p>
+        <p>Wave provides a full-file overview and a detailed waveform in FILE mode, with 10, 30 and 60 second views and linear or decibel amplitude scales. It supports scrubbing, region selection, loop audition and transient-assisted navigation. In LIVE, Wave provides time-domain context for the incoming audio. See <a href="#region-analysis">Region-Based Analysis</a> and <a href="#transient-navigation">Transient Navigation and Snapping</a>.</p>
 
         <h3>History</h3>
         <p>History plots the way key readings change over time: short-term and integrated loudness, true peak, crest factor, and loudness range. It is available for live material only. A loaded file's scan is frozen analysis, so it does not have a live rolling history.</p>
 
         <h3>Reference</h3>
-        <p>Reference is the file-analysis workspace. It shows the selected file's identity — name, duration, sample rate, channels, and bit depth — alongside its scan report. This is where you load or drag files into FILE slots.</p>
+        <p>Reference is the comparative analysis workspace. A/B/C/D displays retained measurements, miniature waveforms and calibrated third-octave comparisons for loaded files. Batch compares scanned tracks in the Standalone batch, while Live adds the current live measurement pass alongside available file traces. Overlay and Difference reveal tonal relationships; Whole Program and Selected Region distinguish full-file and passage-specific comparisons.</p>
         <p>The name is REFERENCE. Some internal labels may still say "Analysis" or "File View" for compatibility, but those are not separate user-facing modes.</p>
 
         <h3>Delivery</h3>
@@ -419,7 +426,7 @@
         <p>Use the LIVE/FILE selector to choose what you are examining.</p>
 
         <h3>Live</h3>
-        <p>LIVE measures the program currently arriving at the plug-in input or, in Standalone, the active live input. It is the right mode for continuous mix-bus or mastering checks.</p>
+        <p>LIVE measures the program currently arriving at the plug-in input or, in Standalone, the active live input. It is the right mode for continuous mix-bus or mastering checks. Live elapsed measurement time is not necessarily the host arrangement position. In Standalone, select the appropriate live input explicitly through the audio-device workflow.</p>
 
         <h3>File Slots</h3>
         <p>The four FILE slots — A, B, C, and D — hold independently scanned references. A ready slot displays its letter; the interface also indicates loading, missing, failed, or empty slots with a small suffix and an explanatory tooltip.</p>
@@ -430,7 +437,58 @@
         <h3>REF and MATCH</h3>
         <p>Click <strong>REF</strong> to name a FILE slot as the loudness reference. Enable <strong>MATCH</strong> in Wave to apply integrated-loudness matching to the FILE side of the comparison.</p>
         <p>MATCH is a listening aid, not a render process and not a measurement rewrite. It affects FILE audition only; it does not alter the loaded file's scan report, Delivery readings, or live program.</p>
-        <p>If no reference slot is named, MATCH can still compare the current FILE against LIVE. If a named reference file is missing or unavailable, The Last Look reports that clearly and does not silently fall back to LIVE as though it were the reference.</p>
+        <p>If no reference slot is named, whole-program MATCH can compare the current FILE against LIVE. If a named reference file is unavailable, the application does not silently substitute LIVE. In Selected Region scope, matching uses valid regional integrated loudness; missing regional measurements do not fall back to whole-program values. Headroom protection can reduce the requested gain, so the applied gain may differ from the target.</p>
+
+        <h3>LINK and HOST</h3>
+        <p><strong>LINK</strong> maintains playback position when changing loaded reference files, subject to their available duration. <strong>HOST</strong>, in a DAW, follows the host transport and timeline during file audition. For alternate bounces of the same song, use files aligned to the same timeline origin, enable HOST, then start or reposition playback in the DAW. Leave HOST off when auditioning unrelated references independently. Neither LINK nor HOST is a loudness-matching switch; Linked region mode is a separate control.</p>
+
+        <h2 id="reference-comparison">Reference Comparison</h2>
+        <p>Reference brings retained measurements into one view so you can compare versions without rescanning each file every time you switch. Use A/B/C/D, Batch and Live for different comparison contexts.</p>
+        <h3>Choose what to compare</h3>
+        <table><thead><tr><th>Control</th><th>Purpose</th></tr></thead><tbody>
+          <tr><td><strong>REF</strong></td><td>Nominate the comparison baseline.</td></tr>
+          <tr><td><strong>Trace</strong></td><td>Show or hide a graph trace without changing the baseline or playback.</td></tr>
+          <tr><td><strong>Hear</strong></td><td>Choose a source for audition.</td></tr>
+          <tr><td><strong>Analyze</strong></td><td>Request missing analysis where available, especially for older batch entries.</td></tr>
+          <tr><td><strong>Findings</strong></td><td>Inspect the selected batch track's Delivery evidence.</td></tr>
+        </tbody></table>
+        <p>Row selection, REF, Trace and Hear serve different purposes. You can inspect one row, listen to another and retain a third as the reference. Changing these controls does not rewrite the measurements.</p>
+        <h3>Overlay and Difference</h3>
+        <p>Overlay displays the enabled third-octave mean-power traces together. Difference expresses each eligible trace relative to the nominated reference in dB at shared valid bands. Zero means equal band level; positive and negative values indicate more and less energy than the reference. These are comparative spectra, not equalizer settings or phase-null residuals.</p>
+        <p><strong>Source Level</strong> retains measured source levels. <strong>Loudness Matched</strong> offsets eligible file spectra to a common −23 LUFS normalization for tonal comparison. This graph setting is independent of audition MATCH; it does not apply gain to audio. Only valid measurement scopes can be matched.</p>
+        <p>Overlay scales automatically. Difference starts in Auto and remains centered on zero. Drag the vertical axis upward to zoom in or downward to zoom out through ±3, ±6, ±12, ±24 and ±36 dB. Double-click the axis to restore Auto. Edge markers identify values beyond the visible range; scaling does not change the data.</p>
+        <h3>Batch and Live comparison</h3>
+        <p>Batch uses retained whole-program scans for selected tracks; older entries may require analysis before comparison fields are available. Use the Batch sub-tab in Reference for tonal comparison and Batch QC in Delivery for technical findings and reporting.</p>
+        <p>Live overlays the current measurement pass against enabled scanned files. The live spectrum accumulates over its current pass, while file spectra describe their scanned intervals. Live loudness-matched spectral normalization is not available: only eligible file traces can be normalized. Live elapsed time describes measurement duration, not a time-aligned section of the host song. Use aligned files and Selected Region for controlled passage comparisons.</p>
+
+        <h2 id="region-analysis">Region-Based Analysis</h2>
+        <p>A region is an analysis and audition interval within an A/B/C/D file. It does not cut, edit or render audio. Regions are session-local and are not saved in a reopened session document. Whole-program scans, Delivery verdicts and exported QC evidence remain separate from regional measurements.</p>
+        <h3>Select and adjust</h3>
+        <ol>
+          <li>Choose the file to examine. In Wave, drag across the overview or detailed waveform to select an interval. Delivery's file waveform also supports selection.</li>
+          <li>Drag either boundary to refine the start or end. Click without dragging to seek normally. The detailed view stays stable during boundary dragging; analysis updates when the edit is committed.</li>
+          <li>Read the displayed start, end and duration. The region highlight is distinct from the overview's detailed-view window.</li>
+          <li>Use <strong>Clear Region</strong> to remove a selection. Open Reference and choose <strong>Selected Region</strong> to inspect regional data; choose <strong>Whole Program</strong> to return to full-file measurements.</li>
+        </ol>
+        <p>Wave and Delivery share selection state. Reference's miniature waveforms show selected intervals but are not editing surfaces.</p>
+        <h3>Independent and Linked regions</h3>
+        <p>In Independent mode, each source can retain a different interval. Choose this for unrelated tracks or equivalent sections at different times. In Linked mode, the active source's valid region defines the same absolute start and end times for the other sources. This is useful for premaster/master or alternate-mix comparisons. A file that cannot contain the entire interval is identified accordingly rather than presenting a misleading comparison. Returning to Independent restores prior independent selections.</p>
+        <h3>Regional measurements and MATCH</h3>
+        <p>Regional comparison supports integrated loudness, true and sample peaks, RMS, LRA, PLR, crest factor, stereo width, correlation, balance, DC offset and calibrated third-octave spectra where available. Short or otherwise unsuitable intervals may not support every metric; unavailable readings are intentionally withheld. Regional MATCH uses valid regional integrated loudness with headroom protection. It does not change the source or frozen whole-program scan.</p>
+        <h3>Loop audition</h3>
+        <p>Enable <strong>Loop Region</strong> to repeat the selected passage. The loop preference follows source switching; if a destination has no valid region, looping is suspended and the interface shows Loop Pending. Returning to a valid region restores looping. In Options, <strong>Loop Playback Behavior</strong> offers Restart Region (default) or Resume. Restart Region starts at the region's beginning each time playback starts; Resume retains the cursor within the valid loop. Outside looping, normal pause/resume behavior applies. The preference governs Space and the on-screen playback control in Standalone.</p>
+        <p>Regional analysis is scoped to A/B/C/D files, not an entire batch or live capture.</p>
+
+        <h2 id="transient-navigation">Transient Navigation and Snapping</h2>
+        <p>Transient-assisted navigation helps locate meaningful attacks and entrances within a file. It is not a surgical audio editor or a guarantee of sample-exact onset detection. Dense limiting, sustained material and soft attacks can make onset estimates less distinct.</p>
+        <p>In Options, enable transient navigation for keyboard use in Standalone Wave and applicable Delivery waveform contexts. Enable marker visibility to inspect detected onsets, adjust sensitivity to suit the material, and enable snapping to align region boundaries to nearby events. Offline detection is shared between Wave and Delivery and cached for the file and sensitivity. It considers changes across frequency bands and stereo channels, including sustained bass rises; closely spaced events may be consolidated.</p>
+        <ul>
+          <li><strong>Tab / Option + Tab:</strong> move forward or backward to a detected onset.</li>
+          <li><strong>Shift + Tab / Option + Shift + Tab:</strong> extend a selection forward or backward while retaining its anchor.</li>
+          <li><strong>Snap to Transient:</strong> align nearby boundaries when selecting and adjusting a region. Hold Option while dragging to temporarily bypass snapping.</li>
+          <li><strong>Command + Left/Right:</strong> nudge the playhead by 1 ms; add Shift for 10 ms. Nudging works independently of snapping and respects file and active loop boundaries.</li>
+        </ul>
+        <p>Use a close waveform view when inspecting a transient. If detection misses an event, position the cursor manually or nudge it into place. Changing sensitivity or marker visibility does not move a committed region. In Linked mode, snapping on the active source defines the common interval; other sources are not independently snapped.</p>
 
         <h2 id="audition-and-solo">Audition and Solo</h2>
         <p>The Last Look measures the untouched incoming program. However, two user-invoked features can change what the plug-in returns to a DAW host while they are engaged:</p>
@@ -463,9 +521,9 @@
           <li>A dirty-session guard with Save, Don't Save, and Cancel before discarding unsaved changes.</li>
           <li>Audio/MIDI Settings for choosing device type, audio device, sample rate, buffer size, and output channels.</li>
           <li>Optional live-input acquisition, requested explicitly by you rather than opening automatically.</li>
-          <li>Keyboard transport shortcuts: Space for play/pause, and Left/Right Arrow for movement.</li>
+          <li>Keyboard transport shortcuts: Space for play/pause, Left/Right Arrow for switching loaded A/B/C/D sources, and optional transient navigation and fine nudging.</li>
         </ul>
-        <p>Standalone sessions use the <code>.tllsession</code> format. They remember workspace information — such as file identities and paths, selected/reference slots, display choices, cursor position, MATCH, and view selection — but do not store file audio, waveforms, spectrograms, histories, or event logs. On reopening, The Last Look scans the referenced files again and visibly reports progress.</p>
+        <p>Standalone sessions use the <code>.tllsession</code> format. They remember workspace information — such as file identities and paths, selected/reference slots, display choices, cursor position, MATCH, and view selection — but do not store file audio, waveforms, spectrograms, histories, or event logs. On reopening, The Last Look scans the referenced files again and visibly reports progress. Region selections are session-local and must be recreated after reopening.</p>
         <p>Missing files remain identified by their saved name and path until you relink them yourself. The app never searches your disk or silently substitutes another file.</p>
 
         <h3>Playback and File Analysis</h3>
@@ -474,8 +532,25 @@
         <p>FILE audition uses sample-rate conversion when necessary. That real-time audition can produce meter readings that differ from the file's frozen native-rate scan. When you need the authoritative delivery report for a reference file, use its frozen Reference and Delivery data; use the real-time meters to understand what you are hearing through the current device path.</p>
 
         <h3>What Is Shared Across Formats</h3>
-        <p>All five views, all metering modules, FILE scanning, Delivery checks, REF/MATCH, Mono Fold measurement, and Solo/Band behavior are shared by the AU, VST3, and Standalone editions.</p>
+        <p>All five views, metering modules, FILE scanning, Delivery checks, REF/MATCH, Mono Fold measurement and Solo/Band behavior are available across the formats. Standalone is the primary file-analysis workflow; its session documents, Batch QC and keyboard transport/transient shortcuts are not DAW host features.</p>
         <p>In a DAW, LIVE is simply the audio sent to the plug-in input. There is no audio-device selection step — the host owns that job. The Standalone app owns device selection and session documents, but its core analysis is the same.</p>
+
+        <h2 id="appearance">Appearance and Options</h2>
+        <p>Choose Mainline Classic, Graphite &amp; Periwinkle, Carbon &amp; Glacier, or Graphite &amp; Champagne through Options. Themes change visual presentation, not measurements. Choose segmented or continuous meters independently of the theme. Options also provides transient controls, loop playback behavior and playhead shortcuts. The About overlay provides product and version information; the tooltip preference helps explain controls as you work.</p>
+
+        <h2 id="keyboard-shortcuts">Keyboard Shortcuts</h2>
+        <p>These shortcuts belong to Standalone; AU/VST3 leave DAW transport keys to the host. Text entry, menus and other focused controls retain normal keyboard behavior. Enable transient navigation before using its Tab shortcuts in a waveform workspace.</p>
+        <table><thead><tr><th>Shortcut (macOS)</th><th>Action</th></tr></thead><tbody>
+        <tr><td>Space</td><td>Play / pause; obeys Loop Playback Behavior when looping.</td></tr>
+        <tr><td>Left / Right</td><td>Previous / next loaded A/B/C/D source.</td></tr>
+        <tr><td>Tab</td><td>Next detected transient.</td></tr>
+        <tr><td>Option + Tab</td><td>Previous detected transient.</td></tr>
+        <tr><td>Shift + Tab</td><td>Extend region forward to next transient.</td></tr>
+        <tr><td>Option + Shift + Tab</td><td>Extend region backward to previous transient.</td></tr>
+        <tr><td>Command + Left / Right</td><td>Nudge playhead 1 ms backward / forward.</td></tr>
+        <tr><td>Command + Shift + Left / Right</td><td>Nudge playhead 10 ms backward / forward.</td></tr>
+        <tr><td>Option + drag</td><td>Temporarily bypass region-boundary snapping.</td></tr>
+        </tbody></table>
 
         <h2 id="batch-qc">Batch QC</h2>
         <p>Use Batch QC in the Standalone app to review the actual files you plan to deliver. In AU and VST3, use the existing Delivery view to check your DAW signal or a loaded reference.</p>
@@ -486,6 +561,8 @@
           <li>In the overview, select a track to see its waveform and findings. <strong>PASS</strong> means the measured check cleared its limits. <strong>REVIEW</strong> calls for a listen or a closer look. <strong>ATTENTION</strong> means a finding crossed the higher threshold. Select a timestamped finding to jump to that spot, then press <strong>Play</strong> to audition it while watching the main workspace meters.</li>
           <li>Enter your mastering credit in <strong>PDF CREDIT</strong> and select <strong>Save PDF&hellip;</strong> to export the batch overview and individual track findings.</li>
         </ol>
+        <p>Use Reference → Batch to compare retained metrics and spectral traces across the batch. Choose a baseline with REF, enable the traces you need and use Overlay or Difference. If a retained scan lacks comparison measurements, Analyze can request them. Batch comparison remains whole-program; to investigate a passage, add the file to an A/B/C/D slot.</p>
+        <p>The PDF includes a batch summary, file metadata, loudness and dynamics values, policy thresholds, track verdicts, retained timestamped findings and annotated waveforms. Long event lists can span multiple pages; an omitted-region count indicates the retained list is not exhaustive. Your mastering credit is included when supplied. Export after completing any desired AAC checks.</p>
         <h3>AAC Preview — 256 kbps Target</h3>
         <p>AAC Preview encodes and decodes the selected master at a 256 kbps target. It uses Apple AAC when available and can fall back to FFmpeg AAC-LC if installed. The result identifies the encoder used.</p>
         <p>To run it, select a scanned WAV, AIFF, or FLAC track and click <strong>AAC Check</strong>. Switch between <strong>Original</strong> and <strong>AAC</strong> to audition the difference and review the decoded true-peak result. Run AAC Check before exporting your PDF if you want the completed AAC result, including encoder details and decoded true peak, included in the report.</p>
@@ -508,6 +585,12 @@
         <h3>Reference Comparison</h3>
         <p>Load up to four references in A–D. Choose one with REF, turn on MATCH when comparing loudness, and move between Spectral, Wave, and Delivery to compare broad balance, structure, and technical conditions. Keep in mind that MATCH is a listening comparison, not a statement that the two records should have the same loudness.</p>
 
+        <h3>Before and After the Limiter</h3>
+        <p>Insert The Last Look immediately before your limiter and a second instance immediately after it. Reset both measurement passes, play the same program and compare loudness, peak headroom, crest factor and spectral balance. In LIVE with normal stereo monitoring, these instances are measurement tools; return both to LIVE and clear Solo/Band before rendering. For a controlled comparison, export aligned pre- and post-limiter files, load them into A/B, choose Linked regions and compare equal intervals using Reference and MATCH.</p>
+        <h3>Compare a Breakdown, Chorus or Transient</h3>
+        <p>Load two versions, select the relevant passage in Wave, enable Linked regions when timelines align, and switch Reference to Selected Region. Compare measurements and Difference at a useful scale; use Loop Region and MATCH to listen to the passage at comparable loudness. Choose Independent regions for unrelated tracks. If the interval is too short for loudness or LRA, use valid peak, waveform and other available measurements instead.</p>
+        <h3>Live Against a Reference</h3>
+        <p>Place the plug-in on the mix bus or use an explicitly selected Standalone live input. Load a reference, open Reference → Live and enable its trace. Use Source Level for live/file comparison. For aligned earlier bounces, HOST can follow the DAW timeline during audition; for unrelated music, leave HOST off. A live pass and a whole-file scan have different scopes; this is not a synchronized passage comparison.</p>
         <h3>Mono Compatibility</h3>
         <p>Read the MONO FOLD row first for a safe, continuous indication of fold-down change. Then use M Solo to hear what is happening, especially around bass, wide synths, reverbs, and layered high-frequency details. Clear Solo afterward before any print or bounce.</p>
 
@@ -515,6 +598,16 @@
         <p>Drop the final rendered file into a FILE slot. Its scan is separate from your live session and stays at the file's native rate, making it the cleanest way to inspect the delivered asset itself. Use the event log in Delivery to locate specific inter-sample-over or other delivery events in the file.</p>
 
         <h2 id="delivery-statuses">What Delivery Statuses Mean</h2>
+        <p>PASS means the measured condition cleared the built-in policy. REVIEW requests closer inspection; ATTENTION identifies a higher-severity measured condition. CONTEXT provides supporting information rather than a direct verdict; N/A and INCOMPLETE distinguish unavailable or unfinished checks. A result is not a judgment of artistic quality or a guarantee of platform acceptance.</p>
+        <table><thead><tr><th>Check</th><th>Built-in file policy and interpretation</th></tr></thead><tbody>
+        <tr><td>True peak</td><td>REVIEW above −1.00 dBTP; ATTENTION above 0.00 dBTP. Inspect headroom and the destination's requirements.</td></tr>
+        <tr><td>Near full scale</td><td>Counts sample frames at or above 0.999 full scale; inspect repeated near-ceiling samples rather than assuming every one is audible clipping.</td></tr>
+        <tr><td>Inter-sample overs</td><td>Retained reconstructed over events provide context; the count is informational in the batch report and the true-peak check supplies its own verdict.</td></tr>
+        <tr><td>Mono fold</td><td>Sustained excess loss of 1 dB for 100 ms qualifies for REVIEW; 5 dB for 150 ms qualifies for ATTENTION. Both require uninterrupted qualifying hop time.</td></tr>
+        <tr><td>Sustained DC</td><td>REVIEW at −60 dBFS; ATTENTION at −40 dBFS. Inspect the affected passage in context.</td></tr>
+        <tr><td>Suspected digital gaps</td><td>Reports abrupt digital-zero runs of 10–250 ms as candidates. Audition before deciding whether they are defects.</td></tr>
+        </tbody></table>
+        <p>The worst local mono-fold loss and sustained verdict are distinct. A short local REVIEW or ATTENTION finding can be retained even when the overall track passes, or when the sustained verdict is less severe. Inspect duration and listen to the mono fold rather than treating the highest local value as the whole-file outcome. Destination presets add guidance without changing the core thresholds.</p>
         <aside class="tech-note">
           <p class="tech-note-label">Technical Note</p>
           <p>The measurement engine reports measurements; The Last Look's product layer applies the displayed thresholds and labels. PASS, REVIEW, and ATTENTION are therefore transparent statements about a specific measurement crossing a named threshold — not hidden quality scores.</p>
@@ -527,7 +620,7 @@
         <p>If you need assistance with activation or moving your license, contact <a href="mailto:support@mainline-audio.com">support@mainline-audio.com</a>.</p>
 
         <h2 id="formats-demo-and-support">Formats, Demo, and Support</h2>
-        <p><strong>The Last Look</strong> is available as AU, VST3, and Standalone for macOS on Apple Silicon and Intel Macs. It includes a fully functional 14-day demo. One paid edition includes the complete feature set.</p>
+        <p><strong>The Last Look</strong> is available as AU, VST3, and Standalone for macOS. AAX and Windows are not supported. See the product page for the released build’s system requirements. It includes a fully functional 14-day demo. One paid edition includes the complete feature set.</p>
         <p>Click the logo to open the About overlay, where you can access this User Guide, the Mainline Audio website, support, version information, and the tooltip preference.</p>
       </div>
 
