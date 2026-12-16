@@ -107,6 +107,20 @@
     @media(max-width:640px){.black-friday-strip{width:calc(100% - 32px);padding:11px 14px}.black-friday-strip a{display:inline-block;margin-left:0}}
   </style>
 <link rel="stylesheet" href="/assets/footer.css?v=20261209">
+<style>
+.tll-gallery-section{max-width:1080px;margin:0 auto;padding:0 28px 24px}
+.tll-gallery{width:100%;margin:0 auto;text-align:left}
+.tll-gallery-image{display:block;border:1px solid #303438;border-radius:9px;overflow:hidden;background:#131517;box-shadow:0 20px 55px rgba(0,0,0,.28)}
+.tll-gallery-image img{display:block;width:100%;height:auto;aspect-ratio:2048/1400;object-fit:contain}
+.tll-gallery-caption{display:flex;gap:8px 16px;flex-wrap:wrap;align-items:baseline;padding:15px 2px;color:#a4a9b1;font-size:12px;line-height:1.6}
+.tll-gallery-caption strong{color:#e8e8e5;font-weight:700;font-size:14px}
+.tll-gallery-hint{margin-left:auto;color:#858b94;font-size:11px}
+.tll-gallery-controls{display:flex;flex-wrap:wrap;gap:8px}
+.tll-gallery-controls button{font:inherit;font-size:12px;color:#aeb5bf;background:#151719;border:1px solid #33373c;border-radius:5px;padding:10px 13px;cursor:pointer;transition:background .15s,border-color .15s}
+.tll-gallery-controls button:hover,.tll-gallery-controls button:focus-visible{border-color:#aab9cf;color:#f5f5f5}
+.tll-gallery-controls button[aria-pressed=true]{background:#242a34;border-color:#9aacc8;color:#eef1f8}
+@media(max-width:640px){.tll-gallery-section{padding:0 16px 24px}.tll-gallery-caption{display:block}.tll-gallery-caption span{display:block}.tll-gallery-hint{margin:3px 0 0}.tll-gallery-controls button{font-size:11px;padding:9px 10px}}
+</style>
 </head>
 <body data-page="" id="top">
 <canvas id="snow" aria-hidden="true"></canvas>
@@ -137,11 +151,19 @@
     <p class="checkout-note" style="font-size:12px;color:#b7c6ce;margin:12px 0 0;letter-spacing:.01em;">Secure checkout via Stripe &middot; License key delivered by email &middot; One active computer per license</p>
   </section>
 
-  <section class="screenshot">
-    <div class="hero-render">
-      <img src="TheLastLookProductPic.png" alt="The Last Look metering and analysis plugin interface">
-    </div>
-  </section>
+  <section class="screenshot tll-gallery-section" aria-label="Explore The Last Look"><div class="tll-gallery" id="tll-view-gallery" data-tll-gallery aria-label="Product views">
+  <a class="tll-gallery-image" data-tll-open href="assets/last-look/reference-overlay.webp" target="_blank" rel="noopener" aria-label="Open full-size screenshot"><img src="assets/last-look/reference-overlay.webp" alt="Reference · Overlay — Four loaded references with calibrated third-octave traces." width="2048" height="1400" decoding="async"></a>
+  <div class="tll-gallery-caption" aria-live="polite"><strong data-tll-title>Reference · Overlay</strong><span data-tll-description>Four loaded references with calibrated third-octave traces.</span><span class="tll-gallery-hint">Click image to enlarge</span></div>
+  <div class="tll-gallery-controls" role="group" aria-label="Product views choices">
+  <button type="button" aria-pressed="true" data-src="assets/last-look/reference-overlay.webp" data-title="Reference · Overlay" data-description="Four loaded references with calibrated third-octave traces.">Reference · Overlay</button>
+  <button type="button" aria-pressed="false" data-src="assets/last-look/spectral-periwinkle.webp" data-title="Spectral · Line" data-description="Live FFT spectrum with spectrogram.">Spectral · Line</button>
+  <button type="button" aria-pressed="false" data-src="assets/last-look/spectral-dual-bars.webp" data-title="Spectral · Dual Bars" data-description="Separate left and right frequency displays.">Spectral · Dual Bars</button>
+  <button type="button" aria-pressed="false" data-src="assets/last-look/wave-region.webp" data-title="Wave · Region" data-description="Selected passage with detailed stereo waveform and loop audition.">Wave · Region</button>
+  <button type="button" aria-pressed="false" data-src="assets/last-look/history.webp" data-title="History" data-description="Loudness, true peak and dynamics over the playback pass.">History</button>
+  <button type="button" aria-pressed="false" data-src="assets/last-look/delivery-file.webp" data-title="Delivery · File" data-description="Timestamped findings and annotated waveform.">Delivery · File</button>
+  <button type="button" aria-pressed="false" data-src="assets/last-look/delivery-batch.webp" data-title="Delivery · Batch" data-description="Review an entire release and export a QC report.">Delivery · Batch</button>
+  </div>
+</div></section>
 
   <div class="divider"></div>
 
@@ -304,6 +326,16 @@
     <div class="tll-label">Appearance</div>
     <h2 class="tll-heading">Make the workspace your own</h2>
     <p class="tll-sub">Four themes — Mainline Classic, Graphite &amp; Periwinkle, Carbon &amp; Glacier, and Graphite &amp; Champagne — with independent segmented or continuous meter styles. The same analysis, in the presentation that works for you.</p>
+    <div class="tll-gallery" id="tll-theme-gallery" data-tll-gallery aria-label="Appearance themes">
+  <a class="tll-gallery-image" data-tll-open href="assets/last-look/spectral-periwinkle.webp" target="_blank" rel="noopener" aria-label="Open full-size screenshot"><img src="assets/last-look/spectral-periwinkle.webp" alt="Graphite &amp; Periwinkle — Cool periwinkle accents." width="2048" height="1400" decoding="async"></a>
+  <div class="tll-gallery-caption" aria-live="polite"><strong data-tll-title>Graphite &amp; Periwinkle</strong><span data-tll-description>Cool periwinkle accents.</span><span class="tll-gallery-hint">Click image to enlarge</span></div>
+  <div class="tll-gallery-controls" role="group" aria-label="Appearance themes choices">
+  <button type="button" aria-pressed="true" data-src="assets/last-look/spectral-periwinkle.webp" data-title="Graphite &amp; Periwinkle" data-description="Cool periwinkle accents.">Graphite &amp; Periwinkle</button>
+  <button type="button" aria-pressed="false" data-src="assets/last-look/spectral-classic.webp" data-title="Mainline Classic" data-description="Signature blue accents.">Mainline Classic</button>
+  <button type="button" aria-pressed="false" data-src="assets/last-look/spectral-glacier.webp" data-title="Carbon &amp; Glacier" data-description="Cool glacier accents.">Carbon &amp; Glacier</button>
+  <button type="button" aria-pressed="false" data-src="assets/last-look/spectral-champagne.webp" data-title="Graphite &amp; Champagne" data-description="Warm champagne accents.">Graphite &amp; Champagne</button>
+  </div>
+</div>
   </div>
 
   <div class="divider"></div>
@@ -520,5 +552,17 @@
 <script src="/assets/snow.js?v=20261209-footer"></script>
 <script src="/assets/site-chrome.js?v=20261209-footer"></script>
 <script src="/assets/screensaver.js"></script>
+<script>
+document.querySelectorAll('[data-tll-gallery]').forEach(function(gallery){
+  var link=gallery.querySelector('[data-tll-open]'),image=link.querySelector('img'),title=gallery.querySelector('[data-tll-title]'),desc=gallery.querySelector('[data-tll-description]');
+  gallery.querySelectorAll('button[data-src]').forEach(function(button){
+    button.addEventListener('click',function(){
+      gallery.querySelectorAll('button[data-src]').forEach(function(other){other.setAttribute('aria-pressed',String(other===button))});
+      image.src=button.dataset.src;image.alt=button.dataset.title+' — '+button.dataset.description;link.href=button.dataset.src;
+      title.textContent=button.dataset.title;desc.textContent=button.dataset.description;
+    });
+  });
+});
+</script>
 </body>
 </html>
