@@ -183,12 +183,12 @@
     <div class="process-item">
       <div class="process-num">02</div>
       <div class="process-head">Delivery Checks</div>
-      <p class="process-body">Review peak headroom, inter-sample overs, mono compatibility, sustained DC and suspected digital gaps in the audio you intend to deliver.</p>
+      <p class="process-body">Review peak headroom, inter-sample overs, mono compatibility and sustained DC. Standalone Batch QC also flags suspected digital gaps.</p>
     </div>
     <div class="process-item">
       <div class="process-num">03</div>
       <div class="process-head">Reference Comparison</div>
-      <p class="process-body">Compare up to four files, scanned batch tracks or live audio with calibrated third-octave Overlay and Difference graphs.</p>
+      <p class="process-body">Compare up to four loaded files, the current live pass or scanned tracks from a standalone batch, with calibrated third-octave Overlay and Difference graphs.</p>
     </div>
     <div class="process-item">
       <div class="process-num">04</div>
@@ -209,7 +209,7 @@
     <div class="tll-meter-list">
       <div class="tll-meter-row">
         <div class="tll-meter-name">Loudness</div>
-        <div class="tll-meter-desc">Integrated, short-term, and momentary LUFS, plus Loudness Range, PLR, PMR, and PSR — read instantaneously or from a rolling distribution.</div>
+        <div class="tll-meter-desc">Integrated, short-term and momentary LUFS, plus Loudness Range, PLR and PSR. LIVE also shows PMR. The loudness distribution plots short-term LUFS.</div>
       </div>
       <div class="tll-meter-row">
         <div class="tll-meter-name">Dynamics</div>
@@ -240,11 +240,11 @@
       </div>
       <div class="tll-card">
         <div class="tll-card-name">Channel &amp; Comparison</div>
-        <div class="tll-card-desc">Stereo, Left, Right, Mid, or Side, with a Comb or Dual overlay for comparing two at once.</div>
+        <div class="tll-card-desc">Stereo, Left, Right, Mid or Side. Stereo BARS can show a combined lane or separate left and right lanes.</div>
       </div>
       <div class="tll-card">
         <div class="tll-card-name">Averaging &amp; Floor</div>
-        <div class="tll-card-desc">Momentary or program-length averaging over a 15, 30, or 60 second window, with an adjustable noise floor.</div>
+        <div class="tll-card-desc">Third-octave MOMENT follows recent energy. PROGRAM averages the current live pass or the whole file. Set the spectrogram span to 15, 30 or 60 seconds and adjust its display floor.</div>
       </div>
       <div class="tll-card">
         <div class="tll-card-name">Spectrogram</div>
@@ -267,7 +267,7 @@
       </div>
       <div class="tll-card">
         <div class="tll-card-name">A/B/C/D, Batch &amp; Live</div>
-        <div class="tll-card-desc">Compare retained file measurements, scanned batch tracks and the current live pass. Choose a reference independently of the traces you display or the file you hear.</div>
+        <div class="tll-card-desc">Compare retained file measurements, the current live pass and scanned batch tracks in Standalone. Choose a reference independently of the traces you display or the file you hear.</div>
       </div>
       <div class="tll-card">
         <div class="tll-card-name">Overlay &amp; Difference</div>
@@ -322,7 +322,7 @@
   <div class="tll-section">
     <div class="tll-label">Standalone</div>
     <h2 class="tll-heading">Batch QC — Analyze an Entire Release at Once</h2>
-    <p class="tll-sub">Analyze a folder of masters in one pass. Compare retained loudness, dynamics, stereo measurements and tonal balance across the release in Reference, then inspect Delivery findings on individual files. Audition flagged moments, compare original and decoded AAC previews, and export a branded PDF with a batch summary, track findings, waveforms and your mastering credit.</p>
+    <p class="tll-sub">Analyze a folder of masters in one pass. Compare retained loudness, dynamics and stereo measurements across the release in Reference. Analyze selected tracks for tonal comparisons as needed, then inspect Delivery findings on individual files. Audition flagged moments, compare original and decoded AAC previews, and export a branded PDF with a batch summary, track findings, waveforms and your mastering credit.</p>
     <p><a class="btn-text" href="the-last-look-user-guide.html#batch-qc">Read the Batch QC guide &rarr;</a></p>
   </div>
 
@@ -362,7 +362,7 @@
           <tr><td class="tll-spec-param">True Peak</td><td class="tll-spec-range">Dedicated meter with hold &amp; over indication</td></tr>
           <tr><td class="tll-spec-param">Analysis Views</td><td class="tll-spec-range">Spectral &middot; Wave &middot; History &middot; Reference &middot; Delivery</td></tr>
           <tr><td class="tll-spec-param">Spectral Display</td><td class="tll-spec-range">Line / Bars / 1/3-Octave / Spectrogram</td></tr>
-          <tr><td class="tll-spec-param">Reference Comparison</td><td class="tll-spec-range">A/B/C/D &middot; Batch &middot; Live &middot; Third-octave Overlay / Difference</td></tr>
+          <tr><td class="tll-spec-param">Reference Comparison</td><td class="tll-spec-range">A/B/C/D &middot; Live &middot; Batch (Standalone) &middot; Third-octave Overlay / Difference</td></tr>
           <tr><td class="tll-spec-param">Regional Analysis</td><td class="tll-spec-range">Linked / Independent A/B/C/D regions &middot; Loop audition &middot; Regional loudness matching</td></tr>
           <tr><td class="tll-spec-param">Waveform Navigation</td><td class="tll-spec-range">Transient detection &middot; Optional snapping &middot; Standalone keyboard navigation and nudging</td></tr>
           <tr><td class="tll-spec-param">Batch QC</td><td class="tll-spec-range">Standalone &middot; Delivery checks &middot; AAC preview &middot; PDF reports</td></tr>
@@ -370,7 +370,7 @@
           <tr><td class="tll-spec-param">Reference File Support</td><td class="tll-spec-range">WAV / AIFF / FLAC / MP3 &middot; Mono or stereo</td></tr>
           <tr><td class="tll-spec-param">Demo</td><td class="tll-spec-range">14 days, full-featured</td></tr>
           <tr><td class="tll-spec-param">Formats</td><td class="tll-spec-range">AU / VST3 / Standalone</td></tr>
-          <tr><td class="tll-spec-param">Platform</td><td class="tll-spec-range">macOS &middot; Apple Silicon &amp; Intel (Universal)</td></tr>
+          <tr><td class="tll-spec-param">Platform</td><td class="tll-spec-range">macOS</td></tr>
         </tbody>
       </table>
     </div>
@@ -383,7 +383,7 @@
     <span class="closer-headline gradient-text">Available<br>Now.</span>
     <div id="closer-price"></div>
     <div id="closer-cta"></div>
-    <p class="buy-fine">AU &amp; VST3 &amp; Standalone &middot; macOS &middot; Apple Silicon &amp; Intel</p>
+    <p class="buy-fine">AU &amp; VST3 &amp; Standalone &middot; macOS</p>
   </section>
 
   <script>
@@ -447,7 +447,7 @@
     </details>
     <details>
       <summary>What formats are supported?</summary>
-      <p>AU, VST3, and Standalone on macOS (Apple Silicon &amp; Intel, Universal). AAX / Windows are not currently supported.</p>
+      <p>AU, VST3, and Standalone on macOS. AAX and Windows are not currently supported.</p>
     </details>
     <details>
       <summary>Should I use the standalone app or the plug-in?</summary>
