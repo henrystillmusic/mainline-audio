@@ -113,10 +113,8 @@
 .tll-gallery-image{display:block;border-radius:5px}
 .tll-gallery-image:focus-visible{outline:2px solid #aab9cf;outline-offset:4px}
 #tll-view-gallery .hero-render{filter:drop-shadow(0 16px 22px rgba(0,0,0,.22))}
-#tll-view-gallery .hero-render img{
-  mask-image:linear-gradient(to bottom,rgba(0,0,0,.35),black 2%,black 96%,transparent),linear-gradient(to right,transparent,black 1.5%,black 98.5%,transparent);
-  mask-composite:intersect;
-}
+/* The product gallery uses the shared hero-render edge mask. */
+.gradient-headline .tll-title-period{color:#b8d5df;-webkit-text-fill-color:#b8d5df}
 #tll-theme-gallery .tll-gallery-image img{border-radius:inherit;box-shadow:0 12px 28px rgba(0,0,0,.19)}
 .tll-gallery-image img{display:block;width:100%;height:auto;aspect-ratio:2048/1400;object-fit:contain}
 .tll-gallery-caption{display:flex;gap:8px 16px;flex-wrap:wrap;align-items:baseline;padding:15px 2px;color:#a4a9b1;font-size:12px;line-height:1.6}
@@ -140,7 +138,7 @@
 
   <section class="hero">
     <p class="hero-eyebrow">Mainline Audio</p>
-    <h1 class="gradient-headline">The Last Look</h1>
+    <h1 class="gradient-headline">The Last Look<span class="tll-title-period">.</span></h1>
     <p class="hero-kicker">Mastering Analysis &amp; Delivery QC</p>
     <p class="hero-sub">
       Compare versions. Investigate individual passages. Verify an entire release. A dedicated mastering analysis workspace, with real-time metering and reference audition in your DAW.
@@ -160,7 +158,7 @@
   </section>
 
   <section class="screenshot tll-gallery-section" aria-label="Explore The Last Look"><div class="tll-gallery" id="tll-view-gallery" data-tll-gallery aria-label="Product views">
-  <a class="tll-gallery-image hero-render" data-tll-open href="assets/last-look/reference-overlay.webp" target="_blank" rel="noopener" aria-label="Open full-size screenshot"><img width="2044" height="1392" src="assets/last-look/reference-overlay.webp" alt="Reference · Overlay — Four loaded references with calibrated third-octave traces." decoding="async"></a>
+  <a class="tll-gallery-image hero-render" data-tll-open href="assets/last-look/reference-overlay.webp" target="_blank" rel="noopener" aria-label="Open full-size screenshot"><img width="2724" height="1912" src="assets/last-look/reference-overlay.webp" alt="Reference · Overlay — Four loaded references with calibrated third-octave traces." decoding="async"></a>
   <div class="tll-gallery-caption" aria-live="polite"><strong data-tll-title>Reference · Overlay</strong><span data-tll-description>Four loaded references with calibrated third-octave traces.</span><span class="tll-gallery-hint">Click image to enlarge</span></div>
   <div class="tll-gallery-controls" role="group" aria-label="Product views choices">
   <button type="button" aria-pressed="true" data-src="assets/last-look/reference-overlay.webp" data-title="Reference · Overlay" data-description="Four loaded references with calibrated third-octave traces.">Reference · Overlay</button>
