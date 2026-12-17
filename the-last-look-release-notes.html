@@ -2,13 +2,341 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="robots" content="noindex" />
-  <meta http-equiv="refresh" content="0; url=/the-last-look.html" />
-  <link rel="canonical" href="https://mainline-audio.com/the-last-look.html" />
-  <title>The Last Look | Mainline Audio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Last Look Release Notes | Mainline Audio</title>
+  <link rel="icon" href="/MAINLINE-AUDIO-SITE/favicon.ico">
+  <link rel="apple-touch-icon" href="/MAINLINE-AUDIO-SITE/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/MAINLINE-AUDIO-SITE/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/MAINLINE-AUDIO-SITE/favicon-16x16.png">
+
+  <meta name="description" content="Release notes for The Last Look mastering analysis and delivery QC application — what changed in each version, and what it means when you are working." />
+  <link rel="canonical" href="https://mainline-audio.com/the-last-look-release-notes.html" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://mainline-audio.com/the-last-look-release-notes.html" />
+  <meta property="og:title" content="The Last Look Release Notes | Mainline Audio" />
+  <meta property="og:description" content="Release notes for The Last Look mastering analysis and delivery QC application — what changed in each version, and what it means when you are working." />
+  <meta property="og:image" content="https://mainline-audio.com/TheLastLookProductPic.png" />
+  <meta property="article:published_time" content="2026-12-17" />
+  <meta property="article:author" content="Henry Still" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://mainline-audio.com/the-last-look-release-notes.html" />
+  <meta name="twitter:title" content="The Last Look Release Notes | Mainline Audio" />
+  <meta name="twitter:description" content="Release notes for The Last Look mastering analysis and delivery QC application — what changed in each version, and what it means when you are working." />
+  <meta name="twitter:image" content="https://mainline-audio.com/TheLastLookProductPic.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "@id": "https://mainline-audio.com/the-last-look-release-notes.html#article",
+    "headline": "The Last Look Release Notes",
+    "description": "Release notes for The Last Look mastering analysis and delivery QC application — what changed in each version, and what it means when you are working.",
+    "datePublished": "2026-12-17",
+    "dateModified": "2026-12-17",
+    "author": { "@id": "https://mainline-audio.com/#person" },
+    "publisher": { "@id": "https://mainline-audio.com/#organization" },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://mainline-audio.com/the-last-look-release-notes.html"
+    }
+  }
+  </script>
+
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>
+    a { color: inherit; }
+    .gradient-text {
+      background: linear-gradient(90deg, #ffffff, #dffcff, #f7eaff, #ece8ff, #ffffff);
+      background-size: 400%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: flow 90s linear infinite;
+    }
+
+    /* ── ARTICLE HEADER ── */
+    .note-header {
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      padding: 40px 28px 56px;
+    }
+    .note-eyebrow {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.3em;
+      text-transform: uppercase; color: rgba(61,124,224,0.85);
+      margin-bottom: 24px;
+    }
+    .note-header h1 {
+      font-size: clamp(1.9rem, 4.6vw, 3.1rem); font-weight: 700;
+      letter-spacing: -0.02em; line-height: 1.12;
+      max-width: 780px; margin-bottom: 22px;
+    }
+    .note-subtitle {
+      font-size: 14px; font-weight: 400; color: var(--text-body);
+      letter-spacing: 0.03em; line-height: 1.8; max-width: 560px;
+      margin-bottom: 18px;
+    }
+    .note-pubdate {
+      font-size: 10px; font-weight: 500; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--text-meta);
+    }
+
+    .divider {
+      width: 1px; height: 56px;
+      background: linear-gradient(to bottom, transparent, rgba(245,245,245,0.07), transparent);
+      margin: 0 auto;
+    }
+
+    /* ── PROSE ── */
+    .prose {
+      width: min(660px, 100%);
+      margin: 0 auto;
+      padding: 64px 28px 8px;
+    }
+    .prose h2 {
+      font-size: 19px; font-weight: 700; letter-spacing: -0.01em;
+      color: #f5f5f5; line-height: 1.3;
+      margin-top: 56px; margin-bottom: 22px;
+      scroll-margin-top: 24px;
+    }
+    .prose > h2:first-child { margin-top: 0; }
+    .prose h3 {
+      font-size: 16px; font-weight: 700; letter-spacing: -0.005em;
+      color: rgba(245,245,245,0.68); line-height: 1.35;
+      margin-top: 36px; margin-bottom: 14px;
+    }
+    .prose h4 {
+      font-size: 13.5px; font-weight: 700; letter-spacing: 0.02em;
+      text-transform: uppercase; color: var(--text-meta);
+      margin-top: 24px; margin-bottom: 10px;
+    }
+    .prose p {
+      font-size: 15px; font-weight: 400; color: var(--text-body);
+      letter-spacing: 0.01em; line-height: 1.85;
+      margin-bottom: 20px;
+    }
+    .prose ul {
+      list-style: none;
+      margin: 0 0 20px;
+      padding-left: 20px;
+      border-left: 2px solid rgba(245,245,245,0.1);
+    }
+    .prose ul li {
+      font-size: 15px; font-weight: 400; color: var(--text-body);
+      letter-spacing: 0.01em; line-height: 1.85;
+      padding: 2px 0;
+    }
+    .prose ol {
+      margin: 0 0 20px;
+      padding-left: 22px;
+    }
+    .prose ol li {
+      font-size: 15px; font-weight: 400; color: var(--text-body);
+      letter-spacing: 0.01em; line-height: 1.85;
+      padding: 4px 0;
+    }
+    .prose ol li strong,
+    .prose p strong { color: rgba(245,245,245,0.72); font-weight: 700; }
+
+    /* ── TABLE OF CONTENTS ── */
+    .guide-toc {
+      border: 1px solid rgba(245,245,245,0.1);
+      border-radius: 8px;
+      padding: 24px 28px;
+      margin: 8px 0 48px;
+    }
+    .guide-toc-label {
+      font-size: 9px; font-weight: 700; letter-spacing: 0.24em;
+      text-transform: uppercase; color: var(--text-meta);
+      margin-bottom: 14px;
+    }
+    .guide-toc ol {
+      list-style: none; padding: 0; margin: 0;
+      columns: 2; column-gap: 28px;
+    }
+    .guide-toc li { margin-bottom: 8px; break-inside: avoid; padding: 0; }
+    .guide-toc a {
+      font-size: 12.5px; color: var(--text-link);
+      text-decoration: none; line-height: 1.6;
+    }
+    .guide-toc a:hover, .guide-toc a:focus-visible { color: var(--text-primary); }
+
+    /* ── TECHNICAL NOTE CALLOUTS ──
+       Deliberately quieter than the main prose: smaller type, more muted
+       colour, left-border accent instead of a heading-weight treatment — a
+       reference aside, not another lesson. */
+    .tech-note {
+      margin: 32px 0 36px;
+      padding: 18px 22px;
+      border-left: 2px solid rgba(61,124,224,0.5);
+      background: rgba(255,255,255,0.02);
+      border-radius: 0 6px 6px 0;
+    }
+    .tech-note-label {
+      font-size: 9px; font-weight: 700; letter-spacing: 0.24em;
+      text-transform: uppercase; color: rgba(61,124,224,0.85);
+      margin-bottom: 10px;
+    }
+    .tech-note h3 {
+      font-size: 14px; font-weight: 700; letter-spacing: -0.005em;
+      color: rgba(245,245,245,0.68); line-height: 1.3;
+      margin: 0 0 12px;
+    }
+    .tech-note p {
+      font-size: 13px; font-weight: 400; color: var(--text-body);
+      letter-spacing: 0.01em; line-height: 1.75;
+      margin-bottom: 12px;
+    }
+    .tech-note p:last-child { margin-bottom: 0; }
+
+    /* ── READING QUIET ZONE ──
+       Shared treatment across the site's long-form article pages: a soft
+       feathered scrim between the snow canvas and the reading column so the
+       article text sits in calmer air without a visible panel or border. */
+    .reading-quiet-zone { position: relative; }
+    .reading-quiet-zone::before {
+      content: "";
+      position: absolute;
+      top: 0; bottom: 0;
+      left: 50%;
+      width: min(920px, 100%);
+      transform: translateX(-50%);
+      z-index: -1;
+      pointer-events: none;
+      background: linear-gradient(to right,
+        rgba(10,10,10,0)    0%,
+        rgba(10,10,10,0.7) 22%,
+        rgba(10,10,10,0.7) 78%,
+        rgba(10,10,10,0)  100%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0, black 90px, black calc(100% - 90px), transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0, black 90px, black calc(100% - 90px), transparent 100%);
+    }
+
+    /* ── CLOSING ── */
+    .note-closing {
+      width: min(660px, 100%);
+      margin: 0 auto;
+      padding: 8px 28px 24px;
+      text-align: center;
+    }
+    .note-closing .divider { margin: 64px auto 40px; }
+    .note-author {
+      font-size: 13px; font-weight: 700; letter-spacing: 0.02em;
+      color: rgba(245,245,245,0.7); margin-bottom: 6px;
+    }
+    .note-author-role {
+      font-size: 11px; font-weight: 400; letter-spacing: 0.04em;
+      color: var(--text-secondary); margin-bottom: 32px;
+    }
+    .note-links {
+      display: flex; gap: 28px; justify-content: center; flex-wrap: wrap;
+      margin-bottom: 56px;
+    }
+    .btn-text {
+      font-size: 10px; font-weight: 500; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--text-link);
+      text-decoration: none; transition: color 0.2s;
+    }
+    .btn-text:hover, .btn-text:focus-visible { color: var(--text-primary); }
+
+    footer { text-align: center; padding: 72px 48px 44px; }
+
+    @media (max-width: 640px) {
+      .note-header { padding: 28px 24px 40px; }
+      .prose { padding: 48px 24px 8px; }
+      .prose h2 { font-size: 17px; margin-top: 44px; }
+      .prose h3 { font-size: 15px; }
+      .prose p, .prose ul li, .prose ol li { font-size: 14px; }
+      .guide-toc { padding: 20px 22px; }
+      .guide-toc ol { columns: 1; }
+      .note-closing { padding: 8px 24px 24px; }
+      .note-links { gap: 20px; }
+      footer { padding: 48px 24px 36px; }
+    }
+  </style>
+<link rel="stylesheet" href="/assets/footer.css?v=20261209">
 </head>
-<body>
-  <a href="/the-last-look.html">The Last Look</a>
+
+<body data-page="" id="top">
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="site">
+    <nav data-site-nav aria-label="Main navigation">
+      <a class="nav-home" href="index.html">Mainline Audio</a>
+    </nav>
+
+    <article>
+      <header class="note-header">
+        <p class="note-eyebrow">Release Notes</p>
+        <h1 class="gradient-text">The Last Look Release Notes</h1>
+        <p class="note-subtitle">What changed in each version of the mastering analysis and delivery QC application, and what it means when you are working.</p>
+        <time class="note-pubdate" datetime="2026-12-17">December 2026</time>
+      </header>
+
+      <div class="divider"></div>
+
+      <div class="reading-quiet-zone">
+      <div class="prose">
+        <h2>1.2.0</h2>
+        <p class="note-pubdate" style="margin-bottom: 26px;">Released 17 December 2026</p>
+
+        <p>A more useful workspace for comparing masters, investigating passages and reviewing the files you plan to deliver.</p>
+
+        <ul>
+          <li><strong>History.</strong> Refined loudness and dynamics traces, individual legend toggles and a synchronized inspection crosshair with numerical readings.</li>
+          <li><strong>Standalone.</strong> Native macOS window controls and persistent Options submenus for transient navigation and loop behavior.</li>
+          <li><strong>Appearance.</strong> A revised interface with four selectable themes and independent segmented or continuous meter styles.</li>
+          <li><strong>Reference.</strong> Compare A/B/C/D references, standalone batches or a live pass. Overlay and Difference use calibrated third-octave data. Compare at Source Level or normalize eligible file traces for a loudness-matched tonal view.</li>
+          <li><strong>Regions.</strong> Select the same interval across aligned files or keep independent selections. Compare passage measurements, loop a region, and match audition loudness when the measurements are valid.</li>
+          <li><strong>Transient navigation.</strong> In Standalone, jump between detected onsets, snap region boundaries and nudge the playhead by 1 or 10 ms.</li>
+          <li><strong>Delivery.</strong> Review sustained mono-fold findings separately from short events. Standalone Batch QC adds comparison views for retained measurements and tonal traces, with direct access to the existing findings, AAC preview and PDF workflow.</li>
+        </ul>
+
+        <p><a href="downloads/TheLastLook_1.2.0_mac.pkg" download>Download The Last Look 1.2.0 for macOS</a>. The installer includes Universal AU, VST3 and Standalone.</p>
+
+        <div class="divider"></div>
+
+        <h2>1.1.1</h2>
+        <p>The previous production release added Mainline Audio license-key support while retaining existing Lemon Squeezy license compatibility.</p>
+        <p><a href="downloads/TheLastLook_1.1.1_mac.pkg" download>Download The Last Look 1.1.1 for macOS</a>.</p>
+
+        <footer class="note-closing">
+          <div class="divider"></div>
+          <p class="note-author">Henry Still</p>
+          <p class="note-author-role">Mastering Engineer &middot; Founder, Mainline Audio</p>
+          <div class="note-links">
+            <a class="btn-text" href="the-last-look.html">The Last Look &rarr;</a>
+          </div>
+        </footer>
+      </div>
+      </div>
+    </article>
+
+    <footer class="mainline-footer" data-mainline-footer data-site-footer>
+  <div class="ml-footer-brand"><a class="ml-footer-name" href="index.html">Mainline Audio</a><span class="ml-footer-tagline">Sound by design.</span></div>
+  <div class="ml-footer-nav"><a href="mastering.html">Mastering</a><a href="dsp.html">DSP</a><a href="music.html">Music</a><a href="https://www.instagram.com/henrystill/" target="_blank" rel="noopener">Instagram</a></div>
+  <div class="ml-footer-utility"><a href="mailto:support@mainline-audio.com">Support</a><a href="resources.html">Resources</a><a href="notes.html">Technical Notes</a><a href="privacy-policy.html">Privacy Policy</a><a href="license-agreement.html">License Agreement</a><a href="refund-policy.html">Refund Policy</a></div>
+  <div class="ml-footer-bottom"><span>© 2026 Mainline Audio</span><div class="ml-footer-controls"><div class="mainline-snow-footer"><button id="snow-toggle" class="mainline-snow-toggle" type="button" aria-pressed="true">Snow on</button></div><a href="#top">Back to top ↑</a></div></div>
+</footer>
+  </div>
+
+  <audio id="bg-track" preload="auto"></audio>
+  <div class="audio-widget" id="audio-widget">
+    <div class="now-playing" id="now-playing">Click anywhere to play</div>
+    <input class="volume-slider" id="volume-slider" type="range" min="0" max="1" step="0.01" value="0.65" aria-label="Volume" />
+    <div id="skip-btn" title="Next track" aria-label="Next track">→</div>
+    <div id="mute-btn" title="Toggle music">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(245,245,245,0.7)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 5L6 9H2v6h4l5 4V5z" />
+        <path id="wave-1" d="M15.5 8.5a5.5 5.5 0 010 8" />
+        <path id="wave-2" d="M18.5 5.5a9.5 9.5 0 010 13" />
+      </svg>
+    </div>
+  </div>
+
+<script src="/assets/player.js"></script>
+<script src="/assets/snow.js?v=20261209-footer"></script>
+<script src="/assets/site-chrome.js?v=20261209-footer"></script>
+<script src="/assets/screensaver.js"></script>
 </body>
 </html>
