@@ -305,6 +305,22 @@
 .tll-guide-themes{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .tll-guide-themes .tll-guide-figure{margin:0 0 12px}
 @media(max-width:480px){.tll-guide-themes{grid-template-columns:1fr}}
+/* Keep the guide's site footer aligned with the product-page footer. */
+html body .site > footer.mainline-footer[data-mainline-footer][data-site-footer] {
+  width: calc(100% - 112px);
+  max-width: 1040px;
+  margin: 24px auto 0;
+}
+html body.mainline-player-mounted .site > footer.mainline-footer[data-mainline-footer][data-site-footer] {
+  padding-bottom: 88px;
+}
+.mainline-footer .ml-footer-controls :is(a,button) { scroll-margin-bottom: 110px; }
+@media (max-width: 900px) {
+  html body .site > footer.mainline-footer[data-mainline-footer][data-site-footer] { width: calc(100% - 64px); }
+}
+@media (max-width: 600px) {
+  html body .site > footer.mainline-footer[data-mainline-footer][data-site-footer] { width: calc(100% - 40px); }
+}
 </style>
 </head>
 <!-- Release candidate copy: publish only after production validation, compatibility/version confirmation and installer availability. -->
