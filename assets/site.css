@@ -231,5 +231,5 @@ html:has(head link[rel="canonical"]:is([href="https://mainline-audio.com/the-fin
 nav[data-site-nav] > a.nav-home{font-family:Satoshi,Helvetica,Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;white-space:nowrap;color:#f5f5f5;text-decoration:none;line-height:1.65}
 nav[data-site-nav] > a.nav-home:hover,nav[data-site-nav] > a.nav-home:focus-visible{color:#b8d5df}
 
-/* User guides share the established off-white editorial title. */
-body.user-guide .note-header h1 { color: var(--text-primary); }
+/* User guides and release notes share the established off-white editorial title. */
+body:is(.user-guide,.release-notes) .note-header h1 { color: var(--text-primary); }

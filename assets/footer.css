@@ -28,19 +28,19 @@ html body footer.mainline-footer.contact[data-mainline-footer][data-site-footer]
   .mainline-footer .ml-footer-controls { margin-left:0; }
 }
 
-/* Editorial user guides use the same footer and responsive frame as product pages. */
-html body.user-guide .site > footer.mainline-footer[data-mainline-footer][data-site-footer] {
+/* User guides and release notes use the same editorial footer and responsive frame. */
+html body:is(.user-guide,.release-notes) .site > footer.mainline-footer[data-mainline-footer][data-site-footer] {
   width: calc(100% - 112px);
   max-width: 1040px;
   margin: 24px auto 0;
 }
-html body.user-guide.mainline-player-mounted .site > footer.mainline-footer[data-mainline-footer][data-site-footer] {
+html body:is(.user-guide,.release-notes).mainline-player-mounted .site > footer.mainline-footer[data-mainline-footer][data-site-footer] {
   padding-bottom: 88px;
 }
-body.user-guide .mainline-footer .ml-footer-controls :is(a,button) { scroll-margin-bottom: 110px; }
+body:is(.user-guide,.release-notes) .mainline-footer .ml-footer-controls :is(a,button) { scroll-margin-bottom: 110px; }
 @media (max-width: 900px) {
-  html body.user-guide .site > footer.mainline-footer[data-mainline-footer][data-site-footer] { width: calc(100% - 64px); }
+  html body:is(.user-guide,.release-notes) .site > footer.mainline-footer[data-mainline-footer][data-site-footer] { width: calc(100% - 64px); }
 }
 @media (max-width: 600px) {
-  html body.user-guide .site > footer.mainline-footer[data-mainline-footer][data-site-footer] { width: calc(100% - 40px); }
+  html body:is(.user-guide,.release-notes) .site > footer.mainline-footer[data-mainline-footer][data-site-footer] { width: calc(100% - 40px); }
 }
