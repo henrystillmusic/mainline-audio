@@ -68,6 +68,7 @@
       margin-bottom: 24px;
     }
     .note-header h1 {
+      color: var(--text-primary);
       font-size: clamp(1.9rem, 4.6vw, 3.1rem); font-weight: 700;
       letter-spacing: -0.02em; line-height: 1.12;
       max-width: 780px; margin-bottom: 22px;
@@ -259,6 +260,24 @@
     .prose .guide-capture figcaption { color: var(--muted, #a4a6aa); font-size: 13px; line-height: 1.5; margin-top: 10px; }
   </style>
 <link rel="stylesheet" href="/assets/footer.css?v=20261209">
+<style>
+/* Keep the guide's site footer aligned with the product-page footer. */
+html body .site > footer.mainline-footer[data-mainline-footer][data-site-footer] {
+  width: calc(100% - 112px);
+  max-width: 1040px;
+  margin: 24px auto 0;
+}
+html body.mainline-player-mounted .site > footer.mainline-footer[data-mainline-footer][data-site-footer] {
+  padding-bottom: 88px;
+}
+.mainline-footer .ml-footer-controls :is(a,button) { scroll-margin-bottom: 110px; }
+@media (max-width: 900px) {
+  html body .site > footer.mainline-footer[data-mainline-footer][data-site-footer] { width: calc(100% - 64px); }
+}
+@media (max-width: 600px) {
+  html body .site > footer.mainline-footer[data-mainline-footer][data-site-footer] { width: calc(100% - 40px); }
+}
+</style>
 </head>
 <body data-page="" id="top">
   <canvas id="snow" aria-hidden="true"></canvas>
@@ -270,7 +289,7 @@
     <article>
       <header class="note-header">
         <p class="note-eyebrow">User Guide</p>
-        <h1 class="gradient-text">The Final Word User Guide</h1>
+        <h1>The Final Word User Guide</h1>
         <p class="note-subtitle">Version 1.2.0 — algorithms, Character, Level History, true peak, metering, monitoring tools, oversampling, lookahead and practical workflows.</p>
         <time class="note-pubdate" datetime="2026-12-18">Version 1.2.0 · December 2026</time>
       </header>
@@ -299,7 +318,7 @@
           </ol>
         </nav>
 
-        <figure class="guide-capture"><a href="TheFinalWord_Product.png" target="_blank" rel="noopener"><img src="TheFinalWord_Product.png" width="2160" height="1100" alt="The Final Word v1.2.0 interface with all processing controls and Level History" loading="lazy"></a><figcaption>The Final Word v1.2.0, illustrated with Transient and Warm Character in an evaluation session. Open the image for full size.</figcaption></figure>
+        <figure class="guide-capture"><a href="TheFinalWord_Product.webp" target="_blank" rel="noopener"><img src="TheFinalWord_Product.webp" width="2154" height="1088" alt="Licensed Final Word v1.2.0 showing Transient, Clean Character and Champagne gain reduction in Level History" loading="lazy"></a><figcaption>The Final Word v1.2.0 with Transient, Clean Character and Champagne GR. Open the image for full size.</figcaption></figure>
         <h2 id="quick-start">Quick Start</h2>
         <p>For a clean mastering-limiter starting point:</p>
         <ol>
@@ -371,8 +390,10 @@
         <p>Classic, Adaptive and Transient select different gain-control engines. Each uses the same input, ceiling, detection, stereo and output-protection controls. Character remains a separate choice.</p>
         <h4>Classic</h4>
         <p>Classic uses the familiar gain envelope of the earlier limiter, with Attack and manual Release or Auto Release. Start here for conventional peak control and for opening earlier sessions. Older saved states and presets without an algorithm setting select Classic.</p>
+        <figure class="guide-capture"><a href="assets/final-word/history-classic.webp" target="_blank" rel="noopener"><img src="assets/final-word/history-classic.webp" width="2152" height="1096" alt="Classic algorithm with Level History and Faded Rose gain reduction" loading="lazy"></a><figcaption>Classic with Level History. Open the image for full size.</figcaption></figure>
         <h4>Adaptive</h4>
         <p>Adaptive separates sustained energy control from fast peak control. It uses internal attack and recovery timing, including low-frequency-aware peak holding and program-dependent recovery. Attack, Release and Auto Release are inactive in this mode; the interface indicates FIXED and PROGRAM. Audition this engine on sustained, dense or bass-heavy material where recovery behavior is important.</p>
+        <figure class="guide-capture"><a href="assets/final-word/history-adaptive.webp" target="_blank" rel="noopener"><img src="assets/final-word/history-adaptive.webp" width="2156" height="1096" alt="Adaptive algorithm with FIXED attack and PROGRAM recovery and Level History" loading="lazy"></a><figcaption>Adaptive with fixed and program timing. Open the image for full size.</figcaption></figure>
         <h4>Transient</h4>
         <p>Transient distributes peak demand between the main envelope and a faster residual stage using onset information, with bass-aware blending toward the conventional response. Attack, Release and Auto Release remain active. Audition it on material where retaining the shape of percussive attacks matters.</p>
         <p>Algorithm changes crossfade the applied gain over a short interval. Compare modes at similar loudness and listen to the material; no mode is inherently best for every master.</p>
@@ -558,21 +579,21 @@
         <p>The default rolling display shows final output sample peaks as a filled periwinkle envelope (left axis, dBFS), and the strongest applied main-limiter attenuation in each 10 ms interval as a descending GR trace (right axis, dB). The GR zero baseline is at the top of that scale. The TP target is shown in dBTP when True Peak protection is enabled; otherwise the Ceiling is a sample-peak target.</p>
         <p>The Display popover selects 5, 10 or 20 seconds (default 10), Detail (+12 to −24 dBFS and 0 to −12 dB GR) or Full (+12 to −60 dBFS and 0 to −24 dB GR). Toggle Input (post-Trim sample peaks aligned to the output, off by default), Output, GR Trace and GR Labels. Peak labels identify significant attenuation events; off-scale markers indicate values outside the visible scale.</p>
         <p>The display pauses when host transport is stopped and clears its continuity across relevant monitoring and latency changes. Bypass and Delta do not produce Level History frames. In Gain Match, the output envelope shows the compensated signal while GR remains the applied main-limiter attenuation.</p>
-        <figure class="guide-capture"><a href="assets/final-word/display-options.png" target="_blank" rel="noopener"><img src="assets/final-word/display-options.png" width="2160" height="1100" alt="Level History Display popover showing scale duration and trace controls" loading="lazy"></a><figcaption>Display options change the view without changing the measured data. Open the image for full size.</figcaption></figure>
+        <figure class="guide-capture"><a href="assets/final-word/history-transient.webp" target="_blank" rel="noopener"><img src="assets/final-word/history-transient.webp" width="2156" height="1096" alt="Level History showing Transient with Faded Rose gain reduction and off-scale indication" loading="lazy"></a><figcaption>Level History with Transient, Faded Rose GR and off-scale indication. Open the image for full size.</figcaption></figure>
         <h3>Waveform and Scope Views</h3>
         <p>Select Waveform or Scope in the Signal Monitor to see the alternative rolling peak presentations.</p>
         <p>Both show a continuously updating view of recent output activity. They use the same underlying peak information but present it differently.</p>
         <p>The display is intended as an immediate visual companion to the meters rather than a detailed analysis tool or a view of the entire program.</p>
 
         <h4>Waveform</h4>
-        <figure class="guide-capture"><a href="assets/final-word/waveform.png" target="_blank" rel="noopener"><img src="assets/final-word/waveform.png" width="2160" height="1100" alt="Waveform view of recent output peak activity" loading="lazy"></a><figcaption>Waveform view. Open the image for full size.</figcaption></figure>
+        <figure class="guide-capture"><a href="assets/final-word/waveform.webp" target="_blank" rel="noopener"><img src="assets/final-word/waveform.webp" width="2156" height="1094" alt="Waveform view with Transient and Clean Character" loading="lazy"></a><figcaption>Waveform view with Transient and Clean Character. Open the image for full size.</figcaption></figure>
         <p>The Waveform view presents recent peak activity as a filled, mirrored shape around the center line.</p>
         <p>It provides an immediate visual impression of transient activity, changes in density, how consistently peaks are approaching the Ceiling, and how output level is moving from moment to moment.</p>
         <p>The display is a rolling window, not a view of the entire song.</p>
         <p>It is an amplitude envelope rather than a literal sample-by-sample waveform.</p>
 
         <h4>Scope</h4>
-        <figure class="guide-capture"><a href="assets/final-word/scope.png" target="_blank" rel="noopener"><img src="assets/final-word/scope.png" width="2160" height="1100" alt="Scope view of recent output peak activity" loading="lazy"></a><figcaption>Scope view. Open the image for full size.</figcaption></figure>
+        <figure class="guide-capture"><a href="assets/final-word/scope.webp" target="_blank" rel="noopener"><img src="assets/final-word/scope.webp" width="2156" height="1096" alt="Scope view with Transient and Clean Character" loading="lazy"></a><figcaption>Scope view with Transient and Clean Character. Open the image for full size.</figcaption></figure>
         <p>The Oscilloscope view presents the same recent peak information as a simpler trace rather than the filled, mirrored Waveform display.</p>
         <p>It is another perspective on the same recent output activity.</p>
         <p>It should not be interpreted as a traditional laboratory oscilloscope displaying the signed audio waveform sample by sample.</p>
