@@ -34,7 +34,7 @@
     "headline": "The Final Word User Guide",
     "description": "The official guide to The Final Word mastering limiter — controls, true peak, dynamics, Character modes, metering, monitoring tools, oversampling, lookahead, and workflows.",
     "datePublished": "2026-09-08",
-    "dateModified": "2026-09-08",
+    "dateModified": "2026-12-18",
     "author": { "@id": "https://mainline-audio.com/#person" },
     "publisher": { "@id": "https://mainline-audio.com/#organization" },
     "mainEntityOfPage": {
@@ -254,6 +254,9 @@
       .note-links { gap: 20px; }
       footer { padding: 48px 24px 36px; }
     }
+      .prose .guide-capture { margin: 28px 0 36px; }
+    .prose .guide-capture img { display: block; width: 100%; height: auto; border-radius: 4px; }
+    .prose .guide-capture figcaption { color: var(--muted, #a4a6aa); font-size: 13px; line-height: 1.5; margin-top: 10px; }
   </style>
 <link rel="stylesheet" href="/assets/footer.css?v=20261209">
 </head>
@@ -268,8 +271,8 @@
       <header class="note-header">
         <p class="note-eyebrow">User Guide</p>
         <h1 class="gradient-text">The Final Word User Guide</h1>
-        <p class="note-subtitle">Controls, true peak, dynamics, Character modes, metering, monitoring tools, oversampling, lookahead, and practical workflows.</p>
-        <time class="note-pubdate" datetime="2026-09-08">September 2026</time>
+        <p class="note-subtitle">Version 1.2.0 — algorithms, Character, Level History, true peak, metering, monitoring tools, oversampling, lookahead and practical workflows.</p>
+        <time class="note-pubdate" datetime="2026-12-18">Version 1.2.0 · December 2026</time>
       </header>
 
       <div class="divider"></div>
@@ -277,7 +280,7 @@
       <div class="reading-quiet-zone">
       <div class="prose">
         <p><strong>The Final Word</strong> is a mastering limiter designed to control peak level, increase usable loudness, and preserve the character of the source while giving you precise control over how limiting behaves.</p>
-        <p>At its simplest, you can set a Ceiling, increase Trim until you reach the amount of limiting you want, and let Auto Release handle recovery. At a deeper level, <strong>The Final Word</strong> gives you control over transient behavior, detection, stereo linking, Mid/Side processing, true-peak protection and optional Character processing.</p>
+        <p>In Classic, you can set a Ceiling, increase Trim until you reach the amount of limiting you want, and let Auto Release handle recovery. At a deeper level, <strong>The Final Word</strong> gives you control over transient behavior, detection, stereo linking, Mid/Side processing, true-peak protection and optional Character processing.</p>
         <p>The interface is intentionally divided between processing controls and monitoring tools. The controls determine what happens to the audio; the meters and analysis tools help you understand the result.</p>
 
         <nav class="guide-toc" aria-label="Guide contents">
@@ -296,16 +299,17 @@
           </ol>
         </nav>
 
+        <figure class="guide-capture"><a href="TheFinalWord_Product.png" target="_blank" rel="noopener"><img src="TheFinalWord_Product.png" width="2160" height="1100" alt="The Final Word v1.2.0 interface with all processing controls and Level History" loading="lazy"></a><figcaption>The Final Word v1.2.0, illustrated with Transient and Warm Character in an evaluation session. Open the image for full size.</figcaption></figure>
         <h2 id="quick-start">Quick Start</h2>
         <p>For a clean mastering-limiter starting point:</p>
         <ol>
-          <li><strong>Leave Character on CLEAN.</strong> This keeps the limiter free of additional saturation or tonal coloration.</li>
+          <li><strong>Select Classic and leave Character on CLEAN.</strong> This keeps the limiter free of additional saturation or tonal coloration.</li>
           <li><strong>Set the Ceiling.</strong> For example, −1.0 dB is a useful starting point when true-peak delivery headroom is desired.</li>
           <li><strong>Leave True Peak enabled.</strong> The limiter will then enforce the Ceiling against reconstructed true peaks, including inter-sample peaks.</li>
           <li><strong>Increase Trim.</strong> Trim controls how hard the signal enters the limiter. Raise it until you reach the loudness and gain reduction you want.</li>
           <li><strong>Start with Auto Release enabled.</strong> Auto Release continuously adjusts the release time between 100 and 600 ms according to the program. You can disable it when you want to choose a fixed Release value manually.</li>
           <li><strong>Watch gain reduction, but listen first.</strong> The GR meter tells you how much level the limiter is removing. There is no universally correct amount—what matters is whether the master retains the transient impact, movement and tonal balance you want.</li>
-          <li><strong>Use Gain Match when comparing.</strong> Gain Match compensates for the level increase after processing so you can evaluate what the limiter is actually doing without automatically preferring the louder version.</li>
+          <li><strong>Use Gain Match when comparing.</strong> Gain Match compensates for output loudness so you can evaluate the processing without automatically preferring the louder version. Output measurements reflect the compensated audition; disable Gain Match before exporting.</li>
         </ol>
 
         <h2 id="input-ceiling">Input &amp; Ceiling</h2>
@@ -315,6 +319,7 @@
         <p>These controls work together, but they do very different things.</p>
 
         <h3>Trim</h3>
+        <p>Drag the numerical and rotary controls to adjust their values. Hold Shift while dragging for finer adjustments. Double-click a supported numerical control to enter a value directly; Return confirms the edit and Escape cancels it.</p>
         <p>Trim controls the level entering the limiter.</p>
         <p>Increasing Trim pushes more of the signal into limiting, which generally produces more gain reduction and greater perceived loudness. Reducing Trim backs the signal away from the limiter and allows more of the original dynamics to pass through.</p>
         <p>This makes Trim the primary control for deciding how hard <strong>The Final Word</strong> is working.</p>
@@ -346,7 +351,7 @@
         <p>With True Peak disabled, the Ceiling is enforced against sample peaks only.</p>
         <p>This means every individual sample can remain within the Ceiling while the reconstructed waveform between those samples rises above it.</p>
         <p>That does not disable true-peak metering.</p>
-        <p>The blue True Peak meters continue to show the reconstructed true peak of the final output whether True Peak protection is on or off.</p>
+        <p>The True Peak meters continue to show the reconstructed true peak of the final output whether True Peak protection is on or off.</p>
         <p>Useful distinction:</p>
         <p>True Peak control = what the limiter enforces.</p>
         <p>True Peak meters = what the reconstructed output actually measures.</p>
@@ -362,7 +367,17 @@
         <h2 id="dynamics">Dynamics</h2>
         <p>Once Trim and Ceiling establish how much limiting is happening and where the peak boundary is, the Dynamics section determines how the limiter reacts to the program.</p>
 
+        <h3>Algorithm</h3>
+        <p>Classic, Adaptive and Transient select different gain-control engines. Each uses the same input, ceiling, detection, stereo and output-protection controls. Character remains a separate choice.</p>
+        <h4>Classic</h4>
+        <p>Classic uses the familiar gain envelope of the earlier limiter, with Attack and manual Release or Auto Release. Start here for conventional peak control and for opening earlier sessions. Older saved states and presets without an algorithm setting select Classic.</p>
+        <h4>Adaptive</h4>
+        <p>Adaptive separates sustained energy control from fast peak control. It uses internal attack and recovery timing, including low-frequency-aware peak holding and program-dependent recovery. Attack, Release and Auto Release are inactive in this mode; the interface indicates FIXED and PROGRAM. Audition this engine on sustained, dense or bass-heavy material where recovery behavior is important.</p>
+        <h4>Transient</h4>
+        <p>Transient distributes peak demand between the main envelope and a faster residual stage using onset information, with bass-aware blending toward the conventional response. Attack, Release and Auto Release remain active. Audition it on material where retaining the shape of percussive attacks matters.</p>
+        <p>Algorithm changes crossfade the applied gain over a short interval. Compare modes at similar loudness and listen to the material; no mode is inherently best for every master.</p>
         <h3>Attack</h3>
+        <p>Attack and Release apply to Classic and Transient. Adaptive uses its own timing.</p>
         <p>Attack controls how quickly gain reduction develops when the signal exceeds the Ceiling.</p>
         <p>A faster Attack allows the limiter to respond more quickly, catching more of a peak before it passes through.</p>
         <p>A slower Attack allows more of the transient's leading edge to develop before full gain reduction takes effect.</p>
@@ -378,7 +393,7 @@
         <p>Manual Release provides a deliberately broad range so you can choose anything from very fast recovery to a much slower response when the material calls for it.</p>
 
         <h3>Auto Release</h3>
-        <p>Auto Release lets <strong>The Final Word</strong> choose the Release time continuously according to the program.</p>
+        <p>In Classic and Transient, Auto Release lets <strong>The Final Word</strong> choose the main envelope Release time continuously according to the program.</p>
         <p>Rather than using one fixed value, it operates between 100 and 600 ms.</p>
         <p>Sparse or transient material tends toward faster recovery. Dense, sustained material causes the limiter to hold gain reduction for longer.</p>
         <p>This range is intentionally narrower than the full manual Release range.</p>
@@ -423,7 +438,7 @@
 
         <h2 id="character">Character</h2>
         <p>The Character section changes the way <strong>The Final Word</strong> feels and sounds once the basic limiting behavior is established.</p>
-        <p>The five modes are:</p>
+        <p>Character is applied independently of Classic, Adaptive or Transient. The five modes are:</p>
         <p>Clean · Soft · Warm · Punchy · Vintage</p>
         <p>A useful approach is to establish the master first in Clean, then explore Character modes only if the material benefits from them.</p>
         <p>Character is optional.</p>
@@ -453,7 +468,7 @@
         <p>As stronger material approaches the limiting region, the tonal character becomes darker and smoother.</p>
 
         <h3>Character Mix</h3>
-        <p>Character Mix determines how much of the selected Character mode is blended into the limited signal.</p>
+        <p>Character Mix (0–100%) determines how much of the selected Character mode is blended into the limited signal. The left and right chevrons select the Character mode.</p>
         <p>At lower settings, the Character effect can be used subtly.</p>
         <p>At higher settings, more of the selected mode becomes part of the final sound.</p>
         <p>This separates two decisions:</p>
@@ -471,8 +486,8 @@
           <h3>Character Processing</h3>
           <p>Character processing takes place after the core limiting stage and is blended with the clean limited signal using Character Mix.</p>
           <p>In Clean mode there is no alternate Character signal to blend, so Character Mix is intentionally disengaged.</p>
-          <p>Soft replaces the harder transition into limiting with a smooth knee that begins above roughly 65% of the Ceiling while adding no harmonic coloration.</p>
-          <p>Warm uses tube-style, triode-inspired asymmetric saturation. The asymmetry produces predominantly even-order harmonic content, especially the second harmonic, together with a level-dependent low-frequency lift centered around 220 Hz.</p>
+          <p>Soft replaces the harder transition into limiting with a smooth knee that begins above roughly 65% of the Ceiling. Below that point its curve is linear; the nonlinear knee shapes peaks without a separate filtering or saturation stage.</p>
+          <p>Warm uses tube-style, triode-inspired asymmetric saturation. The asymmetry produces predominantly even-order harmonic content, especially the second harmonic, together with a level-dependent low-frequency lift derived from a low band around 220 Hz.</p>
           <p>Punchy compares fast and slow envelope followers to identify transient activity. As their responses diverge, the processing moves toward a more aggressive saturation curve with additional presence around 3 kHz, while sustained material receives much less emphasis.</p>
           <p>Vintage combines tape-style saturation with progressive high-frequency softening. Its low-pass behavior moves from roughly 16 kHz toward 6 kHz as drive increases, while a DC-biased nonlinear stage introduces additional even-order harmonic content.</p>
         </aside>
@@ -483,11 +498,11 @@
         <p>Meters describe the signal. They do not make the decision for you.</p>
 
         <h3>Output Meters</h3>
-        <p>The Output meters show the sample-peak level of the final Left and Right output channels in dBFS.</p>
+        <p>The Output meters show sample-peak levels of the final audible output in dBFS. In M/S mode they display Mid and Side levels; the true-peak pair continues to report reconstructed L/R output peaks.</p>
         <p>Sample peaks are important, but they are not the same thing as true peaks.</p>
 
         <h3>Gain Reduction</h3>
-        <p>The GR meter shows how much gain the limiter is currently reducing.</p>
+        <p>The GR meter shows actual applied main-limiter attenuation, including engine crossfades. It excludes Trim, Character, Gain Match and downstream protection stages. The current GR readout, MAX GR and Level History use the same underlying measurement with independent visual holds.</p>
         <p>Gain reduction should not become a target by itself.</p>
         <p>A better question is:</p>
         <p>“What happens to the record when I reach this amount of gain reduction?”</p>
@@ -499,8 +514,8 @@
         <p>MAX GR records the deepest gain reduction reached since the meters were last reset.</p>
 
         <h3>True Peak Metering</h3>
-        <p>The blue True Peak meters show the reconstructed peak level of the final output in dBTP.</p>
-        <p>The True Peak meters remain true-peak meters whether True Peak protection is enabled or disabled.</p>
+        <p>The True Peak meters show the reconstructed peak level of the final output in dBTP.</p>
+        <p>The True Peak meters remain true-peak meters whether True Peak protection is enabled or disabled. The TRUE PEAK figure in the central statistics strip represents the three-second reconstructed peak measurement used for PSR.</p>
         <p>The control changes what the limiter enforces.</p>
         <p>The meters continue to show what the reconstructed output is doing.</p>
 
@@ -527,7 +542,7 @@
 
         <h3>PSR</h3>
         <p>PSR stands for Peak-to-Short-term Loudness Ratio.</p>
-        <p>It compares True Peak with Short-Term LUFS.</p>
+        <p>It compares reconstructed true peak with Short-Term LUFS over the same three-second interval.</p>
         <p>A higher PSR generally means there is more peak-to-loudness contrast.</p>
         <p>A lower PSR means short-term loudness is sitting closer to the peak level.</p>
         <p>PSR is not a score.</p>
@@ -539,18 +554,25 @@
         <p>A lower value indicates a more consistently loud program.</p>
         <p>LRA needs enough varied material before it becomes meaningful.</p>
 
-        <h3>Waveform and Oscilloscope Views</h3>
-        <p>The center display can switch between Waveform and Oscilloscope views.</p>
+        <h3>Level History</h3>
+        <p>The default rolling display shows final output sample peaks as a filled periwinkle envelope (left axis, dBFS), and the strongest applied main-limiter attenuation in each 10 ms interval as a descending GR trace (right axis, dB). The GR zero baseline is at the top of that scale. The TP target is shown in dBTP when True Peak protection is enabled; otherwise the Ceiling is a sample-peak target.</p>
+        <p>The Display popover selects 5, 10 or 20 seconds (default 10), Detail (+12 to −24 dBFS and 0 to −12 dB GR) or Full (+12 to −60 dBFS and 0 to −24 dB GR). Toggle Input (post-Trim sample peaks aligned to the output, off by default), Output, GR Trace and GR Labels. Peak labels identify significant attenuation events; off-scale markers indicate values outside the visible scale.</p>
+        <p>The display pauses when host transport is stopped and clears its continuity across relevant monitoring and latency changes. Bypass and Delta do not produce Level History frames. In Gain Match, the output envelope shows the compensated signal while GR remains the applied main-limiter attenuation.</p>
+        <figure class="guide-capture"><a href="assets/final-word/display-options.png" target="_blank" rel="noopener"><img src="assets/final-word/display-options.png" width="2160" height="1100" alt="Level History Display popover showing scale duration and trace controls" loading="lazy"></a><figcaption>Display options change the view without changing the measured data. Open the image for full size.</figcaption></figure>
+        <h3>Waveform and Scope Views</h3>
+        <p>Select Waveform or Scope in the Signal Monitor to see the alternative rolling peak presentations.</p>
         <p>Both show a continuously updating view of recent output activity. They use the same underlying peak information but present it differently.</p>
         <p>The display is intended as an immediate visual companion to the meters rather than a detailed analysis tool or a view of the entire program.</p>
 
         <h4>Waveform</h4>
+        <figure class="guide-capture"><a href="assets/final-word/waveform.png" target="_blank" rel="noopener"><img src="assets/final-word/waveform.png" width="2160" height="1100" alt="Waveform view of recent output peak activity" loading="lazy"></a><figcaption>Waveform view. Open the image for full size.</figcaption></figure>
         <p>The Waveform view presents recent peak activity as a filled, mirrored shape around the center line.</p>
         <p>It provides an immediate visual impression of transient activity, changes in density, how consistently peaks are approaching the Ceiling, and how output level is moving from moment to moment.</p>
         <p>The display is a rolling window, not a view of the entire song.</p>
         <p>It is an amplitude envelope rather than a literal sample-by-sample waveform.</p>
 
-        <h4>Oscilloscope</h4>
+        <h4>Scope</h4>
+        <figure class="guide-capture"><a href="assets/final-word/scope.png" target="_blank" rel="noopener"><img src="assets/final-word/scope.png" width="2160" height="1100" alt="Scope view of recent output peak activity" loading="lazy"></a><figcaption>Scope view. Open the image for full size.</figcaption></figure>
         <p>The Oscilloscope view presents the same recent peak information as a simpler trace rather than the filled, mirrored Waveform display.</p>
         <p>It is another perspective on the same recent output activity.</p>
         <p>It should not be interpreted as a traditional laboratory oscilloscope displaying the signed audio waveform sample by sample.</p>
@@ -571,6 +593,8 @@
 
         <h2 id="monitoring-tools">Monitoring Tools</h2>
 
+        <h3>Bypass</h3>
+        <p>Bypass auditions the latency-aligned pre-Trim source, with the limiting and Character processing removed. Bypass, Gain Match and Delta are mutually exclusive. Disable audition modes before final export.</p>
         <h3>Gain Match</h3>
         <p>Louder often sounds better at first.</p>
         <p>Gain Match reduces that comparison bias.</p>
@@ -585,11 +609,8 @@
           <p class="tech-note-label">Technical Note</p>
           <h3>Gain Match Signal Path</h3>
           <p>Gain Match compares the processed output against source RMS measured before Trim.</p>
-          <p>The compensation is applied after the complete processing chain, including limiting, Character processing and True Peak enforcement.</p>
-          <p>Gain Match does not feed back into the limiter.</p>
-          <p>Because compensation happens after Ceiling enforcement, the monitored Gain Match signal can temporarily exceed the selected Ceiling.</p>
-          <p>That is intentional.</p>
-          <p>Gain Match is a monitoring path, not another limiting stage.</p>
+          <p>Gain Match applies smoothed attenuation after main limiting and Character processing but before final True Peak protection. It does not boost the output or change the upstream main-limiter gain reduction. The downstream protection stage sees the attenuated signal.</p>
+          <p>Output peaks, True Peak, loudness and Level History output reflect the compensated audition. Gain Match affects the actual plugin output in offline renders as well. Disable it before exporting your final master.</p>
         </aside>
 
         <h3>Mono</h3>
@@ -599,7 +620,7 @@
         <h3>Delta</h3>
         <p>Delta lets you hear the difference between the processed output and the signal entering the limiter after Trim.</p>
         <p>It isolates what the processing is changing.</p>
-        <p>If <strong>The Final Word</strong> is doing nothing to the signal, Delta produces silence.</p>
+        <p>Delta is a diagnostic difference signal. Residuals can also reflect the processing path and alignment; do not assume silence or a perfect null is guaranteed.</p>
         <p>Its purpose is diagnostic:</p>
         <p>“What exactly am I changing?”</p>
 
@@ -615,10 +636,14 @@
         <p>Reset clears accumulated meter readings and peak holds.</p>
         <p>It does not change processing parameters.</p>
 
+        <h3>Presets, Undo/Redo and A/B</h3>
+        <p>The preset name opens the preset browser. Use the adjacent chevrons to move through presets. Init restores the preset-eligible defaults. User presets can be saved, renamed or deleted through the preset browser. Presets include the selected Algorithm and Character; earlier presets select Classic. The two A/B snapshots let you compare processing settings with the audition mode preserved. Undo and Redo step through available parameter edit history.</p>
+        <h3>About and preferences</h3>
+        <p>Click the boxed Mainline Audio logo to open About. It shows the version, credits, links and crash-log shortcut. Show Tooltips and Gain Reduction Color (Faded Rose or Champagne) are saved as user preferences; Display choices also persist independently of the DAW session. Drag the lower-right resize grip to change editor size.</p>
         <h2 id="advanced-controls">Advanced Controls</h2>
 
         <h3>Oversampling</h3>
-        <p>Oversampling allows the main limiting and Character stages to operate at a higher internal sample rate.</p>
+        <p>Oversampling runs the main brickwall and Character processing stage at a higher internal sample rate. The main gain-envelope detector operates at the host sample rate.</p>
         <p>Available settings:</p>
         <p>Off · 2× · 4× · 8×</p>
         <p>Higher settings can reduce aliasing at the cost of greater CPU usage and additional latency.</p>
@@ -627,7 +652,7 @@
         <aside class="tech-note">
           <p class="tech-note-label">Technical Note</p>
           <h3>Oversampling and True Peak</h3>
-          <p>The user-selectable Oversampling control applies to the main limiting and Character processing stage.</p>
+          <p>The user-selectable Oversampling control applies to the main brickwall and Character processing stage.</p>
           <p>True Peak protection uses its own independent reconstruction path.</p>
           <p>Disabling main Oversampling does not disable True Peak detection or True Peak protection.</p>
         </aside>
@@ -656,13 +681,13 @@
 
         <h3>Transparent Limiting</h3>
         <ol>
-          <li>Select Clean.</li>
+          <li>Select Classic and Clean.</li>
           <li>Enable True Peak if reconstructed peak control is required.</li>
           <li>Set the Ceiling.</li>
           <li>Start with Auto Release.</li>
           <li>Raise Trim gradually.</li>
           <li>Listen to transient impact, low-frequency movement, vocal presence, stereo stability and density.</li>
-          <li>Use Gain Match regularly.</li>
+          <li>Use Gain Match regularly, then disable it before final export.</li>
         </ol>
         <p>Stop increasing Trim when the extra loudness no longer justifies what the limiter is changing.</p>
 
@@ -685,7 +710,7 @@
           <li>Choose the required Ceiling.</li>
           <li>Watch the True Peak meters, not only the Output meters.</li>
         </ol>
-        <p>Output meters show sample peaks. True Peak meters show reconstructed peaks.</p>
+        <p>Output meters show sample peaks. True Peak meters show reconstructed peaks. Turn off Bypass, Gain Match, Delta and Mono, reset accumulated readings, and play the intended master before export.</p>
 
         <h3>Comparing Settings</h3>
         <p>The A/B system allows two parameter states to be stored and compared directly.</p>
@@ -705,9 +730,12 @@
         <p>Selecting the update notification opens the <strong>The Final Word</strong> product page, where current release information and downloads can be provided.</p>
         <p>Updates are not silently installed.</p>
 
+        <h3>Installation and compatibility</h3>
+        <p><a href="downloads/TheFinalWord_1.2.0_mac.pkg" download>Download the v1.2.0 macOS installer</a>. It installs Universal AU and VST3 in the standard macOS plug-in directories. Close the DAW before updating, run the signed and notarized installer, then launch the DAW and select the supported format. Logic Pro uses AU; Ableton Live and other compatible hosts can use AU or VST3 as supported. Apple Silicon and Intel architectures are included. AAX and Windows are outside this release.</p>
+        <p>The production plug-in identifiers and prior parameter contracts are retained. Existing sessions and presets remain compatible, with Classic selected when an older record has no Algorithm value. Save a backup of important sessions before updating.</p>
         <h3>Licensing</h3>
-        <p>A valid license enables the full version of <strong>The Final Word</strong>.</p>
-        <p>License status and related controls are available from the plugin interface.</p>
+        <p>The same installer supports the full version and a 14-day evaluation. Existing licensed customers can install v1.2.0 without repurchasing. Keep your current license key. New purchases are processed by Stripe and the Mainline Audio license key is supplied by email. Open the license status control in the plugin to start evaluation, activate or manage the current license. Each licensed product permits one active computer per key; deactivate the current computer before transferring activation to another computer you own or control.</p>
+        <p>See the <a href="license-agreement.html">License Agreement</a> and <a href="refund-policy.html">Refund Policy</a> for current terms.</p>
 
         <h3>Crash Logs</h3>
         <p>If <strong>The Final Word</strong> encounters a crash, the About area provides access to the crash-log location in Finder.</p>
