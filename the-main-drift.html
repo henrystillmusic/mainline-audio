@@ -104,6 +104,7 @@ h1.gradient-headline { margin-bottom: 0.26em; }
 }
 </style>
 <link rel="stylesheet" href="/assets/footer.css?v=20261209">
+<link rel="stylesheet" href="/assets/product-documentation.css">
 </head>
 <body data-page="" id="top">
 <canvas id="snow" aria-hidden="true"></canvas>
@@ -137,6 +138,7 @@ h1.gradient-headline { margin-bottom: 0.26em; }
 
   <div class="divider"></div>
 
+  <nav class="product-section-nav" aria-label="Product sections"><a href="#features">Overview</a><a href="#motion">Motion</a><a href="#timing">Timing</a><a href="#origin">Origin</a><a href="#presets">Presets</a><a href="#specs">Specifications</a><a href="#faq">FAQ</a><a href="the-main-drift-user-guide.html">User Guide &nearr;</a></nav>
   <section class="process" id="features">
     <div class="process-item">
       <div class="process-num">01</div>
@@ -160,13 +162,11 @@ h1.gradient-headline { margin-bottom: 0.26em; }
     </div>
   </section>
 
-  <p style="text-align: center; padding: 0 28px 8px;"><a class="btn-text" href="the-main-drift-user-guide.html">Read the User Guide &rarr;</a></p>
-  <p style="text-align: center; padding: 0 28px 8px;"><a class="btn-text" href="the-main-drift-release-notes.html">Version 1.0.1 &middot; Release notes &rarr;</a></p>
 
   <div class="divider"></div>
 
   <!-- MODES -->
-  <div class="tfl-section">
+  <div class="tfl-section" id="motion">
     <div class="tfl-label">Motion</div>
     <h2 class="tfl-heading">Two ways to drift.</h2>
     <p class="tfl-sub">Both modes move pitch and timing together, the way a transport that isn&rsquo;t quite steady does. They differ in how predictable that movement is.</p>
@@ -186,7 +186,7 @@ h1.gradient-headline { margin-bottom: 0.26em; }
   <div class="divider"></div>
 
   <!-- TIMING -->
-  <div class="tfl-section">
+  <div class="tfl-section" id="timing">
     <div class="tfl-label">Timing</div>
     <h2 class="tfl-heading">Movement without misalignment.</h2>
     <p class="tfl-sub">Drifting audio has to be delayed so it can move both earlier and later. The Main Drift uses one fixed delay, about 42&nbsp;ms, and reports it to your DAW so plugin delay compensation keeps the track in time with everything else. The delay never changes with any setting.</p>
@@ -209,7 +209,7 @@ h1.gradient-headline { margin-bottom: 0.26em; }
   <div class="divider"></div>
 
   <!-- ORIGIN -->
-  <div class="tfl-section">
+  <div class="tfl-section" id="origin">
     <div class="tfl-label">Origin</div>
     <h2 class="tfl-heading">From The Focal Point.</h2>
     <p class="tfl-sub">The drift engine comes from <a href="the-focal-point.html">The Focal Point</a>, where Drift is a free-running tape- and vinyl-style pitch and timing wobble alongside its eight-stage spectral filter. The Main Drift gives that engine a plugin of its own, and adds the fixed reported delay, aligned dry path, Mix and aligned bypass around it.</p>
@@ -218,7 +218,7 @@ h1.gradient-headline { margin-bottom: 0.26em; }
   <div class="divider"></div>
 
   <!-- PRESETS -->
-  <div class="tfl-section">
+  <div class="tfl-section" id="presets">
     <div class="tfl-label">Presets</div>
     <h2 class="tfl-heading">Five starting points.</h2>
     <p class="tfl-sub">Click the preset name for the list or step through it with the arrows. Recalling a preset never changes Bypass.</p>
@@ -235,7 +235,7 @@ h1.gradient-headline { margin-bottom: 0.26em; }
   <div class="divider"></div>
 
   <!-- SPECS -->
-  <div class="tfl-section">
+  <div class="tfl-section" id="specs">
     <div class="tfl-label">Specifications</div>
     <h2 class="tfl-heading">The details.</h2>
     <div class="tfl-spec-wrap">
@@ -257,6 +257,7 @@ h1.gradient-headline { margin-bottom: 0.26em; }
         </tbody>
       </table>
     </div>
+    <div class="product-documentation" aria-label="Product documentation"><a href="the-main-drift-user-guide.html">Read the User Guide &rarr;</a><a href="the-main-drift-release-notes.html">Version 1.0.1 &middot; Release notes &rarr;</a></div>
   </div>
 
   <div class="divider"></div>
@@ -318,7 +319,7 @@ h1.gradient-headline { margin-bottom: 0.26em; }
     </form>
   </section>
 
-  <section class="faq">
+  <section class="faq" id="faq">
     <details>
       <summary>What is The Main Drift?</summary>
       <p>A creative drift processor. It moves pitch and timing slowly and continuously in Tape or Vinyl style, with Drift, Speed, Flutter, Width and Mix controls and five factory presets.</p>

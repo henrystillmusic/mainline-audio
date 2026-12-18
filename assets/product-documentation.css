@@ -1,0 +1,49 @@
+/* Product section navigation and documentation links, based on The Final Word. */
+nav.product-section-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  max-width: 1040px;
+  margin: auto;
+  padding: 20px 0;
+  gap: 12px 30px;
+  border-block: 1px solid #303235;
+  color: #b6b7ba;
+  font: 400 11px/1.65 Satoshi, Helvetica, Arial, sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+nav.product-section-nav a {
+  color: inherit;
+  text-decoration: none;
+}
+.product-documentation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin-top: 24px;
+}
+.product-documentation a {
+  color: #b6b7ba;
+  font: 500 10px/1.65 Satoshi, Helvetica, Arial, sans-serif;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: color .2s;
+}
+nav.product-section-nav a:hover,
+nav.product-section-nav a:focus-visible,
+.product-documentation a:hover,
+.product-documentation a:focus-visible {
+  color: #b8d5df;
+}
+@media (max-width: 600px) {
+  nav.product-section-nav {
+    justify-content: flex-start;
+    gap: 12px 15px;
+    padding: 15px 0;
+  }
+}

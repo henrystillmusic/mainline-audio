@@ -140,6 +140,7 @@ h1.gradient-headline { margin-bottom: 0.26em; }
     @media(max-width:640px){.black-friday-strip{width:calc(100% - 32px);padding:11px 14px}.black-friday-strip a{display:inline-block;margin-left:0}}
   </style>
 <link rel="stylesheet" href="/assets/footer.css?v=20261209">
+<link rel="stylesheet" href="/assets/product-documentation.css">
 </head>
 <body data-page="" id="top">
 <canvas id="snow" aria-hidden="true"></canvas>
@@ -177,6 +178,7 @@ h1.gradient-headline { margin-bottom: 0.26em; }
 
   <div class="divider"></div>
 
+  <nav class="product-section-nav" aria-label="Product sections"><a href="#features">Overview</a><a href="#contour">Contour</a><a href="#controls">Controls</a><a href="#specs">Specifications</a><a href="#faq">FAQ</a><a href="the-main-squeeze-user-guide.html">User Guide &nearr;</a></nav>
   <section class="process" id="features">
     <div class="process-item">
       <div class="process-num">01</div>
@@ -200,13 +202,11 @@ h1.gradient-headline { margin-bottom: 0.26em; }
     </div>
   </section>
 
-  <p style="text-align: center; padding: 0 28px 8px;"><a class="btn-text" href="the-main-squeeze-user-guide.html">Read the User Guide &rarr;</a></p>
-  <p style="text-align: center; padding: 0 28px 8px;"><a class="btn-text" href="the-main-squeeze-release-notes.html">Version 1.0.2 &middot; Release notes &rarr;</a></p>
 
   <div class="divider"></div>
 
   <!-- CONTOUR -->
-  <div class="tfl-section">
+  <div class="tfl-section" id="contour">
     <div class="tfl-label">Contour</div>
     <h2 class="tfl-heading">Three ways to let go.</h2>
     <p class="tfl-sub">Transparent follows the Release setting directly. Cohesive and Deep add a slower memory envelope that responds to recent program activity, letting recovery stretch when sustained energy builds. An isolated peak returns close to the chosen Release setting, while the same peak inside a dense passage relaxes more slowly. Cohesive keeps that movement subtle; Deep extends it further.</p>
@@ -233,7 +233,7 @@ h1.gradient-headline { margin-bottom: 0.26em; }
   <div class="divider"></div>
 
   <!-- CONTROLS -->
-  <div class="tfl-section">
+  <div class="tfl-section" id="controls">
     <div class="tfl-label">Controls</div>
     <h2 class="tfl-heading">Everything you need. Nothing you don't.</h2>
     <p class="tfl-sub">A deliberately small control set, each one broad enough for a confident mastering move.</p>
@@ -260,7 +260,7 @@ h1.gradient-headline { margin-bottom: 0.26em; }
   <div class="divider"></div>
 
   <!-- SPECS -->
-  <div class="tfl-section">
+  <div class="tfl-section" id="specs">
     <div class="tfl-label">Specifications</div>
     <h2 class="tfl-heading">The details.</h2>
     <div class="tfl-spec-wrap">
@@ -286,6 +286,7 @@ h1.gradient-headline { margin-bottom: 0.26em; }
         </tbody>
       </table>
     </div>
+    <div class="product-documentation" aria-label="Product documentation"><a href="the-main-squeeze-user-guide.html">Read the User Guide &rarr;</a><a href="the-main-squeeze-release-notes.html">Version 1.0.2 &middot; Release notes &rarr;</a></div>
   </div>
 
   <div class="divider"></div>
@@ -347,7 +348,7 @@ h1.gradient-headline { margin-bottom: 0.26em; }
     </form>
   </section>
 
-  <section class="faq">
+  <section class="faq" id="faq">
     <details>
       <summary>What is The Main Squeeze?</summary>
       <p>A feed-forward mastering compressor with a stereo-linked peak detector, a 6&nbsp;dB soft knee, a detector-only sidechain high-pass, and three Contour modes that reshape release.</p>

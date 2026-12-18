@@ -116,6 +116,7 @@ h1.gradient-headline { margin-bottom: 0.26em; }
     @media(max-width:640px){.black-friday-strip{width:calc(100% - 32px);padding:11px 14px}.black-friday-strip a{display:inline-block;margin-left:0}}
   </style>
 <link rel="stylesheet" href="/assets/footer.css?v=20261209">
+<link rel="stylesheet" href="/assets/product-documentation.css">
 </head>
 <body data-page="" id="top">
 <canvas id="snow" aria-hidden="true"></canvas>
@@ -151,6 +152,7 @@ h1.gradient-headline { margin-bottom: 0.26em; }
 
   <div class="divider"></div>
 
+  <nav class="product-section-nav" aria-label="Product sections"><a href="#features">Overview</a><a href="#three-bands">Three Bands</a><a href="#integrity">Integrity</a><a href="#the-display">The Display</a><a href="#specs">Specifications</a><a href="#faq">FAQ</a><a href="the-parallax-user-guide.html">User Guide &nearr;</a></nav>
   <section class="process" id="features">
     <div class="process-item">
       <div class="process-num">01</div>
@@ -174,13 +176,11 @@ h1.gradient-headline { margin-bottom: 0.26em; }
     </div>
   </section>
 
-  <p style="text-align: center; padding: 0 28px 8px;"><a class="btn-text" href="the-parallax-user-guide.html">Read the User Guide &rarr;</a></p>
-  <p style="text-align: center; padding: 0 28px 8px;"><a class="btn-text" href="the-parallax-release-notes.html">Version 1.0.1 &middot; Release notes &rarr;</a></p>
 
   <div class="divider"></div>
 
   <!-- BANDS -->
-  <div class="tfl-section">
+  <div class="tfl-section" id="three-bands">
     <div class="tfl-label">Three Bands</div>
     <h2 class="tfl-heading">Width belongs to a frequency range.</h2>
     <p class="tfl-sub">A single width control treats a kick drum and a cymbal as the same problem. The Parallax splits the signal at two crossover points you choose &mdash; Low/Mid anywhere from 60&nbsp;Hz to 1&nbsp;kHz, Mid/High from 1&nbsp;kHz to 12&nbsp;kHz &mdash; and gives each region its own width. A bass-heavy mix, for example, might bring Low down to 70% while Mid and High open up to 130% &mdash; tightening the low end without changing how wide the top of the mix feels. Each band runs from 0% to 200%: 100% is unchanged, 0% collapses that band to mono, and 200% doubles its stereo difference (Side) signal.</p>
@@ -208,7 +208,7 @@ h1.gradient-headline { margin-bottom: 0.26em; }
   <div class="divider"></div>
 
   <!-- INTEGRITY -->
-  <div class="tfl-section">
+  <div class="tfl-section" id="integrity">
     <div class="tfl-label">Integrity</div>
     <h2 class="tfl-heading">Widening, with a limit that listens.</h2>
     <p class="tfl-sub">Widening is easy to overdo, and the moment it stops working is usually audible before it is visible. Integrity measures stereo correlation and pulls widened bands back toward their original width as correlation falls, so the less correlated a passage becomes, the less extra width survives. Bands at or below 100% after Perspective are left alone. At 0% Integrity does nothing; at higher settings the restraint grows, and the pink ring around the knob brightens as more of it is being applied.</p>
@@ -227,7 +227,7 @@ h1.gradient-headline { margin-bottom: 0.26em; }
   <div class="divider"></div>
 
   <!-- DISPLAY -->
-  <div class="tfl-section">
+  <div class="tfl-section" id="the-display">
     <div class="tfl-label">The Display</div>
     <h2 class="tfl-heading">What you set, and what you get.</h2>
     <p class="tfl-sub">The width-response display draws three things at once, so the difference between your settings and the result is visible while you work.</p>
@@ -250,7 +250,7 @@ h1.gradient-headline { margin-bottom: 0.26em; }
   <div class="divider"></div>
 
   <!-- SPECS -->
-  <div class="tfl-section">
+  <div class="tfl-section" id="specs">
     <div class="tfl-label">Specifications</div>
     <h2 class="tfl-heading">The details.</h2>
     <div class="tfl-spec-wrap">
@@ -273,6 +273,7 @@ h1.gradient-headline { margin-bottom: 0.26em; }
         </tbody>
       </table>
     </div>
+    <div class="product-documentation" aria-label="Product documentation"><a href="the-parallax-user-guide.html">Read the User Guide &rarr;</a><a href="the-parallax-release-notes.html">Version 1.0.1 &middot; Release notes &rarr;</a></div>
   </div>
 
   <div class="divider"></div>
@@ -334,7 +335,7 @@ h1.gradient-headline { margin-bottom: 0.26em; }
     </form>
   </section>
 
-  <section class="faq">
+  <section class="faq" id="faq">
     <details>
       <summary>What is The Parallax?</summary>
       <p>A three-band stereo enhancer. The signal is split into Low, Mid and High at two crossover points you set, each band gets its own width control, Perspective scales all three together, and Integrity restrains widened bands as stereo correlation falls.</p>

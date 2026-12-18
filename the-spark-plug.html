@@ -121,6 +121,7 @@ h1.gradient-headline { margin-bottom: 0.26em; }
     @media(max-width:640px){.black-friday-strip{width:calc(100% - 32px);padding:11px 14px}.black-friday-strip a{display:inline-block;margin-left:0}}
   </style>
 <link rel="stylesheet" href="/assets/footer.css?v=20261209">
+<link rel="stylesheet" href="/assets/product-documentation.css">
 </head>
 <body data-page="" id="top">
 <canvas id="snow" aria-hidden="true"></canvas>
@@ -158,6 +159,7 @@ h1.gradient-headline { margin-bottom: 0.26em; }
 
   <div class="divider"></div>
 
+  <nav class="product-section-nav" aria-label="Product sections"><a href="#features">Overview</a><a href="#three-bands">Three Bands</a><a href="#character">Character</a><a href="#the-output">The Output</a><a href="#workflow">Workflow</a><a href="#specs">Specifications</a><a href="#faq">FAQ</a><a href="the-spark-plug-user-guide.html">User Guide &nearr;</a></nav>
   <section class="process" id="features">
     <div class="process-item">
       <div class="process-num">01</div>
@@ -181,13 +183,11 @@ h1.gradient-headline { margin-bottom: 0.26em; }
     </div>
   </section>
 
-  <p style="text-align: center; padding: 0 28px 8px;"><a class="btn-text" href="the-spark-plug-user-guide.html">Read the User Guide &rarr;</a></p>
-  <p style="text-align: center; padding: 0 28px 8px;"><a class="btn-text" href="the-spark-plug-release-notes.html">Version 1.0.2 &middot; Release notes &rarr;</a></p>
 
   <div class="divider"></div>
 
   <!-- BANDS -->
-  <div class="tfl-section">
+  <div class="tfl-section" id="three-bands">
     <div class="tfl-label">Three Bands</div>
     <h2 class="tfl-heading">Saturation belongs to a frequency range.</h2>
     <p class="tfl-sub">Drive a full-range signal and the low end decides how much harmonic content everything else gets. The Spark Plug splits the signal at two crossover points you choose &mdash; Low/Mid anywhere from 60&nbsp;Hz to 900&nbsp;Hz, Mid/High from 1.1&nbsp;kHz to 12&nbsp;kHz &mdash; and gives each region its own character mode, its own drive, and its own blend against its own dry signal. Weight in the lows, presence in the mids, air or bite on top, each decided on its own terms.</p>
@@ -215,7 +215,7 @@ h1.gradient-headline { margin-bottom: 0.26em; }
   <div class="divider"></div>
 
   <!-- CHARACTER -->
-  <div class="tfl-section">
+  <div class="tfl-section" id="character">
     <div class="tfl-label">Character</div>
     <h2 class="tfl-heading">Four curves, not four presets.</h2>
     <p class="tfl-sub">Each mode is a different harmonic transfer curve. Soft, Warm and Vintage are level-matched at 0&nbsp;dB Drive, so at that setting a change of mode is a change in harmonic content, not in level. Punchy is transient-reactive by design, so its level follows the material slightly.</p>
@@ -243,7 +243,7 @@ h1.gradient-headline { margin-bottom: 0.26em; }
   <div class="divider"></div>
 
   <!-- OUTPUT -->
-  <div class="tfl-section">
+  <div class="tfl-section" id="the-output">
     <div class="tfl-label">The Output</div>
     <h2 class="tfl-heading">Level stays your decision.</h2>
     <p class="tfl-sub">Drive is a gain into a curve, so a band that sounds right is usually louder than the one you started with. The Spark Plug gives you two separate answers to that, and keeps them separate.</p>
@@ -271,7 +271,7 @@ h1.gradient-headline { margin-bottom: 0.26em; }
   <div class="divider"></div>
 
   <!-- WORKFLOW -->
-  <div class="tfl-section">
+  <div class="tfl-section" id="workflow">
     <div class="tfl-label">Workflow</div>
     <h2 class="tfl-heading">Built to be used, not admired.</h2>
     <p class="tfl-sub">The header carries the things you reach for while you work, in the same arrangement as the rest of the Mainline Audio line.</p>
@@ -298,7 +298,7 @@ h1.gradient-headline { margin-bottom: 0.26em; }
   <div class="divider"></div>
 
   <!-- SPECS -->
-  <div class="tfl-section">
+  <div class="tfl-section" id="specs">
     <div class="tfl-label">Specifications</div>
     <h2 class="tfl-heading">The details.</h2>
     <div class="tfl-spec-wrap">
@@ -326,6 +326,7 @@ h1.gradient-headline { margin-bottom: 0.26em; }
         </tbody>
       </table>
     </div>
+    <div class="product-documentation" aria-label="Product documentation"><a href="the-spark-plug-user-guide.html">Read the User Guide &rarr;</a><a href="the-spark-plug-release-notes.html">Version 1.0.2 &middot; Release notes &rarr;</a></div>
   </div>
 
   <div class="divider"></div>
@@ -387,7 +388,7 @@ h1.gradient-headline { margin-bottom: 0.26em; }
     </form>
   </section>
 
-  <section class="faq">
+  <section class="faq" id="faq">
     <details>
       <summary>What is The Spark Plug?</summary>
       <p>A three-band harmonic saturator. The signal is split into Low, Mid and High at two crossover points you set, and each band gets its own character mode, drive amount and dry/wet blend, so the harmonics added to one region are independent of the others.</p>

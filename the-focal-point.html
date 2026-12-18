@@ -118,6 +118,7 @@
     @media(max-width:640px){.black-friday-strip{width:calc(100% - 32px);padding:11px 14px}.black-friday-strip a{display:inline-block;margin-left:0}}
   </style>
 <link rel="stylesheet" href="/assets/footer.css?v=20261209">
+<link rel="stylesheet" href="/assets/product-documentation.css">
 </head>
 <body data-page="" id="top">
 <canvas id="snow" aria-hidden="true"></canvas>
@@ -155,6 +156,7 @@
 
   <div class="divider"></div>
 
+  <nav class="product-section-nav" aria-label="Product sections"><a href="#features">Overview</a><a href="#motion">Motion</a><a href="#routing">Routing</a><a href="#sync-offset">Sync &amp; Offset</a><a href="#specs">Specifications</a><a href="#faq">FAQ</a><a href="the-focal-point-user-guide.html">User Guide &nearr;</a></nav>
   <section class="process" id="features">
     <div class="process-item">
       <div class="process-num">01</div>
@@ -179,13 +181,11 @@
     </div>
   </section>
 
-  <p style="text-align: center; padding: 0 28px 8px;"><a class="btn-text" href="the-focal-point-user-guide.html">Read the User Guide &rarr;</a></p>
-  <p style="text-align: center; padding: 0 28px 8px;"><a class="btn-text" href="the-focal-point-release-notes.html">Version 1.0.4 &middot; Release notes &rarr;</a></p>
 
   <div class="divider"></div>
 
   <!-- MOTION -->
-  <div class="tfl-section">
+  <div class="tfl-section" id="motion">
     <div class="tfl-label">Motion</div>
     <h2 class="tfl-heading">Three macros, and Drift. One evolving shape.</h2>
     <p class="tfl-sub">Focus and Spread set where the eight stages sit relative to each other. Motion scales how strongly that formation moves, while Drift adds its own slow, continuous wobble modeled on tape and vinyl movement, independent of Motion.</p>
@@ -216,7 +216,7 @@
   <div class="divider"></div>
 
   <!-- ROUTING -->
-  <div class="tfl-section">
+  <div class="tfl-section" id="routing">
     <div class="tfl-label">Routing</div>
     <h2 class="tfl-heading">Shape the relationship between stages</h2>
     <p class="tfl-sub">Beyond static filtering, two independent motion generators and per-stage mix control let the eight-stage formation move and blend in real time.</p>
@@ -243,7 +243,7 @@
   <div class="divider"></div>
 
   <!-- SYNC & OFFSET -->
-  <div class="tfl-section">
+  <div class="tfl-section" id="sync-offset">
     <div class="tfl-label">Sync &amp; Offset</div>
     <h2 class="tfl-heading">Lock it to the groove, or don't</h2>
     <p class="tfl-sub">Motion 1 and Motion 2 can run free or lock to the host tempo, with per-stage phase offset for movement that unfolds across the eight stages rather than all at once. Drift is always free-running: it has its own Rate in Hz and never locks to tempo.</p>
@@ -266,7 +266,7 @@
   <div class="divider"></div>
 
   <!-- SPECS -->
-  <div class="tfl-section">
+  <div class="tfl-section" id="specs">
     <div class="tfl-label">Specifications</div>
     <h2 class="tfl-heading">Technical Specifications</h2>
     <div class="tfl-spec-wrap">
@@ -291,6 +291,7 @@
         </tbody>
       </table>
     </div>
+    <div class="product-documentation" aria-label="Product documentation"><a href="the-focal-point-user-guide.html">Read the User Guide &rarr;</a><a href="the-focal-point-release-notes.html">Version 1.0.4 &middot; Release notes &rarr;</a></div>
   </div>
 
   <div class="divider"></div>
@@ -352,7 +353,7 @@
     </form>
   </section>
 
-  <section class="faq">
+  <section class="faq" id="faq">
     <h2>FAQ</h2>
     <details>
       <summary>What is The Focal Point?</summary>

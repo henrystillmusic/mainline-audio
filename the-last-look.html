@@ -126,6 +126,7 @@
 .tll-gallery-controls button[aria-pressed=true]{background:#242a34;border-color:#9aacc8;color:#eef1f8}
 @media(max-width:640px){.tll-gallery-section{padding:0 16px 24px}.tll-gallery-caption{display:block}.tll-gallery-caption span{display:block}.tll-gallery-hint{margin:3px 0 0}.tll-gallery-controls button{font-size:11px;padding:9px 10px}}
 </style>
+<link rel="stylesheet" href="/assets/product-documentation.css">
 </head>
 <body data-page="" id="top">
 <canvas id="snow" aria-hidden="true"></canvas>
@@ -152,7 +153,6 @@
       <a class="btn-outline" href="https://buy.stripe.com/14A8wRfGL7WPdTY08Z1RC01" target="_blank" rel="noopener">Get It &mdash; $25</a>
       <a class="btn-text" href="downloads/TheLastLook_1.2.0_mac.pkg" download>Download 14-Day Demo</a>
       <a class="btn-text" href="#features">See what's inside &darr;</a>
-      <a class="btn-text" href="the-last-look-release-notes.html">Release notes</a>
     </div>
     <p class="checkout-note" style="font-size:12px;color:#b7c6ce;margin:12px 0 0;letter-spacing:.01em;">Secure checkout via Stripe &middot; License key delivered by email &middot; One active computer per license</p>
   </section>
@@ -173,6 +173,7 @@
 
   <div class="divider"></div>
 
+  <nav class="product-section-nav" aria-label="Product sections"><a href="#features">Overview</a><a href="#metering">Metering</a><a href="#spectral-analysis">Spectral Analysis</a><a href="#comparison-workflow">Comparison &amp; Workflow</a><a href="#region-analysis">Region Analysis</a><a href="#standalone">Standalone</a><a href="#batch-qc">Batch QC</a><a href="#appearance">Appearance</a><a href="#specs">Specifications</a><a href="#faq">FAQ</a><a href="the-last-look-user-guide.html">User Guide &nearr;</a></nav>
   <section class="process" id="features">
     <div class="process-item">
       <div class="process-num">01</div>
@@ -196,12 +197,11 @@
     </div>
   </section>
 
-  <p style="text-align: center; padding: 0 28px 8px;"><a class="btn-text" href="the-last-look-user-guide.html">Read the User Guide &rarr;</a></p>
 
   <div class="divider"></div>
 
   <!-- METERING -->
-  <div class="tll-section">
+  <div class="tll-section" id="metering">
     <div class="tll-label">Metering</div>
     <h2 class="tll-heading">Every number that decides a final call</h2>
     <p class="tll-sub">Instantaneous readings alongside rolling distributions and history, with independent trace visibility and synchronized pointer inspection across loudness and dynamics.</p>
@@ -228,7 +228,7 @@
   <div class="divider"></div>
 
   <!-- SPECTRAL -->
-  <div class="tll-section">
+  <div class="tll-section" id="spectral-analysis">
     <div class="tll-label">Spectral Analysis</div>
     <h2 class="tll-heading">See the balance, not just the meter</h2>
     <p class="tll-sub">A full spectral analyzer alongside the metering — not a second plugin to switch to.</p>
@@ -255,7 +255,7 @@
   <div class="divider"></div>
 
   <!-- COMPARISON & WORKFLOW -->
-  <div class="tll-section">
+  <div class="tll-section" id="comparison-workflow">
     <div class="tll-label">Comparison &amp; Workflow</div>
     <h2 class="tll-heading">Judge it against something, not just by itself</h2>
     <p class="tll-sub">Compare your mix against a reference, a premaster against a final master, or the same musical passage across alternate versions.</p>
@@ -282,7 +282,7 @@
   <div class="divider"></div>
 
   <!-- REGION ANALYSIS -->
-  <div class="tll-section">
+  <div class="tll-section" id="region-analysis">
     <div class="tll-label">Region Analysis</div>
     <h2 class="tll-heading">Find out where the difference is</h2>
     <p class="tll-sub">Whole-program averages tell part of the story. Examine the exact passage you care about — without cutting, processing or modifying the file.</p>
@@ -310,7 +310,7 @@
   <div class="divider"></div>
 
   <!-- STANDALONE WORKFLOW -->
-  <div class="tll-section">
+  <div class="tll-section" id="standalone">
     <div class="tll-label">Standalone</div>
     <h2 class="tll-heading">Your dedicated mastering analysis workspace</h2>
     <p class="tll-sub">Open rendered files directly, compare up to four versions, investigate selected passages and check technical delivery conditions without opening a DAW project. Save the workspace to return to later, or select a live audio input to monitor an incoming signal.</p>
@@ -318,7 +318,7 @@
 
   <div class="divider"></div>
 
-  <div class="tll-section">
+  <div class="tll-section" id="batch-qc">
     <div class="tll-label">Standalone</div>
     <h2 class="tll-heading">Batch QC — Analyze an Entire Release at Once</h2>
     <p class="tll-sub">Analyze a folder of masters in one pass. Compare retained loudness, dynamics and stereo measurements across the release in Reference. Analyze selected tracks for tonal comparisons as needed, then inspect Delivery findings on individual files. Audition flagged moments, compare original and decoded AAC previews, and export a branded PDF with a batch summary, track findings, waveforms and your mastering credit.</p>
@@ -328,7 +328,7 @@
   <div class="divider"></div>
 
   <!-- APPEARANCE -->
-  <div class="tll-section">
+  <div class="tll-section" id="appearance">
     <div class="tll-label">Appearance</div>
     <h2 class="tll-heading">Make the workspace your own</h2>
     <p class="tll-sub">Four themes — Mainline Classic, Graphite &amp; Periwinkle, Carbon &amp; Glacier, and Graphite &amp; Champagne — with independent segmented or continuous meter styles. The same analysis, in the presentation that works for you.</p>
@@ -347,7 +347,7 @@
   <div class="divider"></div>
 
   <!-- SPECS -->
-  <div class="tll-section">
+  <div class="tll-section" id="specs">
     <div class="tll-label">Specifications</div>
     <h2 class="tll-heading">Technical Specifications</h2>
     <div class="tll-spec-wrap">
@@ -373,6 +373,7 @@
         </tbody>
       </table>
     </div>
+    <div class="product-documentation" aria-label="Product documentation"><a href="the-last-look-user-guide.html">Read the User Guide &rarr;</a><a href="the-last-look-release-notes.html">Version 1.2.0 &middot; Release notes &rarr;</a></div>
   </div>
 
   <div class="divider"></div>
@@ -434,7 +435,7 @@
     </form>
   </section>
 
-  <section class="faq">
+  <section class="faq" id="faq">
     <h2>FAQ</h2>
     <details>
       <summary>What is The Last Look?</summary>
