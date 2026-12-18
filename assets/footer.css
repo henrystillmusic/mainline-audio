@@ -27,3 +27,20 @@ html body footer.mainline-footer.contact[data-mainline-footer][data-site-footer]
   .mainline-footer .ml-footer-nav,.mainline-footer .ml-footer-utility,.mainline-footer .ml-footer-related { gap:10px 16px; }
   .mainline-footer .ml-footer-controls { margin-left:0; }
 }
+
+/* Editorial user guides use the same footer and responsive frame as product pages. */
+html body.user-guide .site > footer.mainline-footer[data-mainline-footer][data-site-footer] {
+  width: calc(100% - 112px);
+  max-width: 1040px;
+  margin: 24px auto 0;
+}
+html body.user-guide.mainline-player-mounted .site > footer.mainline-footer[data-mainline-footer][data-site-footer] {
+  padding-bottom: 88px;
+}
+body.user-guide .mainline-footer .ml-footer-controls :is(a,button) { scroll-margin-bottom: 110px; }
+@media (max-width: 900px) {
+  html body.user-guide .site > footer.mainline-footer[data-mainline-footer][data-site-footer] { width: calc(100% - 64px); }
+}
+@media (max-width: 600px) {
+  html body.user-guide .site > footer.mainline-footer[data-mainline-footer][data-site-footer] { width: calc(100% - 40px); }
+}
