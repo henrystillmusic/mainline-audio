@@ -271,8 +271,8 @@
       <header class="note-header">
         <p class="note-eyebrow">User Guide</p>
         <h1>The Final Word User Guide</h1>
-        <p class="note-subtitle">Version 1.2.0 — algorithms, Character, Level History, true peak, metering, monitoring tools, oversampling, lookahead and practical workflows.</p>
-        <time class="note-pubdate" datetime="2026-12-18">Version 1.2.0 · December 2026</time>
+        <p class="note-subtitle">Version 1.2.1 — algorithms, Character, Level History, true peak, metering, monitoring tools, oversampling, lookahead and practical workflows.</p>
+        <time class="note-pubdate" datetime="2026-12-20">Version 1.2.1 · December 2026</time>
       </header>
 
       <div class="divider"></div>
@@ -346,6 +346,7 @@
         <p>With True Peak enabled, the limiter also considers the reconstructed waveform between samples.</p>
         <p>The Ceiling is therefore enforced against reconstructed true peaks, not only the individual digital sample values.</p>
         <p>This is the more conservative mode when you specifically need true-peak control.</p>
+        <p>Version 1.2.1 improves DC offset suppression across all five Character modes. When True Peak protection is enabled, the refined processing reduces bias introduced by the final gain-control stage. These improvements operate automatically, preserving the existing Character algorithms, Ceiling controls and processing latency.</p>
 
         <h4>True Peak Off</h4>
         <p>With True Peak disabled, the Ceiling is enforced against sample peaks only.</p>
@@ -733,10 +734,10 @@
         <p>Updates are not silently installed.</p>
 
         <h3>Installation and compatibility</h3>
-        <p><a href="downloads/TheFinalWord_1.2.0_mac.pkg" download>Download the v1.2.0 macOS installer</a>. It installs Universal AU and VST3 in the standard macOS plug-in directories. Close the DAW before updating, run the signed and notarized installer, then launch the DAW and select the supported format. Logic Pro uses AU; Ableton Live and other compatible hosts can use AU or VST3 as supported. Apple Silicon and Intel architectures are included. AAX and Windows are outside this release.</p>
+        <p><a href="downloads/TheFinalWord_1.2.1_mac.pkg" download>Download the v1.2.1 macOS installer</a>. It installs Universal AU and VST3 in the standard macOS plug-in directories. Close the DAW before updating, run the signed and notarized installer, then launch the DAW and select the supported format. Logic Pro uses AU; Ableton Live and other compatible hosts can use AU or VST3 as supported. Apple Silicon and Intel architectures are included. AAX and Windows are outside this release.</p>
         <p>The production plug-in identifiers and prior parameter contracts are retained. Existing sessions and presets remain compatible, with Classic selected when an older record has no Algorithm value. Save a backup of important sessions before updating.</p>
         <h3>Licensing</h3>
-        <p>The same installer supports the full version and a 14-day evaluation. Existing licensed customers can install v1.2.0 without repurchasing. Keep your current license key. New purchases are processed by Stripe and the Mainline Audio license key is supplied by email. Open the license status control in the plugin to start evaluation, activate or manage the current license. Each licensed product permits one active computer per key; deactivate the current computer before transferring activation to another computer you own or control.</p>
+        <p>The same installer supports the full version and a 14-day evaluation. Existing licensed customers can install v1.2.1 without repurchasing. Keep your current license key. New purchases are processed by Stripe and the Mainline Audio license key is supplied by email. Open the license status control in the plugin to start evaluation, activate or manage the current license. Each licensed product permits one active computer per key; deactivate the current computer before transferring activation to another computer you own or control.</p>
         <p>See the <a href="license-agreement.html">License Agreement</a> and <a href="refund-policy.html">Refund Policy</a> for current terms.</p>
 
         <h3>Crash Logs</h3>
