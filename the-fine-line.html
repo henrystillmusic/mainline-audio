@@ -17,7 +17,7 @@
   "applicationCategory": "MultimediaApplication",
   "operatingSystem": "macOS",
   "softwareVersion": "1.1.0",
-  "image": "https://mainline-audio.com/TheFineLineProductPic.png",
+  "image": "https://mainline-audio.com/assets/fine-line/periwinkle-110.png",
   "publisher": {
     "@id": "https://mainline-audio.com/#organization"
   },
@@ -36,12 +36,12 @@
 <meta property="og:url" content="https://mainline-audio.com/the-fine-line.html" />
 <meta property="og:title" content="The Fine Line — Mastering EQ | Mainline Audio" />
 <meta property="og:description" content="Shape six bands on a spacious graph, fine-tune each value and compare with delay-aligned bypass. VST3 &amp; AU for macOS." />
-<meta property="og:image" content="https://mainline-audio.com/TheFineLineProductPic.png" />
+<meta property="og:image" content="https://mainline-audio.com/assets/fine-line/periwinkle-110.png" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:url" content="https://mainline-audio.com/the-fine-line.html" />
 <meta name="twitter:title" content="The Fine Line — Mastering EQ | Mainline Audio" />
 <meta name="twitter:description" content="Shape six bands on a spacious graph, fine-tune each value and compare with delay-aligned bypass. VST3 &amp; AU for macOS." />
-<meta name="twitter:image" content="https://mainline-audio.com/TheFineLineProductPic.png" />
+<meta name="twitter:image" content="https://mainline-audio.com/assets/fine-line/periwinkle-110.png" />
 <link rel="icon" href="/MAINLINE-AUDIO-SITE/favicon.ico">
 <link rel="apple-touch-icon" href="/MAINLINE-AUDIO-SITE/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/MAINLINE-AUDIO-SITE/favicon-32x32.png">
@@ -113,6 +113,16 @@
 .price-block .price-label.holiday-price{color:#b8d5df;font-size:10px;font-weight:500;letter-spacing:.10em;text-transform:uppercase}
 
 .price-block .standard-price{font-size:12px;font-weight:500;line-height:1.5;letter-spacing:.02em;color:#969ba0;margin:6px 0 0}
+.tfl-gallery-image:focus-visible{outline:2px solid #aab9cf;outline-offset:4px}
+.tfl-gallery-controls{display:flex;flex-wrap:wrap;gap:8px}
+.tfl-gallery-controls button{font:inherit;font-size:12px;color:#aeb5bf;background:#151719;border:1px solid #33373c;border-radius:5px;padding:10px 13px;cursor:pointer;transition:background .15s,border-color .15s}
+.tfl-gallery-controls button:hover,.tfl-gallery-controls button:focus-visible{border-color:#aab9cf;color:#f5f5f5}
+.tfl-gallery-controls button[aria-pressed=true]{background:#242a34;border-color:#9aacc8;color:#eef1f8}
+#tfl-themes{max-width:1100px;margin:0 auto}
+#tfl-themes .hero-render{display:block}
+#tfl-themes .tfl-gallery-controls{justify-content:center;padding:14px 12px 24px}
+#tfl-themes button{min-height:44px}
+@media(max-width:640px){#tfl-themes .tfl-gallery-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#tfl-themes button{font-size:11px;padding:8px 3px}}
 </style>
 
   <style id="black-friday-sale">
@@ -154,11 +164,34 @@
     </div>
   </section>
 
-  <section class="screenshot">
-    <div class="hero-render">
-      <img src="TheFineLineProductPic.png" alt="The Fine Line mastering EQ plugin interface">
+  <section class="screenshot" id="tfl-themes" aria-label="The Fine Line appearance themes">
+    <a class="hero-render tfl-gallery-image" href="assets/fine-line/periwinkle-110.png" target="_blank" rel="noopener" aria-label="Open full-size screenshot">
+      <img src="assets/fine-line/periwinkle-110.png" width="2162" height="1214" alt="The Fine Line mastering EQ in Graphite &amp; Periwinkle">
+    </a>
+    <div class="tfl-gallery-controls" role="group" aria-label="Choose an appearance theme">
+      <button type="button" aria-pressed="true" data-src="assets/fine-line/periwinkle-110.png" data-width="2162" data-height="1214">Graphite &amp; Periwinkle</button>
+      <button type="button" aria-pressed="false" data-src="assets/fine-line/classic-110.png" data-width="2160" data-height="1210">Mainline Classic</button>
+      <button type="button" aria-pressed="false" data-src="assets/fine-line/glacier-110.png" data-width="2158" data-height="1210">Carbon &amp; Glacier</button>
+      <button type="button" aria-pressed="false" data-src="assets/fine-line/champagne-110.png" data-width="2158" data-height="1212">Graphite &amp; Champagne</button>
     </div>
   </section>
+  <script>
+  (() => {
+    const gallery = document.getElementById('tfl-themes');
+    const link = gallery.querySelector('a');
+    const image = link.querySelector('img');
+    const buttons = gallery.querySelectorAll('button');
+    buttons.forEach(button => button.addEventListener('click', () => {
+      const {src, width, height} = button.dataset;
+      link.href = src;
+      image.width = Number(width);
+      image.height = Number(height);
+      image.alt = 'The Fine Line mastering EQ in ' + button.textContent;
+      image.src = src;
+      buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    }));
+  })();
+  </script>
 
   <div class="divider"></div>
 
