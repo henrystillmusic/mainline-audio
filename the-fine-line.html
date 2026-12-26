@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Fine Line — Mastering EQ | Mainline Audio</title>
-<meta name="description" content="A precise, restrained mastering EQ — exact numeric control, minimal visual noise. VST3 &amp; AU for macOS.">
+<meta name="description" content="Shape six bands on a spacious graph, fine-tune each value and compare with delay-aligned bypass. VST3 &amp; AU for macOS.">
 <link rel="canonical" href="https://mainline-audio.com/the-fine-line.html">
 <script type="application/ld+json">
 {
@@ -13,10 +13,10 @@
   "@id": "https://mainline-audio.com/the-fine-line.html#software",
   "name": "The Fine Line",
   "url": "https://mainline-audio.com/the-fine-line.html",
-  "description": "A precise, restrained mastering EQ — exact numeric control, minimal visual noise. VST3 & AU for macOS.",
+  "description": "Shape six bands on a spacious graph, fine-tune each value and compare with delay-aligned bypass. VST3 & AU for macOS.",
   "applicationCategory": "MultimediaApplication",
   "operatingSystem": "macOS",
-  "softwareVersion": "1.0.7",
+  "softwareVersion": "1.1.0",
   "image": "https://mainline-audio.com/TheFineLineProductPic.png",
   "publisher": {
     "@id": "https://mainline-audio.com/#organization"
@@ -35,12 +35,12 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://mainline-audio.com/the-fine-line.html" />
 <meta property="og:title" content="The Fine Line — Mastering EQ | Mainline Audio" />
-<meta property="og:description" content="A precise, restrained mastering EQ — exact numeric control, minimal visual noise. VST3 &amp; AU for macOS." />
+<meta property="og:description" content="Shape six bands on a spacious graph, fine-tune each value and compare with delay-aligned bypass. VST3 &amp; AU for macOS." />
 <meta property="og:image" content="https://mainline-audio.com/TheFineLineProductPic.png" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:url" content="https://mainline-audio.com/the-fine-line.html" />
 <meta name="twitter:title" content="The Fine Line — Mastering EQ | Mainline Audio" />
-<meta name="twitter:description" content="A precise, restrained mastering EQ — exact numeric control, minimal visual noise. VST3 &amp; AU for macOS." />
+<meta name="twitter:description" content="Shape six bands on a spacious graph, fine-tune each value and compare with delay-aligned bypass. VST3 &amp; AU for macOS." />
 <meta name="twitter:image" content="https://mainline-audio.com/TheFineLineProductPic.png" />
 <link rel="icon" href="/MAINLINE-AUDIO-SITE/favicon.ico">
 <link rel="apple-touch-icon" href="/MAINLINE-AUDIO-SITE/apple-touch-icon.png">
@@ -140,7 +140,7 @@
     <h1 class="gradient-headline">The Fine Line</h1>
     <p class="hero-kicker">Precision Mastering Equalizer</p>
     <p class="hero-sub">
-      A precise, restrained mastering EQ — exact numeric control, minimal visual noise.
+      Shape six bands on a spacious graph, fine-tune each value and compare with delay-aligned bypass.
     </p>
     <div class="price-block" id="hero-price">
       <p class="price-label holiday-price">Holiday pricing</p>
@@ -149,7 +149,7 @@
     </div>
     <div class="hero-cta" id="hero-cta">
       <a class="btn-outline" href="https://buy.stripe.com/bJecN7gKP90T6rwf3T1RC03" target="_blank" rel="noopener">Get It — $25</a>
-      <a class="btn-text" href="downloads/TheFineLine_1.0.7_mac.pkg" download>Download 14-Day Demo</a>
+      <a class="btn-text" href="downloads/TheFineLine_1.1.0_mac.pkg" download>Download 14-Day Demo</a>
       <a class="btn-text" href="#features">See what's inside ↓</a>
     </div>
   </section>
@@ -217,17 +217,17 @@
       <div class="tfl-mode-card tfl-minimum">
         <span class="tfl-pip"></span>
         <div class="tfl-mode-name">Minimum</div>
-        <div class="tfl-mode-desc">The default engine. Zero added latency, classic minimum-phase EQ response.</div>
+        <div class="tfl-mode-desc">Minimum adds 0 samples at Standard, 5 at High and 6 at Ultra.</div>
       </div>
       <div class="tfl-mode-card tfl-natural">
         <span class="tfl-pip"></span>
         <div class="tfl-mode-name">Natural</div>
-        <div class="tfl-mode-desc">A continuous, always-live engine that trades Minimum's zero-latency immediacy for linear-phase processing with lower latency than Linear.</div>
+        <div class="tfl-mode-desc">Natural uses a shorter FIR with 1,024 samples of delay.</div>
       </div>
       <div class="tfl-mode-card tfl-linear">
         <span class="tfl-pip"></span>
         <div class="tfl-mode-name">Linear</div>
-        <div class="tfl-mode-desc">Full linear-phase precision — greater frequency resolution with a fixed amount of added latency.</div>
+        <div class="tfl-mode-desc">Linear uses a longer FIR with 9,216 samples of delay.</div>
       </div>
     </div>
     <p class="tfl-sub" style="margin-top: 16px;">Quality (Standard / High / Ultra — 1x / 2x / 4x oversampling) applies only in Minimum phase. Natural and Linear use fixed FIR reconstruction, so there is no separate Quality choice to make in those modes.</p>
@@ -243,7 +243,7 @@
     <div class="tfl-card-grid">
       <div class="tfl-card">
         <div class="tfl-card-name">Bypass</div>
-        <div class="tfl-card-desc">Fast, click-free bypass — crossfaded in 15 ms to avoid the pop an instant hard switch would cause — registered as the plugin's own host-visible bypass parameter for reliable A/B against your DAW's own compare tools.</div>
+        <div class="tfl-card-desc">Crossfade to the delay-aligned dry signal while the EQ continues processing in the background.</div>
       </div>
       <div class="tfl-card">
         <div class="tfl-card-name">Audition</div>
@@ -270,11 +270,11 @@
     <div class="tfl-meter-list">
       <div class="tfl-meter-row">
         <div class="tfl-meter-name">Spectrum Analyzer</div>
-        <div class="tfl-meter-desc">Off, Pre, Post, or Pre + Post, with an opacity control that keeps the curve the hero, not the noise floor underneath it.</div>
+        <div class="tfl-meter-desc">View input, output or both. Adjust the fill and Peak Hold independently. The controls move aside as you edit nearby nodes.</div>
       </div>
       <div class="tfl-meter-row">
         <div class="tfl-meter-name">Output Level</div>
-        <div class="tfl-meter-desc">A basic peak/level meter paired with Output Trim, plus an Auto Gain indicator that reveals its exact compensation amount on hover, so you always know exactly what's leaving the plugin.</div>
+        <div class="tfl-meter-desc">Read left and right sample peaks alongside Trim. Hover over Auto Gain to see its estimated compensation.</div>
       </div>
     </div>
   </div>
@@ -307,7 +307,7 @@
         </tbody>
       </table>
     </div>
-    <div class="product-documentation" aria-label="Product documentation"><a href="the-fine-line-user-guide.html">Read the User Guide &rarr;</a><a href="the-fine-line-release-notes.html">Version 1.0.7 &middot; Release notes &rarr;</a></div>
+    <div class="product-documentation" aria-label="Product documentation"><a href="the-fine-line-user-guide.html">Read the User Guide &rarr;</a><a href="the-fine-line-release-notes.html">Version 1.1.0 &middot; Release notes &rarr;</a></div>
   </div>
 
   <div class="divider"></div>
@@ -377,7 +377,7 @@
     </details>
     <details>
       <summary>Can I get it now?</summary>
-      <p>Yes. Buy through Stripe, download the macOS installer above, and enter the license key you receive by email. Version 1.0.7 retains compatibility with legacy Lemon Squeezy license keys.</p>
+      <p>Yes. Buy through Stripe, download the macOS installer above, and enter the license key you receive by email. Version 1.1.0 retains compatibility with legacy Lemon Squeezy license keys.</p>
     </details>
     <details>
       <summary>What formats are supported?</summary>

@@ -269,7 +269,7 @@
         <p class="note-eyebrow">User Guide</p>
         <h1>The Fine Line User Guide</h1>
         <p class="note-subtitle">Six bands, Tilt, Contour, Phase and Quality, Audition and Isolate, the Analyzer, Auto Gain, A/B, Bypass, Polarity, and practical mastering workflows.</p>
-        <time class="note-pubdate" datetime="2026-10-13">October 2026</time>
+        <time class="note-pubdate" datetime="2026-12-26">Version 1.1.0 · December 2026</time>
       </header>
 
       <div class="divider"></div>
@@ -297,95 +297,39 @@
         </nav>
 
         <h2 id="quick-start">Quick Start</h2>
-        <ol>
-          <li><strong>Begin with Init</strong>, or load a preset that is close to the direction you want.</li>
-          <li><strong>Work with one broad move at a time.</strong> Start around 0.5–1 dB, then decide whether the track actually benefits.</li>
-          <li><strong>Use Audition or Isolate</strong> to locate a frequency range, then return to listening in context before committing.</li>
-          <li><strong>Turn on Auto Gain</strong> when comparing tonal choices. It helps remove the natural bias toward anything louder.</li>
-          <li><strong>Use A/B</strong> to compare two complete EQ decisions, and use Bypass for the final reality check.</li>
-        </ol>
+        <p>Insert The Fine Line on a stereo track and open <strong>Init</strong> from the preset menu. Loop a passage with both transients and sustained sound. Try a small change with the Tilt diamond, then adjust one band. Use Trim to match the apparent level and switch Bypass to judge the result. If the improvement disappears when the level is matched, try a smaller adjustment.</p>
 
         <h2 id="eq-surface">The EQ Surface</h2>
-        <p>The main graph is a direct view of the EQ curve. Drag a band node left or right to change its frequency, and up or down to change its gain. The curve stops at the available Nyquist frequency for the current session.</p>
-        <p>The graph can also show the input spectrum, output spectrum, or both. Treat the analyzer as useful visual context, not a decision-maker. Your ears and the musical balance of the record come first.</p>
-        <p>Each band can be selected from the graph or from its band card. Scroll over a node to adjust Q, or drag its outer handle. Option/Alt-drag adjusts Q directly. Double-clicking a control returns it to its default value.</p>
-
-        <h3>Six Bands</h3>
-        <p>Each band covers 20 Hz–20 kHz and offers up to ±18 dB of gain with a Q range of 0.10–10.00. The default band frequencies are 60 Hz, 150 Hz, 500 Hz, 1.5 kHz, 4 kHz, and 10 kHz.</p>
-        <p><strong>The Fine Line</strong> uses proportional-Q behaviour: as a boost or cut becomes more decisive, the band naturally becomes more focused. This supports the broad, controlled moves that work especially well in mastering without demanding constant bandwidth management.</p>
-        <p>Every band can work in Stereo, Mid, Side, Left, or Right. Use Stereo for most work. Mid/Side is useful when the centre and sides genuinely need different tonal balance; Left/Right is there when a stereo imbalance calls for a deliberate correction.</p>
-
-        <h3>High-Pass and Low-Pass Filters</h3>
-        <p>Bands 1 and 6 can be changed from Bell to a Low Shelf or High Shelf, respectively, or used as High-Pass and Low-Pass filters.</p>
-        <p>The high-pass and low-pass filters offer seven slopes — 6, 12, 18, 24, 36, 48, and 96 dB/octave. Use them to remove subsonic weight, extreme top-end excess, or material outside the useful range of the record. <strong>Resonance</strong> lets you control the response around the cutoff; at the gentlest 6 dB/octave setting, there is no resonance control because there is no resonant stage to adjust.</p>
+        <p>Drag a bell or shelf left or right for frequency and up or down for gain. Scroll on the node or Option-drag vertically to change Q. You can also drag the small Q handle vertically. Double-click a band node to reset its frequency, gain and Q.</p>
+        <p>Bands 2–5 are bells. Click the filter type on band 1 to choose a high-pass, low shelf or bell. Band 6 offers a bell, high shelf or low-pass. On a pass filter, drag horizontally for cutoff and vertically for resonance. Click the slope to cycle through 6, 12, 18, 24, 36, 48 and 96 dB/octave. Double-click the slope for 24 dB/octave. A first-order 6 dB/octave filter has no adjustable resonance.</p>
+        <p>Use the card under each band for precise edits. Drag a numeric value vertically or scroll over it. Right-click to type, press Return to apply or Escape to cancel. Double-click a value to restore its default. Click the routing label to cycle through Stereo, Mid, Side, Left and Right. Mid addresses the shared centre, Side the difference between channels. Check a Side move in mono as well as stereo.</p>
 
         <h2 id="tone-controls">Tone Controls</h2>
-
-        <h3>Tilt</h3>
-        <p><strong>Tilt</strong> is a broad tonal pivot: it brightens one side of the spectrum while darkening the other, around the selected pivot frequency. Its gain range is ±6 dB, though subtle moves are usually the most convincing.</p>
-        <p>Use Tilt when the whole record leans too dark or too bright and you want one coherent gesture instead of several individual bands. The pink diamond on the graph can be hidden from the Tilt control when you prefer a quieter view.</p>
-
-        <h3>Contour</h3>
-        <p><strong>Contour</strong> changes the overall character of the bell and shelf responses.</p>
-        <ul>
-          <li><strong>Transparent</strong> is the precise, modern default.</li>
-          <li><strong>Smooth</strong> uses gentler proportional-Q behaviour and a softer shelf response.</li>
-        </ul>
-        <p>Contour is not a saturation or analogue-colour mode. It changes how the EQ moves are shaped, so choose the response that best serves the source.</p>
+        <p>The Tilt diamond moves the pivot horizontally and the tonal balance vertically. The ±6 dB value describes the difference between the shelf gains. Double-click the diamond to reset both values. The dot beside Tilt hides or shows the diamond without disabling Tilt.</p>
+        <p><strong>Contour</strong> changes how Q responds to larger bell and shelf moves. Transparent retains more Q. Smooth broadens the adjustment more at the same gain.</p>
 
         <h2 id="phase-quality">Phase and Quality</h2>
-
-        <h3>Phase</h3>
-        <p><strong>Phase</strong> lets you choose the balance between latency and phase behaviour.</p>
-        <ul>
-          <li><strong>Minimum</strong> is the default: immediate, classic EQ behaviour with the lowest latency. It is the right choice for most mastering work.</li>
-          <li><strong>Natural</strong> offers lower phase distortion with less latency than Linear. It is an excellent option when transparency is the priority but a long delay is impractical.</li>
-          <li><strong>Linear</strong> avoids phase shift, with the highest latency and a possibility of pre-ringing. It is most useful when phase accuracy outweighs latency — often restoration, classical, or acoustic material.</li>
-        </ul>
-        <p>Changing Phase while audio is playing is deliberately not seamless. <strong>The Fine Line</strong> briefly mutes and fades back in while the new processing engine and host latency are updated, preventing clicks and pops. Choose the mode before printing or live use rather than switching it mid-performance.</p>
-
-        <h3>Quality</h3>
-        <p><strong>Quality</strong> applies only in Minimum phase.</p>
-        <ul>
-          <li><strong>Standard</strong>: no oversampling.</li>
-          <li><strong>High</strong>: 2&times; oversampling.</li>
-          <li><strong>Ultra</strong>: 4&times; oversampling.</li>
-        </ul>
-        <p>Higher quality can provide additional high-frequency cleanliness at a greater CPU cost. Natural and Linear use their own fixed reconstruction, so Quality is shown as fixed in those modes.</p>
-
-        <aside class="tech-note">
-          <p class="tech-note-label">Technical Note</p>
-          <h3>Phase Latency</h3>
-          <p>Natural and Linear add meaningful latency: approximately 1,024 samples for Natural and 9,216 samples for Linear. Minimum has no inherent EQ latency; High and Ultra add only a few reported samples, and only while Phase is set to Minimum.</p>
-        </aside>
+        <p>Minimum is useful while tracking. High and Ultra use more CPU. Natural and Linear use fixed processing, so Quality becomes unavailable. Your previous Quality selection returns in Minimum. At 48 kHz, Natural adds about 21.3 ms and Linear adds 192 ms. Listen for pre-ringing around sharp attacks in Linear.</p>
+        <p>Changing Phase can briefly fade the signal while the host adjusts compensation. Select the mode before starting a critical bounce. Leave room for the audio at the end of a selection and check both edges of the render.</p><aside class="tech-note"><p class="tech-note-label">Technical Note</p><h3>Phase latency</h3><p>Minimum adds 0 samples at Standard, 5 at High (2×) and 6 at Ultra (4×). Natural adds 1,024 samples and Linear adds 9,216.</p></aside>
 
         <h2 id="finding-what-matters">Finding What Matters</h2>
-
         <h3>Audition and Isolate</h3>
-        <p>Tap <strong>Audition</strong> on a band to hear its contribution while the other bands recede. This is useful for understanding what an existing move is doing.</p>
-        <p>Press and hold the same button to <strong>Isolate</strong> its frequency region. Use Isolate to find the area you are considering before making a move, then release it and make the final decision in the full mix.</p>
-        <p>Neither is meant to be left on as part of the sound. They are listening tools.</p>
-
+        <p><strong>Audition</strong> lets you listen to selected bands together. Tap a band’s audition button to add or remove it. Hold the button for <strong>Isolate</strong>, drag vertically to sweep the region and release to finish. Return to the full mix before judging the adjustment.</p>
         <h3>Analyzer</h3>
-        <p>The Analyzer can show <strong>Off</strong>, <strong>Pre</strong>, <strong>Post</strong>, or <strong>Pre+Post</strong>, with optional pink or blue peak hold and adjustable opacity. Pre+Post is the default view. The view is independent of presets, so recalling a preset does not unexpectedly change what you are monitoring.</p>
-        <p>Keep its opacity low enough that the EQ curve stays readable. The spectrum can point to an area worth investigating; it cannot tell you whether a tonal decision is musically right.</p>
+        <p>Pre displays the input and Post the output. In the combined view the fainter fill represents input and Peak Hold follows output. The analyzer averages stereo channels. Opposing signals can cancel in the display. Use the L/R meters to check individual levels.</p>
+        <p>Opacity changes the spectrum fill. Peak Hold cycles through off, pink and blue independently. A trace can disappear below the display floor and return as energy rises. This alone says nothing about added noise. The display clips at the plot edge. The analyzer controls move aside near nodes so you can continue dragging.</p>
 
         <h2 id="level-comparison-utility">Level, Comparison, and Utility</h2>
-
-        <h3>Auto Gain and Output Trim</h3>
-        <p><strong>Auto Gain</strong> compensates for the overall level change created by the current EQ curve without changing the Output Trim value you set. It is designed to make comparisons more honest — not to create a loudness target.</p>
-        <p>Use <strong>Output Trim</strong> (±24 dB) to establish the level feeding the next processor or your final output. The L/R meter is post-Output-Trim and shows peak level; a red indicator marks clipping above 0 dBFS.</p>
-
-        <h3>A/B and Bypass</h3>
-        <p><strong>A/B</strong> holds two complete EQ states. Build a different direction in each slot, then switch between them to decide which one serves the record better.</p>
-        <p><strong>Bypass</strong> passes the input through unmodified: bands, Tilt, Phase processing, and Output Trim are all skipped. Use it often, but match levels first. A better master is not simply a louder one.</p>
-
-        <h3>Polarity</h3>
-        <p>The &Oslash; control inverts output polarity. It is not a tone control and will rarely be needed in normal mastering. Use it only when you are deliberately checking polarity relationships elsewhere in the chain.</p>
+        <ul>
+          <li><strong>Auto Gain</strong> estimates a correction from the EQ curve. Judge the level by ear and use Trim for a separate manual adjustment. The estimate cannot account for everything in the source.</li>
+          <li><strong>Polarity</strong> switches between normal and inverted output. This is independent of the Phase processing mode.</li>
+          <li><strong>Bypass</strong> switches to delay-aligned dry audio while processing continues internally. The host’s own device switch may behave differently.</li>
+          <li><strong>L/R</strong> meters show sample peaks. Red indicates levels above 0 dBFS. Check true peaks separately when delivery requirements call for them.</li>
+        </ul>
 
         <h2 id="presets-undo-reset">Presets, Undo, and Reset</h2>
-        <p>The preset menu contains <strong>Init</strong>, factory presets, and your saved user presets. Use <strong>Save As…</strong> to create your own. Factory presets are protected; your presets can be renamed or deleted from the preset menu.</p>
-        <p>Undo and Redo track normal editing gestures, typed values, resets, and preset recall. The <strong>Reset</strong> control is intentionally double-click only, protecting you from an accidental full reset. It returns band frequency, gain, Q, Tilt, Phase, Quality, Contour, and Output Trim to their defaults, while preserving band Type and Mode.</p>
+        <p>Use the preset name to open Init, factory and user presets. The arrows step through choices. Use <strong>Save As</strong> for your own settings. Right-click a user preset for rename or delete options. Factory presets are protected. User presets live in your account folder under <code>~/Music/Mainline Audio/The Fine Line/Presets/</code>. Preset recall preserves Bypass and the analyzer view.</p>
+        <p>Use A/B to compare two settings. Switching clears Undo history. Use Undo and Redo for edits within the current comparison. Double-click <strong>Reset</strong> to restore band frequencies, gains and Q, Tilt, Phase, Quality, Contour and Trim. One Undo restores the group. Reset leaves filter types, slopes, routing, polarity and analyzer choices in place. Use Init for a fresh preset.</p>
 
         <h2 id="practical-workflows">Practical Workflows</h2>
         <p>These are starting points rather than recipes.</p>
@@ -403,8 +347,8 @@
         <p>Set Auto Gain, create two alternatives in A and B, and compare them at the same perceived level. Return to bypass after a short break. The best setting usually makes the track feel more inevitable without making the EQ itself obvious.</p>
 
         <h2 id="updates-licensing-support">Updates, Licensing, and Support</h2>
-        <p><strong>The Fine Line</strong> is available as AU and VST3 for macOS. The About panel shows the installed version, provides access to this User Guide and the Mainline Audio site, and lets you enable or disable tooltips.</p>
-        <p>For current downloads, release notes, and support, visit <a href="the-fine-line.html">the product page</a> or <a href="mailto:support@mainline-audio.com">support@mainline-audio.com</a>.</p>
+        <p>Click the Mainline logo for appearance, meter style, Show Tooltips and the user guide. Choose Mainline Classic, Graphite &amp; Periwinkle, Carbon &amp; Glacier or Graphite &amp; Champagne. Meter styling leaves calibration unchanged. Pause over a control for about 0.7 seconds to see help. Presets and A/B preserve this preference. Reopening a host session can restore its saved setting.</p>
+        <p>On first use, select <strong>Start 14-Day Demo</strong> or activate with your license. AU and VST3 share the activation on this Mac. Click the license status for options. A licensed installation needs a successful validation within the 14-day offline grace period. If processing unexpectedly passes through unchanged, check the license status and Bypass before adjusting the EQ.</p><p><a href="downloads/TheFineLine_1.1.0_mac.pkg" download>Download The Fine Line 1.1.0 for macOS</a> · Universal AU and VST3</p><p><a href="the-fine-line-release-notes.html">Release notes</a> · <a href="mailto:support@mainline-audio.com">support@mainline-audio.com</a></p>
 
         <h2 id="final-perspective">Final Perspective</h2>
         <p>The purpose of <strong>The Fine Line</strong> is not to make every master sound more processed. It is to make the tonal decision clear, controlled, and easy to verify. Use fewer moves, listen at matched levels, and let the record tell you when you are done.</p>
