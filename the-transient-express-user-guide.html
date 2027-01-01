@@ -1,0 +1,220 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Transient Express User Guide | Mainline Audio</title><meta name="description" content="Transient shaper"><link rel="canonical" href="https://mainline-audio.com/the-transient-express-user-guide.html"><meta property="og:title" content="The Transient Express User Guide"><meta property="og:description" content="Transient shaper"><meta property="og:url" content="https://mainline-audio.com/the-transient-express-user-guide.html"><link rel="stylesheet" href="assets/site.css"><meta property="og:image" content="https://mainline-audio.com/TheTransientExpress_1.0.0.png">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&amp;display=swap"><style>
+    a { color: inherit; }
+    .gradient-text {
+      background: linear-gradient(90deg, #ffffff, #dffcff, #f7eaff, #ece8ff, #ffffff);
+      background-size: 400%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: flow 90s linear infinite;
+    }
+
+    /* ── ARTICLE HEADER ── */
+    .note-header {
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      padding: 40px 28px 56px;
+    }
+    .note-eyebrow {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.3em;
+      text-transform: uppercase; color: rgba(61,124,224,0.85);
+      margin-bottom: 24px;
+    }
+    .note-header h1 {
+      font-size: clamp(1.9rem, 4.6vw, 3.1rem); font-weight: 700;
+      letter-spacing: -0.02em; line-height: 1.12;
+      max-width: 780px; margin-bottom: 22px;
+    }
+    .note-subtitle {
+      font-size: 14px; font-weight: 400; color: var(--text-body);
+      letter-spacing: 0.03em; line-height: 1.8; max-width: 560px;
+      margin-bottom: 18px;
+    }
+    .note-pubdate {
+      font-size: 10px; font-weight: 500; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--text-meta);
+    }
+
+    .divider {
+      width: 1px; height: 56px;
+      background: linear-gradient(to bottom, transparent, rgba(245,245,245,0.07), transparent);
+      margin: 0 auto;
+    }
+
+    /* ── PROSE ── */
+    .prose {
+      width: min(660px, 100%);
+      margin: 0 auto;
+      padding: 64px 28px 8px;
+    }
+    .prose h2 {
+      font-size: 19px; font-weight: 700; letter-spacing: -0.01em;
+      color: #f5f5f5; line-height: 1.3;
+      margin-top: 56px; margin-bottom: 22px;
+      scroll-margin-top: 24px;
+    }
+    .prose > h2:first-child { margin-top: 0; }
+    .prose h3 {
+      font-size: 16px; font-weight: 700; letter-spacing: -0.005em;
+      color: rgba(245,245,245,0.68); line-height: 1.35;
+      margin-top: 36px; margin-bottom: 14px;
+    }
+    .prose h4 {
+      font-size: 13.5px; font-weight: 700; letter-spacing: 0.02em;
+      text-transform: uppercase; color: var(--text-meta);
+      margin-top: 24px; margin-bottom: 10px;
+    }
+    .prose p {
+      font-size: 15px; font-weight: 400; color: var(--text-body);
+      letter-spacing: 0.01em; line-height: 1.85;
+      margin-bottom: 20px;
+    }
+    .prose ul {
+      list-style: none;
+      margin: 0 0 20px;
+      padding-left: 20px;
+      border-left: 2px solid rgba(245,245,245,0.1);
+    }
+    .prose ul li {
+      font-size: 15px; font-weight: 400; color: var(--text-body);
+      letter-spacing: 0.01em; line-height: 1.85;
+      padding: 2px 0;
+    }
+    .prose ol {
+      margin: 0 0 20px;
+      padding-left: 22px;
+    }
+    .prose ol li {
+      font-size: 15px; font-weight: 400; color: var(--text-body);
+      letter-spacing: 0.01em; line-height: 1.85;
+      padding: 4px 0;
+    }
+    .prose ol li strong,
+    .prose p strong { color: rgba(245,245,245,0.72); font-weight: 700; }
+
+    /* ── TABLE OF CONTENTS ── */
+    .guide-toc {
+      border: 1px solid rgba(245,245,245,0.1);
+      border-radius: 8px;
+      padding: 24px 28px;
+      margin: 8px 0 48px;
+    }
+    .guide-toc-label {
+      font-size: 9px; font-weight: 700; letter-spacing: 0.24em;
+      text-transform: uppercase; color: var(--text-meta);
+      margin-bottom: 14px;
+    }
+    .guide-toc ol {
+      list-style: none; padding: 0; margin: 0;
+      columns: 2; column-gap: 28px;
+    }
+    .guide-toc li { margin-bottom: 8px; break-inside: avoid; padding: 0; }
+    .guide-toc a {
+      font-size: 12.5px; color: var(--text-link);
+      text-decoration: none; line-height: 1.6;
+    }
+    .guide-toc a:hover, .guide-toc a:focus-visible { color: var(--text-primary); }
+
+    /* ── TECHNICAL NOTE CALLOUTS ──
+       Deliberately quieter than the main prose: smaller type, more muted
+       colour, left-border accent instead of a heading-weight treatment — a
+       reference aside, not another lesson. */
+    .tech-note {
+      margin: 32px 0 36px;
+      padding: 18px 22px;
+      border-left: 2px solid rgba(61,124,224,0.5);
+      background: rgba(255,255,255,0.02);
+      border-radius: 0 6px 6px 0;
+    }
+    .tech-note-label {
+      font-size: 9px; font-weight: 700; letter-spacing: 0.24em;
+      text-transform: uppercase; color: rgba(61,124,224,0.85);
+      margin-bottom: 10px;
+    }
+    .tech-note h3 {
+      font-size: 14px; font-weight: 700; letter-spacing: -0.005em;
+      color: rgba(245,245,245,0.68); line-height: 1.3;
+      margin: 0 0 12px;
+    }
+    .tech-note p {
+      font-size: 13px; font-weight: 400; color: var(--text-body);
+      letter-spacing: 0.01em; line-height: 1.75;
+      margin-bottom: 12px;
+    }
+    .tech-note p:last-child { margin-bottom: 0; }
+
+    /* ── READING QUIET ZONE ──
+       Shared treatment across the site's long-form article pages: a soft
+       feathered scrim between the snow canvas and the reading column so the
+       article text sits in calmer air without a visible panel or border. */
+    .reading-quiet-zone { position: relative; }
+    .reading-quiet-zone::before {
+      content: "";
+      position: absolute;
+      top: 0; bottom: 0;
+      left: 50%;
+      width: min(920px, 100%);
+      transform: translateX(-50%);
+      z-index: -1;
+      pointer-events: none;
+      background: linear-gradient(to right,
+        rgba(10,10,10,0)    0%,
+        rgba(10,10,10,0.7) 22%,
+        rgba(10,10,10,0.7) 78%,
+        rgba(10,10,10,0)  100%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0, black 90px, black calc(100% - 90px), transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0, black 90px, black calc(100% - 90px), transparent 100%);
+    }
+
+    /* ── CLOSING ── */
+    .note-closing {
+      width: min(660px, 100%);
+      margin: 0 auto;
+      padding: 8px 28px 24px;
+      text-align: center;
+    }
+    .note-closing .divider { margin: 64px auto 40px; }
+    .note-author {
+      font-size: 13px; font-weight: 700; letter-spacing: 0.02em;
+      color: rgba(245,245,245,0.7); margin-bottom: 6px;
+    }
+    .note-author-role {
+      font-size: 11px; font-weight: 400; letter-spacing: 0.04em;
+      color: var(--text-secondary); margin-bottom: 32px;
+    }
+    .note-links {
+      display: flex; gap: 28px; justify-content: center; flex-wrap: wrap;
+      margin-bottom: 56px;
+    }
+    .btn-text {
+      font-size: 10px; font-weight: 500; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--text-link);
+      text-decoration: none; transition: color 0.2s;
+    }
+    .btn-text:hover, .btn-text:focus-visible { color: var(--text-primary); }
+
+    footer { text-align: center; padding: 72px 48px 44px; }
+
+    @media (max-width: 640px) {
+      .note-header { padding: 28px 24px 40px; }
+      .prose { padding: 48px 24px 8px; }
+      .prose h2 { font-size: 17px; margin-top: 44px; }
+      .prose h3 { font-size: 15px; }
+      .prose p, .prose ul li, .prose ol li { font-size: 14px; }
+      .guide-toc { padding: 20px 22px; }
+      .guide-toc ol { columns: 1; }
+      .note-closing { padding: 8px 24px 24px; }
+      .note-links { gap: 20px; }
+      footer { padding: 48px 24px 36px; }
+    }
+      .prose .guide-capture { margin: 28px 0 36px; }
+    .prose .guide-capture img { display: block; width: 100%; height: auto; border-radius: 4px; }
+    .prose .guide-capture figcaption { color: var(--muted, #a4a6aa); font-size: 13px; line-height: 1.5; margin-top: 10px; }
+  </style><link rel="stylesheet" href="assets/footer.css"><link rel="stylesheet" href="assets/product-documentation.css"><style>nav.guide-toc{display:block;height:auto;white-space:normal}nav.guide-toc ol{display:block;padding:0 0 0 20px}nav[data-site-nav]{display:flex;flex-wrap:wrap;gap:10px;height:auto;padding-block:18px}nav[data-site-nav] a{font-size:12px} .prose .guide-toc li{margin:0 0 5px} img{max-width:100%;height:auto}.shot{max-width:840px}.shot img{mask-image:none;-webkit-mask-image:none}.guide-image{margin:32px 0}.guide-image figcaption{font-size:14px;color:#afb0b5;margin-top:10px}.product-documentation{margin-bottom:24px}.note-header h1,.hero h1{overflow-wrap:break-word}.prose a{overflow-wrap:anywhere}.prose li{margin-bottom:10px}.prose img{display:block}.prose h2{scroll-margin-top:30px} .lead{max-width:670px} .button[aria-disabled]{cursor:default} @media(max-width:520px){.hero h1,.note-header h1{font-size:clamp(31px,9vw,46px)}.purchase{flex-wrap:wrap}.features{grid-template-columns:1fr}}</style></head>
+<body data-page="dsp" id="top" class="user-guide"><div class="site"><nav data-site-nav><a class="nav-home" href="dsp.html">Mainline Audio</a><a href="the-transient-express.html">The Transient Express</a></nav><article><header class="note-header"><p class="note-eyebrow">User Guide</p><h1>The Transient Express</h1><p class="note-subtitle">Version 1.0.0 · Transient shaper</p></header><div class="divider"></div><div class="reading-quiet-zone"><div class="prose"><p>Bring the stick forward or let the room ring. Shape the first hit and the decay separately, then match the level by ear.</p><nav class="guide-toc" aria-label="Guide contents"><p class="guide-toc-label">Contents</p><ol><li><a href="#s0">Install on Mac</a></li><li><a href="#s1">First pass on drums</a></li><li><a href="#s2">Three controls</a></li><li><a href="#s3">Edit and recall</a></li><li><a href="#s4">Two more starting points</a></li><li><a href="#s5">Compatibility and help</a></li></ol></nav><h2 id="s0">Install on Mac</h2><p>Freeware. Download directly without an account, payment or activation key.</p><ol><li>Save your work and quit your audio apps. <a href="downloads/TheTransientExpress_1.0.0_mac.pkg" download>Download the Mac installer</a> and run it. Approve the system installation when prompted.</li><li>Reopen your DAW. Choose the AU or VST3 version under Mainline Audio and insert The Transient Express as an audio effect. Use one format per instance.</li></ol><h2 id="s1">First pass on drums</h2><ol><li>Loop a bar with both strong and quiet hits. Start with all three controls at 0 dB.</li><li>Try +2 dB Attack. Listen for the stick against the head. If it feels too hard, move back through zero.</li><li>Try −3 dB Sustain. Listen to the space before the next hit. Ease back if the drum loses its size.</li><li>Lower Output to match perceived loudness and check the peaks. Compare with host bypass in the full mix.</li></ol><h2 id="s2">Three controls</h2><figure class="guide-image"><img src="TheTransientExpress_1.0.0.png" alt="The Transient Express with Attack at +9 dB, Sustain at −6 dB and Output at 0 dB"><figcaption>A pronounced example at +9 dB Attack and −6 dB Sustain. The default is zero throughout.</figcaption></figure><p><strong>Attack</strong> (±12 dB) changes the front of detected hits. Negative values soften the onset. Positive values bring it forward. Small movements around zero make gradual changes.</p><p><strong>Sustain</strong> (±12 dB) shapes energy as it decays. Positive values reveal resonance and room. Negative values shorten the apparent tail. A steady tone may barely respond. Both controls depend on the performance, so a +3 dB setting may produce a smaller change in the peak.</p><p><strong>Output</strong> (−24 to +12 dB) trims the result. Leave headroom for peaks. At neutral settings the signal passes through sample for sample. Stereo detection applies the same gain to both channels.</p><h2 id="s3">Edit and recall</h2><p>Drag or scroll a dial value. Hold Shift for smaller moves, right-click to type a value or double-click to reset. Save your DAW session to recall the settings. Use host bypass to compare.</p><h2 id="s4">Two more starting points</h2><p><strong>Acoustic guitar</strong> · Try −2 dB Attack and leave Sustain at zero. Listen for the pick to sit closer to the strings.</p><p><strong>Bass</strong> · Start with +1 dB Attack and +2 dB Sustain. Check short notes against held ones. If tails run together, lower Sustain first.</p><h2 id="s5">Compatibility and help</h2><p>Universal AU and VST3 for Mac. Mono and stereo. Minimum deployment target of macOS 12.0 Monterey for Apple silicon and Intel. Zero samples of added latency.</p><p>Both formats passed validation on macOS 26.6.2 on Apple silicon and under Rosetta. Named DAW sessions with this release build remain unverified. Monterey, physical Intel Macs and clean-machine installation remain unverified. Check your host’s plug-in requirements.</p><p>If the plug-in is missing, rescan the system AU or VST3 folder and check your host’s format settings. For help, email <a href="mailto:support@mainline-audio.com">Mainline support</a> with your macOS version, Mac model, host version, format and steps to reproduce. Keep license keys private.</p></div></div><nav class="product-documentation"><a href="the-transient-express.html">The Transient Express</a><a href="the-transient-express-user-guide.html">User Guide ↗</a><a href="the-transient-express-release-notes.html">Release Notes ↗</a></nav></article><footer class="mainline-footer" data-mainline-footer data-site-footer>
+  <div class="ml-footer-brand"><a class="ml-footer-name" href="https://mainline-audio.com/index.html">Mainline Audio</a><span class="ml-footer-tagline">Sound by design.</span></div>
+  <div class="ml-footer-nav"><a href="https://mainline-audio.com/mastering.html">Mastering</a><a href="dsp.html">DSP</a><a href="https://mainline-audio.com/music.html">Music</a><a href="https://www.instagram.com/henrystill/" target="_blank" rel="noopener">Instagram</a></div>
+  
+  <div class="ml-footer-utility"><a href="mailto:support@mainline-audio.com">Support</a><a href="https://mainline-audio.com/resources.html">Resources</a><a href="https://mainline-audio.com/notes.html">Technical Notes</a><a href="https://mainline-audio.com/privacy-policy.html">Privacy Policy</a><a href="https://mainline-audio.com/license-agreement.html">License Agreement</a><a href="https://mainline-audio.com/refund-policy.html">Refund Policy</a></div>
+  <div class="ml-footer-bottom">© 2027 Mainline Audio <a href="#top">Back to top ↑</a></div></footer></div><script src="/assets/site-chrome.js?v=20261209-footer"></script></body></html>
