@@ -271,8 +271,8 @@
       <header class="note-header">
         <p class="note-eyebrow">User Guide</p>
         <h1>The Final Word User Guide</h1>
-        <p class="note-subtitle">Version 1.2.1 — algorithms, Character, Level History, true peak, metering, monitoring tools, oversampling, lookahead and practical workflows.</p>
-        <time class="note-pubdate" datetime="2026-12-20">Version 1.2.1 · December 2026</time>
+        <p class="note-subtitle">Version 1.2.2 — algorithms, Character, Level History, true peak, metering, monitoring tools, oversampling, lookahead and practical workflows.</p>
+        <time class="note-pubdate" datetime="2026-12-31">Version 1.2.2 · December 2026</time>
       </header>
 
       <div class="divider"></div>
@@ -299,7 +299,7 @@
           </ol>
         </nav>
 
-        <figure class="guide-capture"><a href="TheFinalWord_Product.webp" target="_blank" rel="noopener"><img src="TheFinalWord_Product.webp" width="2154" height="1088" alt="Licensed Final Word v1.2.0 showing Transient, Clean Character and Champagne gain reduction in Level History" loading="lazy"></a><figcaption>The Final Word v1.2.0 with Transient, Clean Character and Champagne GR. Open the image for full size.</figcaption></figure>
+        <figure class="guide-capture"><a href="TheFinalWord_1.2.2.png" target="_blank" rel="noopener"><img src="TheFinalWord_1.2.2.png" width="1600" height="815" alt="The Final Word 1.2.2 with DC and True Peak enabled above Mono and Reset" loading="lazy"></a><figcaption>DC sits beneath Output. Its indicator lights when correction is enabled.</figcaption></figure>
         <h2 id="quick-start">Quick Start</h2>
         <p>For a clean mastering-limiter starting point:</p>
         <ol>
@@ -319,7 +319,7 @@
         <p>These controls work together, but they do very different things.</p>
 
         <h3>Trim</h3>
-        <p>Drag the numerical and rotary controls to adjust their values. Hold Shift while dragging for finer adjustments. Double-click a supported numerical control to enter a value directly; Return confirms the edit and Escape cancels it.</p>
+        <p>Drag the numerical and rotary controls to adjust their values. For finer adjustments to Ceiling or Stereo Link, hold Shift before you start dragging. Double-click a supported numerical control to enter a value directly; Return confirms the edit and Escape cancels it.</p>
         <p>Trim controls the level entering the limiter.</p>
         <p>Increasing Trim pushes more of the signal into limiting, which generally produces more gain reduction and greater perceived loudness. Reducing Trim backs the signal away from the limiter and allows more of the original dynamics to pass through.</p>
         <p>This makes Trim the primary control for deciding how hard <strong>The Final Word</strong> is working.</p>
@@ -346,7 +346,7 @@
         <p>With True Peak enabled, the limiter also considers the reconstructed waveform between samples.</p>
         <p>The Ceiling is therefore enforced against reconstructed true peaks, not only the individual digital sample values.</p>
         <p>This is the more conservative mode when you specifically need true-peak control.</p>
-        <p>Version 1.2.1 improves DC offset suppression across all five Character modes. When True Peak protection is enabled, the refined processing reduces bias introduced by the final gain-control stage. These improvements operate automatically, preserving the existing Character algorithms, Ceiling controls and processing latency.</p>
+        <p>True Peak and DC work independently. Switching DC leaves your Ceiling and True Peak settings in place.</p>
 
         <h4>True Peak Off</h4>
         <p>With True Peak disabled, the Ceiling is enforced against sample peaks only.</p>
@@ -357,6 +357,10 @@
         <p>True Peak control = what the limiter enforces.</p>
         <p>True Peak meters = what the reconstructed output actually measures.</p>
 
+        <h3>DC Correction</h3>
+        <p>Use <strong>DC</strong> below the Output meters to reduce DC offset. Leave it lit for normal use. Click it to compare the sound without correction. The change takes 50 ms and adds no latency.</p>
+        <p>The switch controls both the low-frequency DC filter and the correction for bias from the final true-peak gain stage. The second stage applies when True Peak is active. Full Bypass skips both stages.</p>
+        <p>DC starts on for new instances and sessions saved before 1.2.2. Your DAW saves the setting separately for each instance. A/B switching leaves it unchanged. Earlier public versions always apply their built-in correction.</p>
         <h3>Reading Trim, Ceiling and True Peak Together</h3>
         <p>Trim → Ceiling → True Peak</p>
         <p>Trim determines how much signal reaches the limiter.</p>
@@ -453,11 +457,11 @@
         <p>If Clean gives you the result you need, there is no reason to move away from it.</p>
 
         <h3>Soft</h3>
-        <p>Soft uses a gentler transition into limiting.</p>
-        <p>It changes the shape of the limiting response rather than adding a separate saturation character.</p>
+        <p>Soft gently rounds stronger peaks after the limiter has controlled them.</p>
+        <p>Use Mix to blend that softer contour with the clean limited signal.</p>
 
         <h3>Warm</h3>
-        <p>Warm adds harmonic saturation and a low-frequency lift that becomes more pronounced as the signal approaches the Ceiling.</p>
+        <p>Warm adds level-dependent saturation that can give the master more weight.</p>
         <p>The effect is level-dependent.</p>
         <p>It can add weight, density, harmonic richness and a fuller low end.</p>
 
@@ -489,8 +493,8 @@
           <h3>Character Processing</h3>
           <p>Character processing takes place after the core limiting stage and is blended with the clean limited signal using Character Mix.</p>
           <p>In Clean mode there is no alternate Character signal to blend, so Character Mix is intentionally disengaged.</p>
-          <p>Soft replaces the harder transition into limiting with a smooth knee that begins above roughly 65% of the Ceiling. Below that point its curve is linear; the nonlinear knee shapes peaks without a separate filtering or saturation stage.</p>
-          <p>Warm uses tube-style, triode-inspired asymmetric saturation. The asymmetry produces predominantly even-order harmonic content, especially the second harmonic, together with a level-dependent low-frequency lift derived from a low band around 220 Hz.</p>
+          <p>Soft begins bending the limited signal above roughly 65% of the Ceiling amplitude. It cannot restore peaks already removed by limiting.</p>
+          <p>Warm follows the magnitude of the shaped signal with a 220 Hz smoothing filter. This envelope controls a broadband contribution that depends on the available headroom.</p>
           <p>Punchy compares fast and slow envelope followers to identify transient activity. As their responses diverge, the processing moves toward a more aggressive saturation curve with additional presence around 3 kHz, while sustained material receives much less emphasis.</p>
           <p>Vintage combines tape-style saturation with progressive high-frequency softening. Its low-pass behavior moves from roughly 16 kHz toward 6 kHz as drive increases, while a DC-biased nonlinear stage introduces additional even-order harmonic content.</p>
         </aside>
@@ -601,7 +605,7 @@
         <h3>Gain Match</h3>
         <p>Louder often sounds better at first.</p>
         <p>Gain Match reduces that comparison bias.</p>
-        <p>It compares the processed output against the original source level and compensates the monitoring level so you can hear the effect of the processing without the loudness increase dominating the comparison.</p>
+        <p>Gain Match estimates the level difference using RMS. Its attenuation can vary with the host buffer size, especially during level changes.</p>
         <p>Gain Match does not bypass the limiter.</p>
         <p>Limiting, Character processing and True Peak processing remain active.</p>
         <p>Useful distinction:</p>
@@ -617,12 +621,12 @@
         </aside>
 
         <h3>Mono</h3>
-        <p>Mono combines the Left and Right channels into a mono signal.</p>
+        <p>Mono sums the left and right channels for auditioning. It stays active when you close and reopen the editor, including during Bypass. If the indicator is lit, click Mono to return to stereo before exporting.</p>
         <p>It is useful for checking translation and revealing cancellation caused by phase differences between Left and Right.</p>
 
         <h3>Delta</h3>
         <p>Delta lets you hear the difference between the processed output and the signal entering the limiter after Trim.</p>
-        <p>It isolates what the processing is changing.</p>
+        <p>The difference includes limiting and Character processing. It excludes the final DC and true-peak correction stages.</p>
         <p>Delta is a diagnostic difference signal. Residuals can also reflect the processing path and alignment; do not assume silence or a perfect null is guaranteed.</p>
         <p>Its purpose is diagnostic:</p>
         <p>“What exactly am I changing?”</p>
@@ -661,10 +665,10 @@
         </aside>
 
         <h3>Lookahead</h3>
-        <p>Lookahead gives <strong>The Final Word</strong> advance knowledge of an incoming transient by delaying the audio slightly while the detector reacts ahead of it.</p>
+        <p>With Peak detection, Lookahead delays the audio so the detector can respond to an approaching peak. With RMS detection, the signal and gain are delayed together.</p>
         <p>Available values:</p>
         <p>0.5 · 1 · 2 · 5 · 10 ms</p>
-        <p>More Lookahead gives the limiter more time to control an incoming transient at the cost of additional latency.</p>
+        <p>Set Lookahead and Oversampling before playback or export. Changing either can briefly interrupt audio as the delay path resets.</p>
         <p>The useful question is not:</p>
         <p>“Which value is highest quality?”</p>
         <p>It is:</p>
@@ -734,10 +738,10 @@
         <p>Updates are not silently installed.</p>
 
         <h3>Installation and compatibility</h3>
-        <p><a href="downloads/TheFinalWord_1.2.1_mac.pkg" download>Download the v1.2.1 macOS installer</a>. It installs Universal AU and VST3 in the standard macOS plug-in directories. Close the DAW before updating, run the signed and notarized installer, then launch the DAW and select the supported format. Logic Pro uses AU; Ableton Live and other compatible hosts can use AU or VST3 as supported. Apple Silicon and Intel architectures are included. AAX and Windows are outside this release.</p>
+        <p><a href="downloads/TheFinalWord_1.2.2_mac.pkg" download>Download the v1.2.2 macOS installer</a>. It installs Universal AU and VST3 in the standard macOS plug-in directories. Close the DAW before updating, run the signed and notarized installer, then launch the DAW and select the supported format. Logic Pro uses AU; Ableton Live and other compatible hosts can use AU or VST3 as supported. Apple Silicon and Intel architectures are included. AAX and Windows are outside this release.</p>
         <p>The production plug-in identifiers and prior parameter contracts are retained. Existing sessions and presets remain compatible, with Classic selected when an older record has no Algorithm value. Save a backup of important sessions before updating.</p>
         <h3>Licensing</h3>
-        <p>The same installer supports the full version and a 14-day evaluation. Existing licensed customers can install v1.2.1 without repurchasing. Keep your current license key. New purchases are processed by Stripe and the Mainline Audio license key is supplied by email. Open the license status control in the plugin to start evaluation, activate or manage the current license. Each licensed product permits one active computer per key; deactivate the current computer before transferring activation to another computer you own or control.</p>
+        <p>The same installer supports the full version and a 14-day evaluation. Existing licensed customers can install v1.2.2 without repurchasing. Keep your current license key. New purchases are processed by Stripe and the Mainline Audio license key is supplied by email. Open the license status control in the plugin to start evaluation, activate or manage the current license. You can activate a Mainline license on up to two computers you own or control. Deactivate a computer to free a slot. Legacy Lemon Squeezy licenses retain their existing terms and activation system.</p>
         <p>See the <a href="license-agreement.html">License Agreement</a> and <a href="refund-policy.html">Refund Policy</a> for current terms.</p>
 
         <h3>Crash Logs</h3>
