@@ -414,10 +414,13 @@
           <li><strong>PLR, PMR, and PSR</strong> — level relationships that help describe the headroom and peak structure around the loudness reading.</li>
           <li><strong>LRA</strong> — how much the program's loudness moves over time.</li>
         </ul>
-        <p>In FILE, integrated loudness, LRA, PLR and PSR come from the whole scan. Momentary and short-term readings follow the cursor when available. PMR is LIVE-only. These are descriptions, not targets imposed by the plug-in. A very compact club master, a film cue, and an acoustic performance may all make different, valid use of loudness range and peak headroom.</p>
+        <p>FILE shows integrated loudness, loudness range (LRA) and peak-to-loudness ratio (PLR) for the scan. PLR is the difference between maximum true peak and integrated loudness. LRA requires qualifying short-term measurements. A missing reading or N/A indicates unavailable or insufficient evidence. A measured zero is valid.</p>
+        <p>A mono source is measured as mono even when heard through both speakers. Two identical channels count as stereo. MATCH accounts for playback layout separately. Rescan older mono results before comparing them or using them for QC. Saved reports retain their original readings.</p>
+        <p>The cursor uses the last completed 100 ms update. Before the first update there is no cursor reading. Momentary requires 400 ms and short-term requires three seconds. A partial final interval holds the last completed reading. FILE omits PMR, PSR and three-second true peak because rolling peaks cannot be paired reliably with the cursor.</p>
+        <p>FILE distributions cover the scan. LIVE distributions cover up to the last ten minutes. The module’s R control clears its LIVE distribution. Resetting LIVE leaves the scan intact. If the LIVE loudness store fills, record the result and reset to start a new measurement.</p>
 
         <h3>Dynamics</h3>
-        <p>The Dynamics module includes Crest Factor, Crest Range, true-peak context, and a long-term distribution view. Use it to understand attack, density, and movement — not as a score that must be maximized.</p>
+        <p>Dynamics shows crest factor, crest range and the distribution of crest factor. In FILE, crest follows the cursor and the range summarizes completed updates. Use Delivery for peak events.</p>
         <p>A lower crest factor can be exactly right for a dense, aggressive record. A wider result can be exactly right for music that depends on transient contrast. Compare like with like, and listen for whether the dynamics support the music.</p>
 
         <h3>Stereo</h3>
@@ -513,11 +516,11 @@
           <li><strong>FILE audition</strong> replaces the returning host signal while the file is playing or crossfading. Selecting FILE alone does not replace it.</li>
           <li><strong>Solo/Band</strong> monitoring — ST, L, R, M, S, or a frequency band — returns that selected listening signal instead of the normal program.</li>
         </ul>
-        <p>These features run after the measurement taps, so they never alter the readings. But they are not merely local monitor buttons in a DAW: if you bounce, print, or record through that insert while FILE audition or Solo/Band is active, you will capture the altered output.</p>
+        <p>Audition runs after the measurement taps. When the host flags a bounce as offline, HOST-followed FILE playback is suppressed. Independent FILE playback and Solo or Band processing can reach the render or a recording made through the insert.</p>
 
         <aside class="caution-note">
           <p class="caution-note-label">Before You Print</p>
-          <p>Use FILE audition and Solo freely for analysis, then clear Solo and return to LIVE before printing a master. <strong>CLEAR SOLO</strong> clears Solo/Band. With file audition stopped and Solo/Band off, the normal DAW path passes the input through unchanged.</p>
+          <p>Stop FILE playback, switch off HOST, use <strong>CLEAR SOLO</strong> to clear Solo and Band, and return to LIVE. Let the fade finish with audio running before printing. With file audition stopped and Solo/Band off, the normal DAW path passes the input through unchanged.</p>
           <p>This matters especially for mono checks. The <strong>MONO FOLD</strong> row in Delivery is a passive measurement and never changes audio. To hear the fold-down, use the <strong>M</strong> Solo chip — but remember that M Solo changes the output a plug-in instance returns to its host while it is active, not only what you hear locally.</p>
         </aside>
 
@@ -586,6 +589,9 @@
         <p>AAC Preview encodes and decodes the selected master at a 256 kbps target. It tries Apple AAC first and can fall back to FFmpeg AAC-LC when FFmpeg is available at a supported installation path. The result identifies the encoder used.</p>
         <p>To run it, select a scanned WAV, AIFF, or FLAC track and click <strong>AAC Check</strong>. Switch between <strong>Original</strong> and <strong>AAC</strong> to audition the difference and review the decoded true-peak result. Run AAC Check before exporting your PDF if you want the completed AAC result, including encoder details and decoded true peak, included in the report.</p>
 
+        <p>Standard QC scans the original PCM. AAC Check is optional and has a separate verdict based on decoded true peak. Above −1 dBTP means REVIEW and above 0 dBTP means ATTENTION. A ceiling exceedance can occur without a decoded over. Check the decoded timeline for each over’s start, peak and duration. The list shows up to 20 of the highest peaks in chronological order and retains the total count and maximum.</p>
+        <p>Completed AAC findings reopen with the saved batch. Rescan if the source or QC policy has changed. Run AAC Check again when the result is archived. The overview totals always describe PCM.</p>
+
         <h3>Delivery Presets</h3>
         <p>All presets use the same core Batch QC measurements and PASS / REVIEW / ATTENTION verdict thresholds. Selecting a destination adds source-format comparisons and guidance; it does not change those core measurements or thresholds.</p>
         <p><strong>General QC</strong> adds no destination-specific comparison. <strong>Apple Digital Masters</strong> checks the source format against Apple guidance. <strong>Spotify</strong> adds format checks and advisory loudness/headroom estimates. <strong>TIDAL / HiRes FLAC</strong> compares the source with published stereo FLAC playback ranges. <strong>YouTube Music / Art Tracks</strong> checks the preferred source container, while <strong>YouTube Video</strong> compares the source sample rate with 48 kHz. <strong>Bandcamp</strong> checks lossless container, stereo, bit depth, and sample rate.</p>
@@ -619,11 +625,12 @@
         <h2 id="delivery-statuses">What Delivery Statuses Mean</h2>
         <p>PASS means the measured condition cleared the built-in policy. REVIEW requests closer inspection; ATTENTION identifies a higher-severity measured condition. CONTEXT provides supporting information rather than a direct verdict; N/A and INCOMPLETE distinguish unavailable or unfinished checks. A result is not a judgment of artistic quality or a guarantee of platform acceptance.</p>
         <table><thead><tr><th>Check</th><th>Built-in file policy and interpretation</th></tr></thead><tbody>
-        <tr><td>True peak</td><td>REVIEW above −1.00 dBTP; ATTENTION above 0.00 dBTP. Inspect headroom and the destination's requirements.</td></tr>
+        <tr><td>True peak</td><td>REVIEW above −1.00 dBTP; ATTENTION above 0.00 dBTP. During the first 10 ms a PCM peak above zero receives REVIEW. Close readings use extra precision. Verdicts use the unrounded measurement.</td></tr>
         <tr><td>Near full scale</td><td>Counts frames with a sample at or above 0.999 full scale in magnitude. Any such frame raises REVIEW unless another check is more severe.</td></tr>
         <tr><td>Inter-sample overs</td><td>Retained reconstructed over events provide context; the count is informational in the batch report and the true-peak check supplies its own verdict.</td></tr>
-        <tr><td>Mono fold</td><td>Sustained excess loss of 1 dB for 100 ms qualifies for REVIEW; 5 dB for 150 ms qualifies for ATTENTION. Both require uninterrupted qualifying hop time.</td></tr>
-        <tr><td>Sustained DC</td><td>REVIEW at −60 dBFS; ATTENTION at −40 dBFS, using the larger channel magnitude after sustaining the condition for 2 seconds. Inspect the affected passage in context.</td></tr>
+        <tr><td>Mono fold</td><td>Sustained excess loss of 1 dB for 100 ms qualifies for REVIEW; 5 dB for 150 ms qualifies for ATTENTION. Run time spans the first and last consecutive qualifying window starts. The 50 ms windows normally advance by 10 ms. Separate regions can overlap in coverage after an interruption. For example, ten consecutive windows cover 140 ms but measure a 90 ms run.</td></tr>
+        <tr><td>Program DC Mean</td><td>Each channel’s signed average over the full file, including silence. Positive and negative offsets can cancel. The sustained check determines DC severity.</td></tr>
+        <tr><td>Sustained DC</td><td>Delivery checks the worst qualified filtered magnitude per channel. A REVIEW can occur without a retained DC event. Event timing starts at ATTENTION qualification and can follow the physical onset. Allow about two seconds of filter history followed by about two seconds of consistent filtered sign, nearly four seconds from a fresh start. The product thresholds are REVIEW at −60 dBFS and ATTENTION at −40 dBFS. N/A gives no DC clearance. Stereo shows the current smoothed estimate in LIVE and the endpoint in FILE. Reference shows the signed program mean per channel.</td></tr>
         <tr><td>Suspected digital gaps</td><td>Batch QC reports abrupt digital-zero runs of 10–250 ms as candidates. A candidate raises an otherwise passing file to REVIEW. Audition before deciding whether it is a defect.</td></tr>
         </tbody></table>
         <p>The overall verdict follows the most severe applicable check. Missing authoritative true-peak coverage or invalid mono-fold evidence makes it INCOMPLETE. The worst local mono-fold loss and sustained verdict are distinct. A short local REVIEW or ATTENTION finding can be retained even when the overall track passes, or when the sustained verdict is less severe. Inspect duration and listen to the mono fold rather than treating the highest local value as the whole-file outcome. Destination presets add guidance without changing the core thresholds.</p>
@@ -635,7 +642,7 @@
 
         <h2 id="licensing-and-activation">Licensing and Activation</h2>
         <p>Purchase The Last Look through Mainline Audio’s secure Stripe checkout. Your license key is delivered by email after purchase. Enter that key in The Last Look to activate the full version.</p>
-        <p>Each license key permits <strong>one active computer at a time</strong>. To move The Last Look to another computer, click the <strong>License status</strong> control, choose <strong>Deactivate License</strong>, and confirm. Then use the <strong>same license key</strong> to activate The Last Look on the new computer. You do not need to purchase a second license just to change computers.</p>
+        <p>Each Mainline license key allows <strong>up to two active computers</strong> that you own or control. If both slots are in use, open <strong>License status</strong> on one computer, choose <strong>Deactivate License</strong> and confirm. Activate the new computer with the same key.</p>
         <p>If you need assistance with activation or moving your license, contact <a href="mailto:support@mainline-audio.com">support@mainline-audio.com</a>.</p>
 
         <h2 id="formats-demo-and-support">Formats, Demo, and Support</h2>
