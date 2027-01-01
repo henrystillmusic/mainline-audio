@@ -9,13 +9,13 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/MAINLINE-AUDIO-SITE/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/MAINLINE-AUDIO-SITE/favicon-16x16.png">
 
-  <meta name="description" content="The official guide to The Main Squeeze mastering compressor — Threshold, Ratio, Attack, Release, Makeup, Mix, Contour's Transparent/Cohesive/Deep modes, the Sidechain HPF, A/B, Bypass, and practical workflows." />
+  <meta name="description" content="Learn how to use The Main Squeeze, from fixed and adaptive release to parallel compression. Includes signal flow, Contour timing and five musical examples." />
   <link rel="canonical" href="https://mainline-audio.com/the-main-squeeze-user-guide.html" />
 
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://mainline-audio.com/the-main-squeeze-user-guide.html" />
   <meta property="og:title" content="The Main Squeeze User Guide | Mainline Audio" />
-  <meta property="og:description" content="The official guide to The Main Squeeze mastering compressor — Threshold, Ratio, Attack, Release, Makeup, Mix, Contour's Transparent/Cohesive/Deep modes, the Sidechain HPF, A/B, Bypass, and practical workflows." />
+  <meta property="og:description" content="Learn how to use The Main Squeeze, from fixed and adaptive release to parallel compression. Includes signal flow, Contour timing and five musical examples." />
   <meta property="og:image" content="https://mainline-audio.com/TheMainSqueeze_LaunchPic.png" />
   <meta property="article:published_time" content="2026-10-13" />
   <meta property="article:author" content="Henry Still" />
@@ -23,7 +23,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content="https://mainline-audio.com/the-main-squeeze-user-guide.html" />
   <meta name="twitter:title" content="The Main Squeeze User Guide | Mainline Audio" />
-  <meta name="twitter:description" content="The official guide to The Main Squeeze mastering compressor — Threshold, Ratio, Attack, Release, Makeup, Mix, Contour's Transparent/Cohesive/Deep modes, the Sidechain HPF, A/B, Bypass, and practical workflows." />
+  <meta name="twitter:description" content="Learn how to use The Main Squeeze, from fixed and adaptive release to parallel compression. Includes signal flow, Contour timing and five musical examples." />
   <meta name="twitter:image" content="https://mainline-audio.com/TheMainSqueeze_LaunchPic.png" />
 
   <script type="application/ld+json">
@@ -32,7 +32,7 @@
     "@type": "TechArticle",
     "@id": "https://mainline-audio.com/the-main-squeeze-user-guide.html#article",
     "headline": "The Main Squeeze User Guide",
-    "description": "The official guide to The Main Squeeze mastering compressor — Threshold, Ratio, Attack, Release, Makeup, Mix, Contour's Transparent/Cohesive/Deep modes, the Sidechain HPF, A/B, Bypass, and practical workflows.",
+    "description": "Learn how to use The Main Squeeze, from fixed and adaptive release to parallel compression. Includes signal flow, Contour timing and five musical examples.",
     "datePublished": "2026-10-13",
     "dateModified": "2026-10-13",
     "author": { "@id": "https://mainline-audio.com/#person" },
@@ -254,6 +254,18 @@
       .note-links { gap: 20px; }
       footer { padding: 48px 24px 36px; }
     }
+    .msq-flow { margin: 20px 0 32px; }
+    .msq-flow figcaption, .msq-timing caption { color: #ccc; text-align: left; font-size: 14px; line-height: 1.6; padding-bottom: 12px; }
+    .msq-paths { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(220px,100%),1fr)); gap: 12px; }
+    .msq-paths > div { padding: 18px; background: rgba(255,255,255,.035); border-radius: 6px; text-align: center; color: #eee; font-size: 14px; }
+    .msq-paths ol { padding: 0; margin: 12px 0 0; list-style: none; }
+    .msq-paths ol li { margin: 0; color: #ccc; font-size: 14px; line-height: 1.5; }
+    .msq-paths li + li::before { content: "↓"; display: block; color: #93b9e9; margin: 6px 0; }
+    .msq-scroll { overflow-x: auto; margin: 24px 0; }
+    .msq-timing { border-collapse: collapse; width: 100%; text-align: left; color: #ccc; font-size: 14px; line-height: 1.45; }
+    .msq-timing th, .msq-timing td { padding: 10px 8px; border-bottom: 1px solid rgba(255,255,255,.15); }
+    .msq-timing th { color: #eee; }
+    .msq-timing td { white-space: nowrap; }
   </style>
 <link rel="stylesheet" href="/assets/footer.css?v=20261218-guide">
 </head>
@@ -268,7 +280,7 @@
       <header class="note-header">
         <p class="note-eyebrow">User Guide</p>
         <h1>The Main Squeeze User Guide</h1>
-        <p class="note-subtitle">Threshold, Ratio, Attack, Release, Makeup, Mix, Contour's Transparent, Cohesive and Deep modes, the Sidechain HPF, A/B, Bypass, and practical workflows.</p>
+        <p class="note-subtitle">Sophistication in Simplicity</p>
         <time class="note-pubdate" datetime="2026-10-13">October 2026</time>
       </header>
 
@@ -276,9 +288,8 @@
 
       <div class="reading-quiet-zone">
       <div class="prose">
-        <p><strong>The Main Squeeze</strong> is a mastering bus compressor built to make a mix feel less like separate tracks and more like music. It is about cohesion: controlling dynamics while preserving the scale, impact, and emotional movement of the record.</p>
-        <p>It is not an emulation of another compressor, and it is not designed as an all-purpose processor with endless topologies. Its controls are deliberately focused: decide how much compression is needed, how the compressor should recover, and how much of that movement belongs in the finished master.</p>
-        <p>Use it on the full mix bus when you want the record to move together. In a mastering chain, it can sit before or after EQ depending on whether you want tonal shaping to influence its response. That is a workflow choice, not a fixed rule.</p>
+        <p><strong>The Main Squeeze</strong> is a zero-latency compressor for mastering, mixing and production. Start with a simple question. How much of the last note should you still feel when the next one arrives?</p>
+        <p>Set the pace with Release. Choose Transparent for fixed timing, or let Cohesive and Deep adapt to the music. The same controls work on a single bass line and a full stereo master.</p>
 
         <nav class="guide-toc" aria-label="Guide contents">
           <p class="guide-toc-label">Contents</p>
@@ -309,39 +320,65 @@
         <h2 id="core-controls">The Core Controls</h2>
 
         <h3>Threshold and Ratio</h3>
-        <p><strong>Threshold</strong> sets the level where soft-knee gain reduction begins. Lower it for more compression; raise it for less.</p>
+        <p><strong>Threshold</strong> marks the centre of a 6 dB soft knee. Compression begins gradually 3 dB below it and reaches the full ratio 3 dB above it.</p>
         <p><strong>Ratio</strong> determines how firmly compression is applied once the signal crosses Threshold. Lower ratios can provide subtle control. Higher ratios make the compressor hold the material more decisively.</p>
         <p>Use these together. Do not choose a ratio by category or habit — listen for the amount of movement that keeps the mix connected without making it smaller.</p>
 
         <h3>Attack and Release</h3>
         <p><strong>Attack</strong> controls how quickly the compressor responds. A faster setting catches more of the transient; a slower setting lets more of the initial impact through.</p>
-        <p><strong>Release</strong> controls how quickly gain returns after compression. It is the foundation for how the record breathes — and the control that Contour reshapes.</p>
-        <p>The available ranges are:</p>
+        <p><strong>Release</strong> sets the nominal time constant of the detector as the signal falls. The time it takes the needle to return to zero also depends on the music and your compression settings.</p>
+        <p>Control ranges</p>
         <ul>
           <li>Threshold: −48 to 0 dB</li>
           <li>Ratio: 1.0:1 to 20.0:1</li>
           <li>Attack: 0.1 to 300 ms</li>
           <li>Release: 10 to 1,000 ms</li>
         </ul>
-        <p>Start by matching the release to the musical movement. If the compressor recovers too quickly, the record can become restless or brittle; too slowly, and it can stay held down after the moment has passed.</p>
+        <p>Listen to the space between beats. If the level surges back too soon, lengthen Release. If the next beat feels held down, shorten it.</p>
 
         <h2 id="contour">Contour</h2>
-        <p><strong>Contour</strong> is the central character control in <strong>The Main Squeeze</strong>. It does not add saturation, analogue colour, or a different compression curve. Threshold, Ratio, Attack, Makeup, and Mix behave consistently across all three choices. Contour changes the way the compressor recovers.</p>
+        <p>Loop a phrase that starts quietly and builds. Leave the knobs where they are and switch Contour. Listen to the first quiet note after the loudest passage. Each button changes the release calculation while preserving your settings.</p>
 
         <h3>Transparent</h3>
-        <p><strong>Transparent</strong> uses the Release time exactly as you set it. Choose it when you want a familiar, direct mastering compressor response: predictable timing, clean control, and no additional program dependence.</p>
-
+        <p>The release coefficient stays fixed at the value set by the Release knob. Choose this for predictable timing when you want to hear exactly how a small adjustment affects the groove.</p>
         <h3>Cohesive</h3>
-        <p><strong>Cohesive</strong> makes recovery more responsive to the program. Sustained passages make the compressor hold a little longer and release more gradually, helping the mix move as one connected system rather than recovering independently from every hit.</p>
-        <p>An isolated transient still recovers close to the Release time you chose. The effect becomes more apparent when the material has sustained density or repeated energy.</p>
-
+        <p>A second envelope remembers recent signal levels. An isolated hit after silence can recover close to the nominal setting. Repeated hits can build enough memory to slow recovery, keeping the space between them more even.</p>
         <h3>Deep</h3>
-        <p><strong>Deep</strong> takes the Cohesive idea further. It engages sooner, holds longer, and creates more persistent long-term movement. Use it when you want density and connection without turning the compressor into a different kind of effect.</p>
-        <p>Think of Deep as more of the same contour — not a separate sonic personality. If it starts to make the record feel smaller, less is usually the better choice.</p>
+        <p>Memory builds faster, lasts longer and can slow recovery further. A sustained passage can influence the first few notes of a quieter section. Listen for how clearly those notes still speak.</p>
 
+        <h3 id="signal-flow">Signal flow</h3>
+        <figure class="msq-flow">
+          <figcaption>Two paths share the same input. The detector controls the gain applied to the audio.</figcaption>
+          <div class="msq-paths">
+            <div><strong>Detector path</strong>
+              <ol role="list"><li>Input copy through optional sidechain HPF</li><li>Higher absolute level of the two channels, converted to dB</li><li>Main envelope with release shaped by memory in Cohesive and Deep</li><li>Soft knee and ratio determine linked gain reduction</li></ol>
+            </div>
+            <div><strong>Audio path</strong>
+              <ol role="list"><li>Input splits into dry and wet paths</li><li>Wet path receives the same gain reduction on both channels</li><li>Makeup adjusts the wet level</li><li>Mix blends wet and dry signals for output</li></ol>
+            </div>
+          </div>
+        </figure>
+
+        <h3 id="release-timing">How adaptive release works</h3>
+        <p>Both envelopes follow the same detector signal. The main envelope uses your Attack setting in every Contour. The slower memory envelope keeps running even in Transparent, so switching modes retains recent history. Only Cohesive and Deep use that history to extend release.</p>
+        <div class="msq-scroll" role="region" aria-label="Contour timing comparison" tabindex="0">
+          <table class="msq-timing">
+            <caption>Release and memory settings</caption>
+            <thead><tr><th scope="col">Characteristic</th><th scope="col">Transparent</th><th scope="col">Cohesive</th><th scope="col">Deep</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Release architecture</th><td>Fixed</td><td>Adaptive</td><td>Adaptive</td></tr>
+              <tr><th scope="row">Memory attack</th><td>N/A</td><td>50 ms</td><td>30 ms</td></tr>
+              <tr><th scope="row">Memory release</th><td>N/A</td><td>1,500 ms</td><td>4,500 ms</td></tr>
+              <tr><th scope="row">Memory engagement range</th><td>N/A</td><td>12 dB</td><td>8 dB</td></tr>
+              <tr><th scope="row">Maximum release extension</th><td>1×</td><td>3×</td><td>5×</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>At or below Threshold, the memory envelope contributes no extension. Above Threshold, its influence increases until it reaches full strength at 12 dB over Threshold in Cohesive or 8 dB in Deep. Lowering Threshold can therefore increase both compression and the influence of memory.</p>
         <aside class="tech-note">
-          <p class="tech-note-label">Technical Note</p>
-          <p>Contour changes are smoothed, so moving between modes does not create an abrupt jump or reset the compressor's sense of the program. Cohesive and Deep can extend recovery substantially beyond the nominal Release setting when sustained material calls for it.</p>
+          <p class="tech-note-label">Reading the timing values</p>
+          <p>At each sample, the detector interpolates between the nominal and fully extended release filter coefficients. The interpolation is linear in coefficient space. The equivalent time in milliseconds changes nonlinearly.</p>
+          <p>With Release at 100 ms, the theoretical time constants range from 100 to 300 ms in Cohesive and from 100 to 500 ms in Deep. These are calculated limits. Actual recovery depends on the changing signal, and the values do not represent measured recovery curves.</p>
         </aside>
 
         <h2 id="level-and-parallel-compression">Level and Parallel Compression</h2>
@@ -355,7 +392,7 @@
         <p>Use Mix as a musical control, not a rescue button. If the compressed sound only works when it is mostly hidden, reconsider Threshold, Ratio, Attack, Release, or Contour first.</p>
 
         <h2 id="gain-reduction">Gain Reduction</h2>
-        <p>The gain-reduction meter shows how much the stereo-linked compressor is currently working, from 0 to 24 dB. The needle rests at 0 and moves right as reduction increases.</p>
+        <p>The 0–24 dB needle follows the maximum gain reduction in each audio block with a smoothed display. It shows compression on the wet path before Makeup and Mix, so the needle can move even when Mix is fully dry.</p>
         <p>It is there to provide context, not a target. A small amount of gain reduction can be transformative; more can be right when the music calls for it. Listen for the relationship between impact, density, and motion rather than chasing a number.</p>
 
         <aside class="tech-note">
@@ -383,17 +420,16 @@
 
         <h2 id="practical-workflows">Practical Workflows</h2>
 
-        <h3>Transparent control</h3>
-        <p>Choose Transparent when you need clear, predictable dynamics control. Start with a moderate ratio, let Attack preserve enough transient shape, and tune Release to the rhythm of the track.</p>
-
-        <h3>Cohesive glue</h3>
-        <p>Choose Cohesive when the mix feels like it needs to settle into a shared movement. Let the program-dependent release do the subtle work; avoid forcing it with excessive Threshold or Makeup.</p>
-
-        <h3>Deeper movement</h3>
-        <p>Choose Deep when a denser or more sustained connection is part of the aesthetic. It can be powerful on material that benefits from a stronger long-term hold, but small changes go a long way.</p>
-
-        <h3>Keep the low end from steering everything</h3>
-        <p>Engage the Sidechain HPF when sub or kick energy is dominating the detector. Raise the frequency only as far as necessary. The aim is not to remove bass from the record — it is to stop low-frequency peaks from making the compressor overreact.</p>
+        <h3>Mastering · Preserve the downbeat</h3>
+        <p>Start in Transparent with a low ratio. Lower Threshold until the loudest section just moves the needle. Slow Attack until the leading edge of the downbeat returns. Match loudness with Makeup and compare the transition into the chorus in Bypass.</p>
+        <h3>Mix bus · Connect a chorus</h3>
+        <p>Set Release in Transparent so the mix lifts between snare hits. Switch to Cohesive and listen to the vocal against the drums. If the kick pulls the whole mix down, raise the Sidechain HPF gradually.</p>
+        <h3>Drums · Keep the crack of the snare</h3>
+        <p>At 100% Mix, use a faster Attack to bring the body of the kit forward relative to the initial hit. Reduce Mix until the dry transients cut through again. Check the cymbal tails for unwanted swells.</p>
+        <h3>Bass · Separate repeated notes</h3>
+        <p>Loop a long bass note followed by a short one. In Transparent, shorten Release until the second note speaks clearly. If the gaps start to sound uneven, compare Cohesive at the same setting.</p>
+        <h3>Sustained material · Follow a long phrase</h3>
+        <p>Try Deep on strings or a synth pad that swells into a quiet chord. Listen through the chord change. If the quieter chord loses its entrance, shorten Release or move back to Cohesive.</p>
 
         <h3>Final decision</h3>
         <p>Build two candidates in A and B, level-match them with Makeup and Mix, then step away briefly. When you return, the right setting should make the record feel more connected without announcing the compressor.</p>
@@ -403,7 +439,7 @@
         <p>For current downloads, release notes, and support, visit <a href="the-main-squeeze.html">the product page</a> or <a href="mailto:support@mainline-audio.com">support@mainline-audio.com</a>.</p>
 
         <h2 id="final-perspective">Final Perspective</h2>
-        <p>The goal of <strong>The Main Squeeze</strong> is not compression for its own sake. It is the moment when a record starts to feel like one piece of music. Keep the decisions deliberate, compare at matched levels, and stop when the connection is felt more than heard.</p>
+        <p>Return to the full arrangement. Listen through a quiet passage, a build and the first beat after it. Keep the setting that preserves the musical contrast you care about.</p>
       </div>
 
       <footer class="note-closing">

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Main Squeeze — Feed-Forward Mastering Compressor | Mainline Audio</title>
-<meta name="description" content="A feed-forward mastering compressor with three Contour release modes, a detector-only sidechain high-pass, and a focused control set. VST3 &amp; AU for macOS.">
+<meta name="description" content="Sophistication in Simplicity. Zero-latency compression for mastering, mixing and production with fixed or memory-dependent adaptive release. AU and VST3 for macOS.">
 <link rel="canonical" href="https://mainline-audio.com/the-main-squeeze.html">
 <script type="application/ld+json">
 {
@@ -13,7 +13,7 @@
   "@id": "https://mainline-audio.com/the-main-squeeze.html#software",
   "name": "The Main Squeeze",
   "url": "https://mainline-audio.com/the-main-squeeze.html",
-  "description": "A feed-forward mastering compressor with three Contour release modes, a detector-only sidechain high-pass, and a focused control set. VST3 & AU for macOS.",
+  "description": "Sophistication in Simplicity. Zero-latency compression for mastering, mixing and production with fixed or memory-dependent adaptive release. AU and VST3 for macOS.",
   "applicationCategory": "MultimediaApplication",
   "operatingSystem": "macOS",
   "softwareVersion": "1.0.2",
@@ -35,12 +35,12 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://mainline-audio.com/the-main-squeeze.html" />
 <meta property="og:title" content="The Main Squeeze — Feed-Forward Mastering Compressor | Mainline Audio" />
-<meta property="og:description" content="A feed-forward mastering compressor with three Contour release modes, a detector-only sidechain high-pass, and a focused control set. VST3 &amp; AU for macOS." />
+<meta property="og:description" content="Sophistication in Simplicity. Zero-latency compression for mastering, mixing and production with fixed or memory-dependent adaptive release. AU and VST3 for macOS." />
 <meta property="og:image" content="https://mainline-audio.com/TheMainSqueeze_LaunchPic.png" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:url" content="https://mainline-audio.com/the-main-squeeze.html" />
 <meta name="twitter:title" content="The Main Squeeze — Feed-Forward Mastering Compressor | Mainline Audio" />
-<meta name="twitter:description" content="A feed-forward mastering compressor with three Contour release modes, a detector-only sidechain high-pass, and a focused control set. VST3 &amp; AU for macOS." />
+<meta name="twitter:description" content="Sophistication in Simplicity. Zero-latency compression for mastering, mixing and production with fixed or memory-dependent adaptive release. AU and VST3 for macOS." />
 <meta name="twitter:image" content="https://mainline-audio.com/TheMainSqueeze_LaunchPic.png" />
 <link rel="icon" href="/MAINLINE-AUDIO-SITE/favicon.ico">
 <link rel="apple-touch-icon" href="/MAINLINE-AUDIO-SITE/apple-touch-icon.png">
@@ -77,7 +77,7 @@ h1.gradient-headline { margin-bottom: 0.26em; }
 .tfl-label { font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--tfl-accent); font-weight: 700; margin-bottom: 12px; }
 .tfl-heading { font-size: clamp(24px, 3.5vw, 36px); font-weight: 700; letter-spacing: -0.02em; color: var(--tfl-text); margin-bottom: 10px; line-height: 1.15; }
 .tfl-sub { font-size: 15px; color: var(--tfl-muted); line-height: 1.7; max-width: 600px; margin-bottom: 36px; }
-.tfl-mode-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--tfl-border); border: 1px solid var(--tfl-border); border-radius: 8px; overflow: hidden; }
+.tfl-mode-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--tfl-border); border: 1px solid var(--tfl-border); border-radius: 8px; overflow: hidden; }
 @media (max-width: 680px) { .tfl-mode-grid { grid-template-columns: 1fr; } }
 .tfl-mode-card { background: var(--tfl-surface); padding: 22px 18px; transition: background 0.15s; }
 .tfl-mode-card:hover { background: var(--tfl-surface2); }
@@ -154,9 +154,9 @@ h1.gradient-headline { margin-bottom: 0.26em; }
   <section class="hero">
     <p class="hero-eyebrow">Mainline Audio</p>
     <h1 class="gradient-headline">The Main Squeeze</h1>
-    <p class="hero-kicker">Feed-Forward Mastering Compressor</p>
+    <p class="hero-kicker">Sophistication in Simplicity</p>
     <p class="hero-sub">
-      A focused mastering compressor built around one idea: give the engineer real control over recovery. Threshold, Ratio, Attack, Release, Makeup and Mix, a detector-only sidechain high-pass, and three Contour modes that change how the compressor lets go. The Main Squeeze isn&rsquo;t another bus-compressor emulation &mdash; it&rsquo;s built in the space between control and connection, so a mix stops sounding like separate tracks and starts sounding like one record.
+      Transparent, zero-latency compression for mastering, mixing and production. Behind the simple controls, a dual-envelope detector lets you choose fixed timing or adaptive release shaped by the last few notes.
     </p>
     <div class="price-block" id="hero-price">
       <p class="price-label holiday-price">Holiday pricing</p>
@@ -182,23 +182,23 @@ h1.gradient-headline { margin-bottom: 0.26em; }
   <section class="process" id="features">
     <div class="process-item">
       <div class="process-num">01</div>
-      <div class="process-head">Feed-Forward Architecture</div>
-      <p class="process-body">A feed-forward compressor with a stereo-linked peak detector and a soft knee, so gain reduction begins gradually rather than switching on at a hard threshold.</p>
+      <div class="process-head">Stereo precision</div>
+      <p class="process-body">A feed-forward peak detector follows the louder channel and applies the same gain to both sides. A 6&nbsp;dB soft knee eases the mix into compression.</p>
     </div>
     <div class="process-item">
       <div class="process-num">02</div>
-      <div class="process-head">Contour</div>
-      <p class="process-body">Three modes &mdash; Transparent, Cohesive and Deep &mdash; that reshape release only. Attack, the compression curve, and the soft knee remain identical in all three, so switching Contour changes how the compressor recovers, not how much it compresses.</p>
+      <div class="process-head">Dual-envelope detection</div>
+      <p class="process-body">One envelope follows the signal. A second remembers recent levels. In Cohesive and Deep, that memory adjusts the release sample by sample.</p>
     </div>
     <div class="process-item">
       <div class="process-num">03</div>
-      <div class="process-head">Internal Sidechain HPF</div>
-      <p class="process-body">A high-pass filter on the compressor&rsquo;s detector signal, reducing low-frequency triggering without filtering the program audio.</p>
+      <div class="process-head">Low-end control</div>
+      <p class="process-body">Let the kick carry its weight. The sidechain high-pass filter reduces its influence on compression while leaving the audio path unfiltered.</p>
     </div>
     <div class="process-item">
       <div class="process-num">04</div>
-      <div class="process-head">Built for Working</div>
-      <p class="process-body">An analog-inspired gain reduction meter that lets you feel the compressor working, not just read it. Alongside it: a factory preset bank, A/B comparison between two full parameter snapshots, and undo/redo across every control &mdash; so nothing you try is ever risky.</p>
+      <div class="process-head">Parallel compression</div>
+      <p class="process-body">Bring up the body of a drum take, then blend the original attack back in with Mix. The signal path adds no saturation.</p>
     </div>
   </section>
 
@@ -209,25 +209,25 @@ h1.gradient-headline { margin-bottom: 0.26em; }
   <div class="tfl-section" id="contour">
     <div class="tfl-label">Contour</div>
     <h2 class="tfl-heading">Three ways to let go.</h2>
-    <p class="tfl-sub">Transparent follows the Release setting directly. Cohesive and Deep add a slower memory envelope that responds to recent program activity, letting recovery stretch when sustained energy builds. An isolated peak returns close to the chosen Release setting, while the same peak inside a dense passage relaxes more slowly. Cohesive keeps that movement subtle; Deep extends it further.</p>
-    <div class="tfl-mode-grid" style="grid-template-columns: repeat(3, 1fr);">
+    <p class="tfl-sub">Contour changes the way the detector recovers between notes. Switch modes with your settings intact. Attack, ratio and the shape of the knee stay the same.</p>
+    <div class="tfl-mode-grid">
       <div class="tfl-mode-card is-transparent">
         <span class="tfl-pip"></span>
         <div class="tfl-mode-name">Transparent</div>
-        <div class="tfl-mode-desc">Your Release setting, unmodified. The neutral core &mdash; no added program dependence.</div>
+        <div class="tfl-mode-desc">Fixed release follows the time you set. Use it for precise, predictable control over the space between hits.</div>
       </div>
       <div class="tfl-mode-card is-cohesive">
         <span class="tfl-pip"></span>
         <div class="tfl-mode-name">Cohesive</div>
-        <div class="tfl-mode-desc">Moderate program dependence. Successive events influence one another, and the mix moves more as one system.</div>
+        <div class="tfl-mode-desc">Program-dependent release responds to recent musical activity. Repeated phrases ease into one another, helping the mix move together.</div>
       </div>
       <div class="tfl-mode-card is-deep">
         <span class="tfl-pip"></span>
         <div class="tfl-mode-name">Deep</div>
-        <div class="tfl-mode-desc">The same mechanism reaching further: memory persists longer and engages with less headroom, for denser, longer-term movement.</div>
+        <div class="tfl-mode-desc">Longer memory and stronger adaptation let a sustained chorus shape how gently the compressor lets go as the arrangement thins.</div>
       </div>
     </div>
-    <p class="tfl-note">Contour reshapes release only. It adds no saturation, harmonic coloring or analog modeling.</p>
+    <p class="tfl-note"><a style="color: inherit; text-decoration: underline" href="the-main-squeeze-user-guide.html#contour">Explore the release architecture in the user guide &rarr;</a></p>
   </div>
 
   <div class="divider"></div>
@@ -235,24 +235,24 @@ h1.gradient-headline { margin-bottom: 0.26em; }
   <!-- CONTROLS -->
   <div class="tfl-section" id="controls">
     <div class="tfl-label">Controls</div>
-    <h2 class="tfl-heading">Everything you need. Nothing you don't.</h2>
-    <p class="tfl-sub">A deliberately small control set, each one broad enough for a confident mastering move.</p>
+    <h2 class="tfl-heading">Set the movement by ear.</h2>
+    <p class="tfl-sub">Watch the gain-reduction needle between beats. Use A/B to compare two settings at matched loudness.</p>
     <div class="tfl-card-grid">
       <div class="tfl-card">
         <div class="tfl-card-name">Threshold &amp; Ratio</div>
-        <div class="tfl-card-desc">Where compression begins and how strongly it acts, through a 6&nbsp;dB soft knee that eases gain reduction in rather than switching it on.</div>
+        <div class="tfl-card-desc">Set where the mix begins to compress and how firmly the compressor holds louder passages.</div>
       </div>
       <div class="tfl-card">
         <div class="tfl-card-name">Attack &amp; Release</div>
-        <div class="tfl-card-desc">Manual timing across a wide range &mdash; from transient-preserving to fast clamping &mdash; with Contour shaping recovery on top.</div>
+        <div class="tfl-card-desc">Let the front of a note through with a slower Attack. Set the pace of recovery with Release.</div>
       </div>
       <div class="tfl-card">
         <div class="tfl-card-name">Makeup &amp; Mix</div>
-        <div class="tfl-card-desc">Level compensation on the compressed signal, then a parallel blend against the dry input for as much or as little of the effect as you want.</div>
+        <div class="tfl-card-desc">Adjust the compressed level with Makeup, then balance it against the dry signal with Mix.</div>
       </div>
       <div class="tfl-card">
         <div class="tfl-card-name">Sidechain HPF</div>
-        <div class="tfl-card-desc">A 20&ndash;500&nbsp;Hz high-pass on the detector only, so low end drives the compressor less without being filtered out of the audio.</div>
+        <div class="tfl-card-desc">Tune the detector from 20 to 500&nbsp;Hz. Start low and raise the cutoff until the bass sits comfortably.</div>
       </div>
     </div>
   </div>
@@ -351,11 +351,11 @@ h1.gradient-headline { margin-bottom: 0.26em; }
   <section class="faq" id="faq">
     <details>
       <summary>What is The Main Squeeze?</summary>
-      <p>A feed-forward mastering compressor with a stereo-linked peak detector, a 6&nbsp;dB soft knee, a detector-only sidechain high-pass, and three Contour modes that reshape release.</p>
+      <p>A zero-latency stereo-linked compressor for mastering, mix buses and individual tracks. Use it to shape dynamics without adding saturation.</p>
     </details>
     <details>
-      <summary>What does Contour actually change?</summary>
-      <p>Release, and only release. Transparent uses your Release setting unmodified. Cohesive and Deep add a slower memory envelope that extends recovery based on recent program activity. Attack, the compression curve, and the soft knee remain identical in all three modes, with no added saturation or harmonic coloring.</p>
+      <summary>Is a Contour a preset?</summary>
+      <p>No. A preset recalls a set of controls. Contour changes the release calculation itself. At the same Release setting, a snare hit after a quiet break can recover faster than one in a dense chorus with Cohesive or Deep selected.</p>
     </details>
     <details>
       <summary>Does the sidechain high-pass filter my audio?</summary>
