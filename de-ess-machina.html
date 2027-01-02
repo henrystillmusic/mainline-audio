@@ -16,11 +16,21 @@
 
 
 
+
+.tfl-spec-wrap{overflow:auto;border:1px solid var(--line);border-radius:8px}
+.tfl-spec-table{width:100%;border-collapse:collapse;text-align:left;font:12px/1.6 ui-monospace,Menlo,monospace}
+.tfl-spec-table :is(th,td){padding:11px clamp(9px,2vw,18px);vertical-align:top}
+.tfl-spec-table tr+tr{border-top:1px solid var(--line)}
+.tfl-spec-table tr:hover{background:#ffffff06}
+.tfl-spec-table th{width:34%;font-weight:600}
+.tfl-spec-table td{color:var(--accent)}
+#specs .product-documentation{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:22px;font-size:14px}
 </style><link rel="stylesheet" href="assets/footer.css"><link rel="stylesheet" href="assets/product-documentation.css"><style>nav.guide-toc{display:block;height:auto;white-space:normal}nav.guide-toc ol{display:block;padding:0 0 0 20px}nav[data-site-nav]{display:flex;flex-wrap:wrap;gap:10px;height:auto;padding-block:18px}nav[data-site-nav] a{font-size:12px} .prose .guide-toc li{margin:0 0 5px} img{max-width:100%;height:auto}.shot{max-width:840px}.shot img{mask-image:none;-webkit-mask-image:none}.guide-image{margin:32px 0}.guide-image figcaption{font-size:14px;color:#afb0b5;margin-top:10px}.product-documentation{margin-bottom:24px}.note-header h1,.hero h1{overflow-wrap:break-word}.prose a{overflow-wrap:anywhere}.prose li{margin-bottom:10px}.prose img{display:block}.prose h2{scroll-margin-top:30px} .lead{max-width:670px} .button[aria-disabled]{cursor:default} @media(max-width:520px){.hero h1,.note-header h1{font-size:clamp(31px,9vw,46px)}.purchase{flex-wrap:wrap}.features{grid-template-columns:1fr}}</style></head>
 <body data-page="dsp" id="top" class=""><div class="wrap"><header><a class="wordmark" href="https://mainline-audio.com/index.html">Mainline Audio</a><nav aria-label="Main navigation"><a href="https://mainline-audio.com/mastering.html">Mastering</a><a class="active" href="dsp.html">DSP</a><a href="https://mainline-audio.com/music.html">Music</a><a href="https://mainline-audio-shop.fourthwall.com/" target="_blank" rel="noopener">Apparel</a><a href="https://www.instagram.com/henrystill/" target="_blank" rel="noopener">Instagram</a></nav></header><div class="subnav"><a href="dsp.html">← All plugins</a><span>Dynamics / 1.0.0</span></div>
- <main><section class="hero"><div class="label">Mainline Audio / Sound by design</div><h1>De Ess Machina<span class="dot">.</span></h1><p class="kicker">Split-band de-esser</p><p class="lead">Soften sharp consonants while keeping the air in a vocal. Listen to the band, find the S and set how far it can fall.</p><div class="price">$25 USD</div><div class="purchase"><a class="button primary" href="https://buy.stripe.com/8x214pdyDdh93fk4pf1RC08" target="_blank" rel="noopener">Get It — $25 ↗</a><a class="button " href="downloads/DeEssMachina_1.0.0_mac.pkg" download>14-day demo for Mac ↓</a></div><p class="compat">macOS · AU / VST3 · Universal</p></section><figure class="shot"><img src="DeEssMachina_1.0.0.png" alt="De Ess Machina in Listen mode with the detection band centred at 6.20 kHz"></figure>
- <nav class="jump product-section-nav"><a href="#features">Overview</a><a href="#beyond-de-essing">Beyond De-Essing</a><a href="#specs">Compatibility</a><a href="de-ess-machina-user-guide.html">User Guide ↗</a><a href="de-ess-machina-release-notes.html">Release Notes ↗</a></nav>
- <section class="section" id="features"><div class="section-head"><div><div class="label">01 / Overview</div><h2>Keep the S in the word<span class="dot">.</span></h2></div></div><div class="features"><div class="feature"><div class="label">01</div><h3>Find the consonant</h3><p>Drag the centre of the shaded band while Listen is on. Move the edges until the consonant stands out from the vowel.</p></div><div class="feature"><div class="label">02</div><h3>Keep the voice in focus</h3><p>Turn Listen off. Only the selected band receives the reduction, so the rest of the voice can carry on underneath.</p></div><div class="feature"><div class="label">03</div><h3>Set a limit</h3><p>Lower Threshold to catch bright syllables. Use Range to cap the reduction when a particularly sharp S arrives.</p></div><div class="feature"><div class="label">04</div><h3>Compare in context</h3><p>Start with one of four factory settings. Use A/B to compare two approaches and listen to the line in the full mix.</p></div></div></section>
+ <main><section class="hero"><div class="label">Mainline Audio / Sound by design</div><h1>De Ess Machina<span class="dot">.</span></h1><p class="kicker">Split-band de-esser</p><p class="lead">Soften sharp consonants while keeping the air in a vocal. Listen to the band, find the S and set how far it can fall.</p><div class="price">$25 USD</div><div class="purchase"><a class="button primary" href="https://buy.stripe.com/8x214pdyDdh93fk4pf1RC08" target="_blank" rel="noopener">Get It — $25 ↗</a><a class="button " href="downloads/DeEssMachina_1.0.0_mac.pkg" download>14-day demo for Mac ↓</a></div></section><figure class="shot"><img src="DeEssMachina_1.0.0.png" alt="De Ess Machina in Listen mode with the detection band centred at 6.20 kHz"></figure>
+ 
+<nav class="jump product-section-nav" aria-label="Product sections"><a href="#features">Overview</a><a href="#beyond-de-essing">Beyond De-Essing</a><a href="#controls">Controls</a><a href="#specs">Specifications</a><a href="de-ess-machina-user-guide.html">User Guide ↗</a></nav>
+<section class="section" id="features"><div class="section-head"><div><div class="label">01 / Overview</div><h2>Keep the S in the word<span class="dot">.</span></h2></div></div><div class="features"><div class="feature"><div class="label">01</div><h3>Find the consonant</h3><p>Drag the centre of the shaded band while Listen is on. Move the edges until the consonant stands out from the vowel.</p></div><div class="feature"><div class="label">02</div><h3>Keep the voice in focus</h3><p>Turn Listen off. Only the selected band receives the reduction, so the rest of the voice can carry on underneath.</p></div><div class="feature"><div class="label">03</div><h3>Set a limit</h3><p>Lower Threshold to catch bright syllables. Use Range to cap the reduction when a particularly sharp S arrives.</p></div><div class="feature"><div class="label">04</div><h3>Compare in context</h3><p>Start with one of four factory settings. Use A/B to compare two approaches and listen to the line in the full mix.</p></div></div></section>
  <section class="section" id="beyond-de-essing">
   <div class="section-head"><div><div class="label">02 / Mixing &amp; mastering</div><h2>Beyond De-Essing<span class="dot">.</span></h2></div><p>When a mix sounds right until the chorus hits, a static EQ cut can leave the verses too dark. De Ess Machina lets you turn down a specific band only when it gets too bright, helping preserve the mix’s tonal balance and clarity.</p></div>
   <div class="features">
@@ -30,8 +40,39 @@
    <div class="feature"><div class="label">04</div><h3>Brittle high-frequency transients</h3><p>Shorten Attack to catch a brittle leading edge. Adjust Release so the brightness returns naturally as the sound decays.</p></div>
   </div>
  </section>
- <section class="section" id="specs"><div class="section-head"><div><div class="label">03 / Compatibility</div><h2>In your session<span class="dot">.</span></h2></div><p>Universal AU and VST3 for Mac. Mono and stereo. Minimum deployment target of macOS 12.0 Monterey for Apple silicon and Intel. 8 ms of reported latency at 48 kHz (384 samples).</p></div><div class="features"><div class="feature"><h3>Test coverage</h3><p>Both formats passed validation on Apple silicon and through Rosetta. In Ableton Live 12.4.17, both loaded and returned after undo and redo. Saved Live projects and licensed playback in Live remain unverified. The installed test record does not specify the OS build. Monterey, physical Intel Macs and clean-machine installation remain unverified. Check your host’s plug-in requirements.</p></div><div class="feature"><h3>Getting started</h3><p>One-time purchase for up to two computers you own or control. The same installer includes a 14-day demo. Close your host, run the signed and notarized installer, then reopen your session.</p></div></div></section>
- <section class="close"><div class="label">Mainline Audio / Split-band de-esser</div><h2>De Ess Machina<span class="dot">.</span></h2><div class="price">$25 USD</div><div class="purchase"><a class="button primary" href="https://buy.stripe.com/8x214pdyDdh93fk4pf1RC08" target="_blank" rel="noopener">Get It — $25 ↗</a><a class="button " href="downloads/DeEssMachina_1.0.0_mac.pkg" download>14-day demo for Mac ↓</a></div><nav class="product-documentation"><a href="de-ess-machina.html">De Ess Machina</a><a href="de-ess-machina-user-guide.html">User Guide ↗</a><a href="de-ess-machina-release-notes.html">Release Notes ↗</a></nav></section></main><footer class="mainline-footer" data-mainline-footer data-site-footer>
+ <section class="section" id="controls">
+<div class="section-head"><div><div class="label">03 / Controls</div><h2>Follow the phrase<span class="dot">.</span></h2></div><p>Loop a line with a sharp S followed by a long vowel. Listen for the moment the voice opens up again.</p></div>
+<div class="features">
+<div class="feature"><div class="label">01</div><h3>Detect &amp; Focus</h3><p>Sweep Detect with Listen on. Narrow Focus until the hiss stands out clearly from the pitch of the voice.</p></div>
+<div class="feature"><div class="label">02</div><h3>Threshold &amp; Range</h3><p>Turn Listen off. Lower Threshold until Band GR moves on the S. If the singer starts to lisp, ease back on Range.</p></div>
+<div class="feature"><div class="label">03</div><h3>Attack &amp; Release</h3><p>Shorten Attack if the first edge slips through. Shorten Release if the next vowel loses its air.</p></div>
+<div class="feature"><div class="label">04</div><h3>Ratio &amp; Output</h3><p>Raise Ratio to tame louder syllables more firmly. Match the level with Output and check the whole line in Bypass.</p></div>
+</div></section>
+
+<section class="section" id="specs">
+<div class="section-head"><div><div class="label" id="spec-title">04 / Specifications</div><h2>The details<span class="dot">.</span></h2></div></div>
+<div class="tfl-spec-wrap"><table class="tfl-spec-table" aria-labelledby="spec-title"><tbody>
+<tr><th scope="row">Detect</th><td>3–12 kHz</td></tr>
+<tr><th scope="row">Focus</th><td>0.3–3 octaves</td></tr>
+<tr><th scope="row">Band width</th><td>Narrow uses Focus · Wide uses 1.5 × Focus</td></tr>
+<tr><th scope="row">Threshold</th><td>−60 to 0 dB</td></tr>
+<tr><th scope="row">Range</th><td>0–24 dB</td></tr>
+<tr><th scope="row">Ratio</th><td>1:1 to 20:1</td></tr>
+<tr><th scope="row">Attack</th><td>0.1–10 ms</td></tr>
+<tr><th scope="row">Release</th><td>5–200 ms</td></tr>
+<tr><th scope="row">Knee</th><td>6 dB</td></tr>
+<tr><th scope="row">Output</th><td>±24 dB · Optional Soft Clip</td></tr>
+<tr><th scope="row">Monitoring</th><td>Band Listen, input spectrum and band gain reduction</td></tr>
+<tr><th scope="row">Workflow</th><td>Four factory presets, A/B comparison, undo/redo</td></tr>
+<tr><th scope="row">Latency</th><td>8 ms at 48 kHz (384 samples)</td></tr>
+<tr><th scope="row">Channels</th><td>Mono and stereo</td></tr>
+<tr><th scope="row">Formats</th><td>AU / VST3</td></tr>
+<tr><th scope="row">Platform</th><td>macOS · Apple Silicon &amp; Intel (Universal)</td></tr>
+<tr><th scope="row">Version</th><td>1.0.0</td></tr>
+</tbody></table></div>
+<nav class="product-documentation" aria-label="Product documentation"><a href="de-ess-machina-user-guide.html">Read the User Guide →</a><a href="de-ess-machina-user-guide.html#s0">System requirements and installation →</a><a href="de-ess-machina-release-notes.html">Version 1.0.0 · Release notes →</a></nav>
+</section>
+<section class="close"><div class="label">Mainline Audio / Split-band de-esser</div><h2>De Ess Machina<span class="dot">.</span></h2><div class="price">$25 USD</div><div class="purchase"><a class="button primary" href="https://buy.stripe.com/8x214pdyDdh93fk4pf1RC08" target="_blank" rel="noopener">Get It — $25 ↗</a><a class="button " href="downloads/DeEssMachina_1.0.0_mac.pkg" download>14-day demo for Mac ↓</a></div></section></main><footer class="mainline-footer" data-mainline-footer data-site-footer>
   <div class="ml-footer-brand"><a class="ml-footer-name" href="https://mainline-audio.com/index.html">Mainline Audio</a><span class="ml-footer-tagline">Sound by design.</span></div>
   <div class="ml-footer-nav"><a href="https://mainline-audio.com/mastering.html">Mastering</a><a href="dsp.html">DSP</a><a href="https://mainline-audio.com/music.html">Music</a><a href="https://www.instagram.com/henrystill/" target="_blank" rel="noopener">Instagram</a></div>
   
