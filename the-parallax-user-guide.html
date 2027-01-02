@@ -287,6 +287,7 @@
         <nav class="guide-toc" aria-label="Guide contents">
           <p class="guide-toc-label">Contents</p>
           <ol>
+            <li><a href="#installation">System Requirements and Installation</a></li>
             <li><a href="#quick-start">Quick Start</a></li>
             <li><a href="#the-three-bands">The Three Bands</a></li>
             <li><a href="#perspective">Perspective</a></li>
@@ -301,6 +302,9 @@
           </ol>
         </nav>
 
+        <h2 id="installation">System Requirements and Installation</h2>
+        <p>The minimum macOS version for this build is 11.0 on Apple silicon and 10.13 on Intel. Use a host that supports AU or VST3.</p>
+        <p>Quit your audio apps. <a href="downloads/TheParallax_1.0.1_mac.pkg" download>Download The Parallax 1.0.1 for macOS</a> and run the installer. Reopen your DAW and choose The Parallax under Mainline Audio.</p>
         <h2 id="quick-start">Quick Start</h2>
         <ol>
           <li><strong>Begin with the Default preset.</strong></li>
@@ -349,9 +353,9 @@
         </aside>
 
         <h2 id="mono">Mono</h2>
-        <p><strong>Mono</strong> is a true processed-signal mono check. It collapses all three bands to 0% width, regardless of your Perspective or Integrity settings.</p>
+        <p><strong>Mono</strong> affects the audio you hear, record and export. It collapses all three bands to 0% width, regardless of your Perspective or Integrity settings.</p>
         <p>Use it before committing to a wider setting. You are listening for what remains when the Side information is removed: kick, bass, vocal, core groove, and essential tonal balance should still make sense.</p>
-        <p>Mono is not automatic protection. It is a deliberate listening tool, and it remains on or off exactly as you set it.</p>
+        <p>Turn Mono off after checking the balance if you want to keep the stereo image in your export.</p>
 
         <h2 id="response-display">Response Display</h2>
         <p>The response display has three distinct visual layers:</p>
@@ -372,8 +376,9 @@
           <li>Down Low, Up High</li>
         </ul>
         <p>Use them as starting points, not rules. The preset selector is intentionally simple: there are no user presets, saving, renaming, or deleting. Recalling a preset changes Low, Mid, High, Perspective, Integrity, and the split frequencies as one edit; Mono and Bypass stay where they are.</p>
-        <p><strong>A/B</strong> stores two complete width states. Use it to compare two actual directions — perhaps a conservative low-end focus against a wider high-frequency approach — without rebuilding either one. A/B compares the seven width, Perspective, Integrity, and split settings; Mono and Bypass are deliberately left untouched.</p>
-        <p><strong>Bypass</strong> crossfades smoothly to the untouched input so comparisons do not click. The processing and Integrity tracker remain ready underneath, so re-engaging Bypass does not create a cold or delayed response.</p>
+        <p><strong>A/B</strong> stores two complete width states. Use it to compare two actual directions — perhaps a conservative low-end focus against a wider high-frequency approach — without rebuilding either one. Each slot recalls the three band widths, Perspective, Integrity and both split frequencies. Mono and Bypass stay where you set them.</p>
+        <p>Use <strong>Undo</strong> and <strong>Redo</strong> for edits in the current slot. Switching A/B clears the undo history.</p>
+        <p><strong>Bypass</strong> crossfades smoothly to the untouched input so comparisons do not click. The processing and Integrity tracker remain ready underneath, so processing resumes smoothly when you switch Bypass off.</p>
 
         <h2 id="practical-workflows">Practical Workflows</h2>
 
@@ -399,9 +404,13 @@
         </aside>
 
         <h2 id="updates-licensing-support">Updates, Licensing, and Support</h2>
-        <p><strong>The Parallax</strong> is available as AU and VST3 for macOS. The About overlay shows the installed version and provides links to this User Guide, the product page, the Mainline Audio site, and support.</p>
-        <p>Some host browsers may still show the earlier descriptor "Stereo Imager." This refers to the same plug-in; the customer-facing product description is <strong>Three-Band Stereo Enhancer</strong>.</p>
-        <p>For current downloads, release notes, and support, visit <a href="the-parallax.html">the product page</a> or <a href="mailto:support@mainline-audio.com">support@mainline-audio.com</a>.</p>
+        <p>When <strong>UPDATE AVAILABLE</strong> appears, you can review the <a href="the-parallax-release-notes.html">release notes</a> before downloading the new version. Updates are never installed automatically.</p>
+        <p>Choose <strong>Start 14-Day Demo</strong> to try all features, or connect to the internet and enter the license key emailed to you after purchase. The same installer works for both.</p>
+        <p>You can activate a Mainline license on up to two computers you own or control. To move an activation, deactivate one computer before using the same key on another.</p>
+        <p>If you already have a free license, use your existing key. You do not need to buy The Parallax again. Legacy Lemon Squeezy keys remain valid.</p>
+        <p>The About overlay shows the installed version and provides links to this User Guide, the product page, the Mainline Audio site, and support.</p>
+        <p>Some hosts list The Parallax as “Stereo Imager.” It’s the same three-band stereo enhancer.</p>
+        <p>For current downloads, release notes, and support, visit <a href="the-parallax.html">the product page</a> or email <a href="mailto:support@mainline-audio.com">support@mainline-audio.com</a>.</p>
 
         <h2 id="final-perspective">Final Perspective</h2>
         <p>The goal of <strong>The Parallax</strong> is not maximum width. It is intentional perspective: a tighter foundation, a more open upper field, and a stereo image that remains believable when the record is heard in mono. Make the band decisions first, use Perspective as the final trim, and let Integrity be the restraint — not the substitute for listening.</p>

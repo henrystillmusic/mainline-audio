@@ -297,6 +297,7 @@
         <nav class="guide-toc" aria-label="Guide contents">
           <p class="guide-toc-label">Contents</p>
           <ol>
+            <li><a href="#installation">System Requirements and Installation</a></li>
             <li><a href="#quick-start">Quick Start</a></li>
             <li><a href="#the-three-bands">The Three Bands</a></li>
             <li><a href="#global-controls">Global Controls</a></li>
@@ -304,10 +305,13 @@
             <li><a href="#presets-ab-and-undo">Presets, A/B, and Undo</a></li>
             <li><a href="#useful-starting-points">Useful Starting Points</a></li>
             <li><a href="#interaction-notes">Interaction Notes</a></li>
-            <li><a href="#formats-demo-and-support">Formats, Demo, and Support</a></li>
+            <li><a href="#formats-demo-and-support">Updates, Licensing, and Support</a></li>
           </ol>
         </nav>
 
+        <h2 id="installation">System Requirements and Installation</h2>
+        <p>The minimum macOS version for this build is 11.0 on Apple silicon and 10.13 on Intel. Use a host that supports AU or VST3.</p>
+        <p>Quit your audio apps. <a href="downloads/TheSparkPlug_1.0.2_mac.pkg" download>Download The Spark Plug 1.0.2 for macOS</a> and run the installer. Reopen your DAW and choose The Spark Plug under Mainline Audio.</p>
         <h2 id="quick-start">Quick Start</h2>
         <ol>
           <li><strong>Start with Init</strong>, or choose a factory preset as a starting point.</li>
@@ -362,7 +366,7 @@
 
         <aside class="tech-note">
           <p class="tech-note-label">Technical Note</p>
-          <p><strong>The Spark Plug</strong> uses oversampling for its saturation processing, with fixed latency determined only by the session sample rate. Your DAW compensates for this automatically. Changing Drive, Character, crossovers, Solo, Mix, or Auto Gain does not change the latency.</p>
+          <p><strong>The Spark Plug</strong> uses oversampling for its saturation processing, with fixed latency determined only by the session sample rate. The plug-in reports this delay to your DAW for compensation. Changing Drive, Character, crossovers, Solo, Mix, or Auto Gain does not change the latency.</p>
           <p>Global Mix uses a matched dry signal rather than raw input because the crossover network has its own phase response. That is why Global Mix at 0% remains tonally transparent but is not intended as a bit-for-bit bypass test.</p>
         </aside>
 
@@ -371,7 +375,7 @@
         <p>The processing engine continues running underneath Bypass, allowing a seamless return when you re-engage it.</p>
 
         <h2 id="meters-and-clip-indication">Meters and Clip Indication</h2>
-        <p>Input and output meters show stereo peak level from −48 to 0&nbsp;dBFS, with held peak markers. A red cap at the top of a meter indicates clipping; click the cap to clear it.</p>
+        <p>Input and output meters show stereo peak level from −48 to 0&nbsp;dBFS, with held peak markers. The red cap on the output meter shows where the signal would have exceeded 0 dBFS before the safety stage. Click the cap to clear it.</p>
         <p>The output path includes fixed safety protection against overs. It is not a limiter and has no threshold or ceiling control. If it is working hard enough to light the clip indication, back down Drive or Output Trim unless that audible distortion is part of the sound you want.</p>
 
         <h2 id="presets-ab-and-undo">Presets, A/B, and Undo</h2>
@@ -387,7 +391,7 @@
           </tbody>
         </table>
         <p>You can also save your own presets. Factory presets cannot be renamed or deleted; user presets can be saved, renamed, and removed from the preset menu.</p>
-        <p><strong>A/B</strong> holds two complete settings states for fast comparison. Switching slots recalls that entire state immediately and clears the current Undo history. <strong>Undo</strong> and <strong>Redo</strong> treat a single drag, typed entry, or reset as one editing step.</p>
+        <p><strong>A/B</strong> stores two settings for comparison. Switching slots recalls the selected settings and clears the current Undo history. <strong>Undo</strong> and <strong>Redo</strong> treat a single drag, typed entry, or reset as one editing step.</p>
 
         <h2 id="useful-starting-points">Useful Starting Points</h2>
 
@@ -414,8 +418,11 @@
         </ul>
         <p>The plug-in window is resizable from 80% to 140% of its native size. It opens at its native size each time.</p>
 
-        <h2 id="formats-demo-and-support">Formats, Demo, and Support</h2>
-        <p><strong>The Spark Plug</strong> is available as AU and VST3 for macOS. It includes a fully functional 14-day demo. Each Mainline license key allows up to two active computers that you own or control. If both slots are in use, deactivate one computer before activating another with the same key.</p>
+        <h2 id="formats-demo-and-support">Updates, Licensing, and Support</h2>
+        <p>When <strong>UPDATE AVAILABLE</strong> appears, you can review the <a href="the-spark-plug-release-notes.html">release notes</a> before downloading the new version. Updates are never installed automatically.</p>
+        <p>Choose <strong>Start 14-Day Demo</strong> to try all features, or connect to the internet and enter the license key emailed to you after purchase. The same installer works for both.</p>
+        <p>You can activate a Mainline license on up to two computers you own or control. To move an activation, deactivate one computer before using the same key on another.</p>
+        <p>Existing Lemon Squeezy keys remain valid.</p>
         <p>Click the logo to open the About overlay, where you can access this User Guide, the product page, the Mainline Audio website, support, and the tooltip preference.</p>
       </div>
 

@@ -286,6 +286,7 @@
         <nav class="guide-toc" aria-label="Guide contents">
           <p class="guide-toc-label">Contents</p>
           <ol>
+            <li><a href="#installation">System Requirements and Installation</a></li>
             <li><a href="#quick-start">Quick Start</a></li>
             <li><a href="#input-ceiling">Input &amp; Ceiling</a></li>
             <li><a href="#dynamics">Dynamics</a></li>
@@ -300,6 +301,10 @@
         </nav>
 
         <figure class="guide-capture"><a href="TheFinalWord_1.2.2.png" target="_blank" rel="noopener"><img src="TheFinalWord_1.2.2.png" width="1600" height="815" alt="The Final Word 1.2.2 with DC and True Peak enabled above Mono and Reset" loading="lazy"></a><figcaption>DC sits beneath Output. Its indicator lights when correction is enabled.</figcaption></figure>
+        <h2 id="installation">System Requirements and Installation</h2>
+        <p>The minimum macOS version for this build is 11.0 on Apple silicon and 10.13 on Intel. Use a host that supports AU or VST3.</p>
+        <p>Quit your audio apps. <a href="downloads/TheFinalWord_1.2.2_mac.pkg" download>Download The Final Word 1.2.2 for macOS</a> and run the installer. Reopen your DAW and choose The Final Word under Mainline Audio. In Logic Pro, choose AU. In Ableton Live, choose AU or VST3. AAX and Windows are outside this release.</p>
+        <p>Existing sessions and presets remain compatible. If an older session or preset has no Algorithm setting, The Final Word uses Classic. Save a backup of important sessions before updating.</p>
         <h2 id="quick-start">Quick Start</h2>
         <p>For a clean mastering-limiter starting point:</p>
         <ol>
@@ -320,7 +325,7 @@
 
         <h3>Trim</h3>
         <p>Drag the numerical and rotary controls to adjust their values. For finer adjustments to Ceiling or Stereo Link, hold Shift before you start dragging. Double-click a supported numerical control to enter a value directly; Return confirms the edit and Escape cancels it.</p>
-        <p>Trim controls the level entering the limiter.</p>
+        <p>Trim adjusts the level entering the limiter from −24 to +24 dB.</p>
         <p>Increasing Trim pushes more of the signal into limiting, which generally produces more gain reduction and greater perceived loudness. Reducing Trim backs the signal away from the limiter and allows more of the original dynamics to pass through.</p>
         <p>This makes Trim the primary control for deciding how hard <strong>The Final Word</strong> is working.</p>
         <p>It is useful to think of it as driving the limiter rather than simply turning the output up. If you add 4 dB of Trim, the limiter receives a signal that is 4 dB hotter and must respond accordingly.</p>
@@ -329,7 +334,7 @@
         <p>The goal is not to reach a particular gain-reduction number. The appropriate amount depends on the material and the result you want.</p>
 
         <h3>Ceiling</h3>
-        <p>Ceiling sets the maximum level the limiter is designed to allow through.</p>
+        <p>Ceiling sets the output limit from −24 to 0 dB. With True Peak enabled, the target is expressed in dBTP.</p>
         <p>For example, with a Ceiling of −1.0 dB, <strong>The Final Word</strong> limits the signal toward that maximum rather than allowing peaks to reach 0 dBFS.</p>
         <p>Ceiling is an output constraint, not a loudness control.</p>
         <p>This distinction is important:</p>
@@ -384,7 +389,7 @@
         <p>Transient distributes peak demand between the main envelope and a faster residual stage using onset information, with bass-aware blending toward the conventional response. Attack, Release and Auto Release remain active. Audition it on material where retaining the shape of percussive attacks matters.</p>
         <p>Algorithm changes crossfade the applied gain over a short interval. Compare modes at similar loudness and listen to the material; no mode is inherently best for every master.</p>
         <h3>Attack</h3>
-        <p>Attack and Release apply to Classic and Transient. Adaptive uses its own timing.</p>
+        <p>In Classic and Transient, Attack ranges from 0.1 to 10 ms and manual Release from 10 to 1,000 ms. Adaptive uses its own timing.</p>
         <p>Attack controls how quickly gain reduction develops when the signal exceeds the Ceiling.</p>
         <p>A faster Attack allows the limiter to respond more quickly, catching more of a peak before it passes through.</p>
         <p>A slower Attack allows more of the transient's leading edge to develop before full gain reduction takes effect.</p>
@@ -617,7 +622,7 @@
           <h3>Gain Match Signal Path</h3>
           <p>Gain Match compares the processed output against source RMS measured before Trim.</p>
           <p>Gain Match applies smoothed attenuation after main limiting and Character processing but before final True Peak protection. It does not boost the output or change the upstream main-limiter gain reduction. The downstream protection stage sees the attenuated signal.</p>
-          <p>Output peaks, True Peak, loudness and Level History output reflect the compensated audition. Gain Match affects the actual plugin output in offline renders as well. Disable it before exporting your final master.</p>
+          <p>Output peaks, True Peak, loudness and Level History output reflect the compensated audition. Gain Match affects the plug-in output in offline renders as well. Disable it before exporting your final master.</p>
         </aside>
 
         <h3>Mono</h3>
@@ -734,14 +739,12 @@
 
         <h3>Updates</h3>
         <p><strong>The Final Word</strong> can notify you when a newer version is available.</p>
-        <p>Selecting the update notification opens the <strong>The Final Word</strong> product page, where current release information and downloads can be provided.</p>
+        <p>Select the update notification to open the <a href="the-final-word.html">product page</a> for the current download.</p>
         <p>Updates are not silently installed.</p>
 
-        <h3>Installation and compatibility</h3>
-        <p><a href="downloads/TheFinalWord_1.2.2_mac.pkg" download>Download the v1.2.2 macOS installer</a>. It installs Universal AU and VST3 in the standard macOS plug-in directories. Close the DAW before updating, run the signed and notarized installer, then launch the DAW and select the supported format. Logic Pro uses AU; Ableton Live and other compatible hosts can use AU or VST3 as supported. Apple Silicon and Intel architectures are included. AAX and Windows are outside this release.</p>
-        <p>The production plug-in identifiers and prior parameter contracts are retained. Existing sessions and presets remain compatible, with Classic selected when an older record has no Algorithm value. Save a backup of important sessions before updating.</p>
         <h3>Licensing</h3>
-        <p>The same installer supports the full version and a 14-day evaluation. Existing licensed customers can install v1.2.2 without repurchasing. Keep your current license key. New purchases are processed by Stripe and the Mainline Audio license key is supplied by email. Open the license status control in the plugin to start evaluation, activate or manage the current license. You can activate a Mainline license on up to two computers you own or control. Deactivate a computer to free a slot. Legacy Lemon Squeezy licenses retain their existing terms and activation system.</p>
+        <p>Open The Final Word and choose <strong>Start 14-Day Demo</strong> to try all features. The same installer works with your license key. Existing licensed customers can install v1.2.2 without repurchasing. Keep your current license key.</p>
+        <p>New purchases are processed by Stripe and the Mainline Audio license key is supplied by email. Open the license status control in the plug-in to activate online or manage your license. You can activate a Mainline license on up to two computers you own or control. Deactivate a computer to free a slot. Legacy Lemon Squeezy licenses retain their existing terms and activation system.</p>
         <p>See the <a href="license-agreement.html">License Agreement</a> and <a href="refund-policy.html">Refund Policy</a> for current terms.</p>
 
         <h3>Crash Logs</h3>
@@ -755,7 +758,7 @@
           <li><strong>The Final Word</strong> version</li>
           <li>DAW and version</li>
           <li>macOS version</li>
-          <li>plugin format (AU or VST3)</li>
+          <li>plug-in format (AU or VST3)</li>
           <li>sample rate</li>
           <li>what you were doing when the problem occurred</li>
           <li>whether it can be reproduced</li>

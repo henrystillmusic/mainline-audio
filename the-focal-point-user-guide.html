@@ -283,6 +283,7 @@
         <nav class="guide-toc" aria-label="Guide contents">
           <p class="guide-toc-label">Contents</p>
           <ol>
+            <li><a href="#installation">System Requirements and Installation</a></li>
             <li><a href="#quick-start">Quick Start</a></li>
             <li><a href="#the-eight-stages">The Eight Stages</a></li>
             <li><a href="#static-shape">Static Shape</a></li>
@@ -297,6 +298,9 @@
           </ol>
         </nav>
 
+        <h2 id="installation">System Requirements and Installation</h2>
+        <p>The minimum macOS version for this build is 11.0 on Apple silicon and 10.13 on Intel. Use a host that supports AU or VST3.</p>
+        <p>Quit your audio apps. <a href="downloads/TheFocalPoint_1.0.4_mac.pkg" download>Download The Focal Point 1.0.4 for macOS</a> and run the installer. Reopen your DAW and choose The Focal Point under Mainline Audio.</p>
         <h2 id="quick-start">Quick Start</h2>
         <ol>
           <li><strong>Enable one stage</strong> and choose a filter type.</li>
@@ -373,14 +377,14 @@
           <li>Gain</li>
         </ul>
         <p>M2 can also modulate Motion 1's Rate or Depth, making it possible to create movement that changes its own pace or intensity over time.</p>
-        <p><strong>Mod Rate</strong> sets the speed. Turn on Sync to lock that rate to the host tempo and choose a rhythmic division instead. <strong>Mod Depth</strong> determines how far the target moves, and <strong>Phase Offset</strong> controls how the motion relates across stages.</p>
-        <p>The large <strong>Motion</strong> control is the master intensity for all Motion and Sidechain contributions. At 100%, you hear each assignment at its authored depth. Lower it to make the whole system more restrained; raise it to push the movement beyond its original amount. Drift is independent of this control.</p>
+        <p><strong>Mod Rate</strong> sets the speed. Turn on Sync to lock that rate to the host tempo and choose a rhythmic division instead. <strong>Mod Depth</strong> determines how far the target moves, and <strong>Phase Offset</strong> sets the starting phase from 0° to 359° for each stage.</p>
+        <p>The large <strong>Motion</strong> control scales all Motion and Sidechain contributions from 0% to 150%. At 100%, you hear each assignment at its authored depth. Lower it to make the whole system more restrained; raise it to push the movement beyond its original amount. Drift is independent of this control.</p>
 
         <h3>A useful first motion patch</h3>
         <p>Start with one Bandpass or Lowpass stage. Use a Sine source targeting Frequency, set a slow Rate, and bring up Depth gradually. Once that feels musical, add a second stage with a different phase or a different target. This creates complexity from two understandable moves rather than eight unrelated ones.</p>
 
         <h2 id="sidechain">Sidechain</h2>
-        <p>The Sidechain module lets audio move a selected stage in real time. It can react to the processor's own input or to an external host sidechain.</p>
+        <p>Turn on <strong>Sidechain</strong>, then enable <strong>SC</strong> on each stage you want the audio to move. It can react to the processor's own input or to an external host sidechain.</p>
         <ul>
           <li><strong>Internal</strong> is the default. It listens to the main input before Drive and filtering.</li>
           <li><strong>External</strong> listens only to the optional aux input supplied by the host. That audio never enters the audible signal path.</li>
@@ -404,10 +408,11 @@
 
         <aside class="tech-note">
           <p class="tech-note-label">Technical Note</p>
-          <p>Drift is created with a modulated delay-based system. That is why it produces pitch and time wobble rather than a static EQ change. The main guide describes it musically; its implementation is intentionally kept out of the workflow.</p>
+          <p>Drift is created with a modulated delay-based system. That is why it produces pitch and time wobble rather than a static EQ change.</p>
         </aside>
 
         <h2 id="filter-mix-output-safety">Filter Mix, Output, and Safety</h2>
+        <p><strong>Stage Mix</strong> blends one stage’s sound with the signal entering that stage. Drag the Mix value up or down. At 0% you hear the stage input, and at 100% you hear the full effect of that stage. Lower it to let a little of the original attack through a resonant filter.</p>
         <p><strong>Filter Mix</strong> blends the pre-filter signal with the complete eight-stage filter chain. At 100%, you hear fully filtered audio. Lower it to retain more of the original source while letting the processed chain supply color and movement.</p>
         <p><strong>Output</strong> is the final trim, from &minus;24 to +12 dB. There is no hidden gain compensation: stacking resonant or driven stages can build real level. Watch your gain structure and use Output deliberately.</p>
 
@@ -418,7 +423,7 @@
 
         <h2 id="presets-ab-undo-bypass">Presets, A/B, Undo, and Bypass</h2>
         <p>Use presets as starting points, then make the patch your own. The preset strip includes factory presets, user presets, and Save As&hellip;. User presets can be renamed or deleted.</p>
-        <p><strong>A/B</strong> holds two full states. Each side is directly selectable, so you can build two complete directions and return to either one instantly. Switching A/B clears the active Undo history by design.</p>
+        <p><strong>A/B</strong> stores two sets of processing settings. Switching between them leaves Bypass as you set it. Each side is directly selectable, so you can build two complete directions and return to either one instantly. Switching A/B clears the active Undo history by design.</p>
         <p><strong>Undo</strong> and <strong>Redo</strong> track normal editing gestures and preset recall. There is no right-click numeric entry in <strong>The Focal Point</strong>: use drag, mouse wheel, arrow keys, or double-click reset. Hold Shift while dragging for finer adjustment.</p>
         <p><strong>Bypass</strong> passes audio through unprocessed. Use it for an honest final comparison, especially after adding multiple stages, Drive, and Drift.</p>
 
@@ -434,14 +439,18 @@
         <p>Choose Formant, set a vowel, and use Amount sparingly. Animate Vowel or Formant Amount with Motion when you want the sound to speak, but let the source remain recognizable.</p>
 
         <h3>Make the sound react to another track</h3>
-        <p>Choose External Sidechain, route a host aux signal, and use negative Depth to duck a stage from a kick or positive Depth to open a stage on louder hits. The external audio controls the motion only; it is never added to the output.</p>
+        <p>Route a kick to the external sidechain in your DAW. Enable Sidechain, choose External and switch on SC for a Peak stage. Select Gain as the target and use negative Depth to dip that band with each kick. The external audio controls the motion only; it is never added to the output.</p>
 
         <h3>Add tape or vinyl instability</h3>
         <p>Leave filtering subtle — or even set Filter Mix to 0% — then enable Drift. Begin with a low Amount and adjust Rate and Flutter until the movement supports the mood rather than pulling focus from the performance.</p>
 
         <h2 id="updates-licensing-support">Updates, Licensing, and Support</h2>
-        <p><strong>The Focal Point</strong> is available as AU and VST3 for macOS. The About overlay shows the installed version, provides access to this User Guide and the Mainline Audio site, and lets you enable or disable tooltips.</p>
-        <p>For current downloads, release notes, and support, visit <a href="the-focal-point.html">the product page</a> or <a href="mailto:support@mainline-audio.com">support@mainline-audio.com</a>.</p>
+        <p>When <strong>UPDATE AVAILABLE</strong> appears, you can review the <a href="the-focal-point-release-notes.html">release notes</a> before downloading the new version. Updates are never installed automatically.</p>
+        <p>Choose <strong>Start 14-Day Demo</strong> to try all features, or connect to the internet and enter the license key emailed to you after purchase. The same installer works for both.</p>
+        <p>You can activate a Mainline license on up to two computers you own or control. To move an activation, deactivate one computer before using the same key on another.</p>
+        <p>Existing Lemon Squeezy keys remain valid.</p>
+        <p>The About overlay shows the installed version, provides access to this User Guide and the Mainline Audio site, and lets you enable or disable tooltips.</p>
+        <p>For current downloads, release notes, and support, visit <a href="the-focal-point.html">the product page</a> or email <a href="mailto:support@mainline-audio.com">support@mainline-audio.com</a>.</p>
 
         <h2 id="final-perspective">Final Perspective</h2>
         <p><strong>The Focal Point</strong> becomes powerful when every stage has a reason to exist. Start with one clear filter decision, make it move only when movement adds meaning, and use the deeper system to support the sound — not to prove how much the processor can do.</p>
